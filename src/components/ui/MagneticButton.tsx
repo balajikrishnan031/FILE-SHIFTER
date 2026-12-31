@@ -23,13 +23,13 @@ type LinkProps = BaseProps & {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-[#2878F0] hover:bg-[#1559C7] text-white border border-[#2878F0] shadow-[0_8px_22px_-10px_rgba(40,120,240,0.52)] hover:shadow-[0_12px_28px_-10px_rgba(21,89,199,0.56)] hover:-translate-y-0.5",
+    "bg-[#C8922A] hover:bg-[#A47118] text-white border border-[#C8922A] shadow-[0_8px_22px_-10px_rgba(200,146,42,0.55)] hover:shadow-[0_12px_28px_-10px_rgba(164,113,24,0.58)] hover:-translate-y-0.5",
   secondary:
-    "bg-white/92 hover:bg-white text-[#2878F0] border border-[#DCE9F5] hover:border-[#67BCFF] shadow-[0_2px_8px_-4px_rgba(20,45,78,0.1)] hover:-translate-y-0.5",
+    "bg-white/90 hover:bg-white text-[#C8922A] border border-[#E8DBC6] hover:border-[#E6B84C] shadow-[0_2px_8px_-4px_rgba(43,33,24,0.1)] hover:-translate-y-0.5",
   subtle:
-    "bg-[#EAF4FF] hover:bg-[#D7EBFF] text-[#142D4E] border border-transparent",
+    "bg-[#F5ECE0] hover:bg-[#F3E4BF] text-[#2B2118] border border-transparent",
   danger:
-    "bg-[#E05252]/10 hover:bg-[#E05252]/18 text-[#C43C3C] border border-[#E05252]/25",
+    "bg-[#C84646]/10 hover:bg-[#C84646]/18 text-[#C84646] border border-[#C84646]/25",
 };
 
 export const MagneticButton: React.FC<ButtonProps | LinkProps> = (props) => {

@@ -52,7 +52,7 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#142D4E]/28 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#2B2118]/28 backdrop-blur-sm"
           />
 
           <motion.div
@@ -60,15 +60,15 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative z-10 w-full ${maxWidthClass} rounded-2xl bg-white border border-[#DCE9F5] shadow-[0_24px_64px_-20px_rgba(20,45,78,0.28)] overflow-hidden`}
+            className={`relative z-10 w-full ${maxWidthClass} rounded-2xl bg-white border border-[#E8DBC6] shadow-[0_24px_64px_-20px_rgba(43,33,24,0.28)] overflow-hidden`}
           >
-            <div className="px-5 py-4 rule-b flex items-start justify-between gap-4 bg-[#F4F9FF]">
+            <div className="px-5 py-4 rule-b flex items-start justify-between gap-4 bg-[#FDF9F2]">
               <div>
-                <h2 id="modal-title" className="text-base font-bold text-[#142D4E]">
+                <h2 id="modal-title" className="text-base font-bold text-[#2B2118]">
                   {title}
                 </h2>
                 {description && (
-                  <p className="text-xs text-[#647B95] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#6A5A49] mt-1 leading-relaxed">
                     {description}
                   </p>
                 )}
@@ -77,7 +77,7 @@ export const Modal: React.FC<ModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded-lg p-1 text-[#94A6B8] hover:text-[#142D4E] hover:bg-[#EAF4FF] transition-colors cursor-pointer"
+                className="rounded-lg p-1 text-[#94826D] hover:text-[#2B2118] hover:bg-[#F5ECE0] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -86,7 +86,7 @@ export const Modal: React.FC<ModalProps> = ({
             {children && <div className="p-5">{children}</div>}
 
             {footer && (
-              <div className="px-5 py-3.5 rule-t bg-[#F4F9FF]/70 flex items-center justify-end gap-2.5">
+              <div className="px-5 py-3.5 rule-t bg-[#FBF7F0]/60 flex items-center justify-end gap-2.5">
                 {footer}
               </div>
             )}

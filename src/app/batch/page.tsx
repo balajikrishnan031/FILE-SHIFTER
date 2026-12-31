@@ -73,13 +73,13 @@ export default function BatchConverterPage() {
     <AppShell>
       <div className="flex flex-col gap-6 max-w-5xl">
         <div className="pb-5 rule-b">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#2878F0] mb-1">
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#C8922A] mb-1">
             Advanced Studio
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E] flex items-center gap-2.5">
-            <Layers className="h-7 w-7 text-[#2878F0]" /> Batch File Converter
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118] flex items-center gap-2.5">
+            <Layers className="h-7 w-7 text-[#C8922A]" /> Batch File Converter
           </h1>
-          <p className="text-sm text-[#647B95] mt-1">
+          <p className="text-sm text-[#6A5A49] mt-1">
             Convert up to 15 files simultaneously and download everything bundled as one clean ZIP archive.
           </p>
         </div>
@@ -93,12 +93,12 @@ export default function BatchConverterPage() {
                 e.preventDefault();
                 addFiles(e.dataTransfer.files);
               }}
-              className="cursor-pointer rounded-xl border-2 border-dashed border-[#67BCFF]/60 bg-[#FFFFFF]/70 hover:bg-white p-8 text-center transition-colors"
+              className="cursor-pointer rounded-xl border-2 border-dashed border-[#E6B84C]/60 bg-[#FFFFFF]/70 hover:bg-white p-8 text-center transition-colors"
             >
               <input ref={inputRef} id="batch-files" type="file" multiple className="hidden" onChange={(e) => addFiles(e.target.files)} />
-              <Upload className="h-7 w-7 text-[#2878F0] mx-auto mb-2" />
-              <p className="text-sm font-semibold text-[#142D4E]">Drop multiple files here or click to browse</p>
-              <p className="text-xs text-[#94A6B8] mt-1">Up to 15 files per batch · output bundled into ZIP</p>
+              <Upload className="h-7 w-7 text-[#C8922A] mx-auto mb-2" />
+              <p className="text-sm font-semibold text-[#2B2118]">Drop multiple files here or click to browse</p>
+              <p className="text-xs text-[#94826D] mt-1">Up to 15 files per batch · output bundled into ZIP</p>
             </div>
 
             {files.length > 0 && (
@@ -106,10 +106,10 @@ export default function BatchConverterPage() {
                 {files.map((f, idx) => (
                   <div key={`${f.name}-${idx}`} className="surface-solid rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#142D4E] truncate">{f.name}</p>
-                      <p className="font-mono-tech text-[11px] text-[#94A6B8]">{formatBytes(f.size)}</p>
+                      <p className="font-semibold text-[#2B2118] truncate">{f.name}</p>
+                      <p className="font-mono-tech text-[11px] text-[#94826D]">{formatBytes(f.size)}</p>
                     </div>
-                    <button type="button" onClick={() => setFiles((p) => p.filter((_, i) => i !== idx))} className="p-1 text-[#94A6B8] hover:text-[#E05252] cursor-pointer">
+                    <button type="button" onClick={() => setFiles((p) => p.filter((_, i) => i !== idx))} className="p-1 text-[#94826D] hover:text-[#C84646] cursor-pointer">
                       <X className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -118,16 +118,16 @@ export default function BatchConverterPage() {
             )}
 
             {status === "error" && error && (
-              <div className="flex items-center gap-2 rounded-xl border border-[#E05252]/25 bg-[#E05252]/10 px-4 py-3 text-xs text-[#B53535]">
+              <div className="flex items-center gap-2 rounded-xl border border-[#C84646]/25 bg-[#C84646]/10 px-4 py-3 text-xs text-[#A33030]">
                 <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
               </div>
             )}
           </div>
 
           <div className="lg:col-span-5 surface-solid rounded-2xl p-6 flex flex-col gap-4">
-            <h2 className="text-sm font-bold text-[#142D4E]">Batch Settings</h2>
+            <h2 className="text-sm font-bold text-[#2B2118]">Batch Settings</h2>
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-[#142D4E]">Target Format</span>
+              <span className="text-xs font-semibold text-[#2B2118]">Target Format</span>
               <select value={toFormat} onChange={(e) => setToFormat(e.target.value)} className="ui-input rounded-xl px-3 py-2 text-sm font-mono-tech uppercase">
                 {["webp", "jpg", "png", "pdf", "docx", "txt", "html", "zip"].map((fmt) => (
                   <option key={fmt} value={fmt}>{fmt.toUpperCase()}</option>
@@ -136,13 +136,13 @@ export default function BatchConverterPage() {
             </label>
             <label className="flex flex-col gap-1.5">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-[#142D4E]">Quality</span>
-                <span className="font-mono-tech text-[#2878F0]">{quality}%</span>
+                <span className="text-[#2B2118]">Quality</span>
+                <span className="font-mono-tech text-[#C8922A]">{quality}%</span>
               </div>
-              <input type="range" min={10} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="accent-[#2878F0]" />
+              <input type="range" min={10} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="accent-[#C8922A]" />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-[#142D4E]">Optional Max Width (images, px)</span>
+              <span className="text-xs font-semibold text-[#2B2118]">Optional Max Width (images, px)</span>
               <input value={width} onChange={(e) => setWidth(e.target.value)} type="number" placeholder="e.g. 1280" className="ui-input rounded-xl px-3 py-2 text-sm font-mono-tech" />
             </label>
 
@@ -159,14 +159,14 @@ export default function BatchConverterPage() {
         {/* Batch Results Breakdown */}
         {resp && (
           <div className="surface-solid rounded-2xl overflow-hidden">
-            <div className="px-6 py-4 rule-b bg-[#F8FBFF] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-6 py-4 rule-b bg-[#FDF9F2] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-5 w-5 text-[#16A675]" />
+                <CheckCircle2 className="h-5 w-5 text-[#1E8A63]" />
                 <div>
-                  <p className="text-sm font-bold text-[#142D4E]">
+                  <p className="text-sm font-bold text-[#2B2118]">
                     {resp.successCount} converted · {resp.failedCount} failed · {formatDuration(resp.durationMs)}
                   </p>
-                  <p className="text-xs font-mono-tech text-[#647B95]">
+                  <p className="text-xs font-mono-tech text-[#6A5A49]">
                     {formatBytes(resp.totalInputBytes)} → {formatBytes(resp.totalOutputBytes)} ({formatSavingsPercent(resp.totalInputBytes, resp.totalOutputBytes) || "Done"}) · ZIP: {formatBytes(resp.zipSize)}
                   </p>
                 </div>
@@ -174,25 +174,25 @@ export default function BatchConverterPage() {
               <a
                 href={resp.downloadUrl}
                 download={resp.fileName}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2878F0] hover:bg-[#1559C7] px-4 py-2 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8922A] hover:bg-[#A47118] px-4 py-2 text-xs font-semibold text-white"
               >
                 <Download className="h-3.5 w-3.5" /> Download ZIP
               </a>
             </div>
-            <div className="divide-y divide-[#DCE9F5] text-xs">
+            <div className="divide-y divide-[#E8DBC6] text-xs">
               {resp.results.map((r, i) => (
                 <div key={i} className="px-6 py-3 flex items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#142D4E] truncate">{r.originalName}</p>
+                    <p className="font-semibold text-[#2B2118] truncate">{r.originalName}</p>
                     {r.ok ? (
-                      <p className="text-[#647B95] font-mono-tech">
+                      <p className="text-[#6A5A49] font-mono-tech">
                         → {r.outputName} · {formatBytes(r.originalSize)} → {formatBytes(r.outputSize || 0)}
                       </p>
                     ) : (
-                      <p className="text-[#E05252]">{r.error}</p>
+                      <p className="text-[#C84646]">{r.error}</p>
                     )}
                   </div>
-                  <span className={`font-semibold shrink-0 ${r.ok ? "text-[#16A675]" : "text-[#E05252]"}`}>
+                  <span className={`font-semibold shrink-0 ${r.ok ? "text-[#1E8A63]" : "text-[#C84646]"}`}>
                     {r.ok ? r.engine : "Failed"}
                   </span>
                 </div>

@@ -57,7 +57,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-[#DCE9F5] surface-solid rounded-2xl overflow-hidden">
+    <div className="divide-y divide-[#E8DBC6] surface-solid rounded-2xl overflow-hidden">
       {list.map((item, idx) => {
         const isOpen = openIdx === idx;
         return (
@@ -66,11 +66,11 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               type="button"
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="w-full px-6 py-4.5 flex items-center justify-between gap-4 text-left hover:bg-[#F4F9FF]/70 transition-colors cursor-pointer"
+              className="w-full px-6 py-4.5 flex items-center justify-between gap-4 text-left hover:bg-[#FBF7F0]/70 transition-colors cursor-pointer"
             >
-              <span className="text-[15px] font-semibold text-[#142D4E]">{item.q}</span>
+              <span className="text-[15px] font-semibold text-[#2B2118]">{item.q}</span>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[#2878F0] transition-transform duration-200 ${
+                className={`h-4 w-4 shrink-0 text-[#C8922A] transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
@@ -84,7 +84,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-5 text-sm text-[#647B95] leading-relaxed">
+                  <p className="px-6 pb-5 text-sm text-[#6A5A49] leading-relaxed">
                     {item.a}
                   </p>
                 </motion.div>

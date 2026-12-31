@@ -109,13 +109,13 @@ export default function FileInspectorPage() {
     <AppShell>
       <div className="flex flex-col gap-6 max-w-5xl">
         <div className="pb-5 rule-b">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#2878F0] mb-1">
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#C8922A] mb-1">
             Advanced Studio
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E] flex items-center gap-2.5">
-            <ScanSearch className="h-7 w-7 text-[#2878F0]" /> File Inspector &amp; Privacy Stripper
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118] flex items-center gap-2.5">
+            <ScanSearch className="h-7 w-7 text-[#C8922A]" /> File Inspector &amp; Privacy Stripper
           </h1>
-          <p className="text-sm text-[#647B95] mt-1">
+          <p className="text-sm text-[#6A5A49] mt-1">
             Verify file integrity with SHA-256/MD5 hashes, detect real magic-byte signatures, extract dominant color palettes, and strip EXIF/PDF metadata.
           </p>
         </div>
@@ -127,18 +127,18 @@ export default function FileInspectorPage() {
             e.preventDefault();
             inspectFile(e.dataTransfer.files?.[0] || null);
           }}
-          className="surface-glass cursor-pointer rounded-2xl p-8 text-center border-2 border-dashed border-[#67BCFF]/60 hover:border-[#2878F0] transition-colors"
+          className="surface-glass cursor-pointer rounded-2xl p-8 text-center border-2 border-dashed border-[#E6B84C]/60 hover:border-[#C8922A] transition-colors"
         >
           <input ref={inputRef} id="inspect-file" type="file" className="hidden" onChange={(e) => inspectFile(e.target.files?.[0] || null)} />
-          <Upload className="h-7 w-7 text-[#2878F0] mx-auto mb-2" />
-          <p className="text-sm font-semibold text-[#142D4E]">
+          <Upload className="h-7 w-7 text-[#C8922A] mx-auto mb-2" />
+          <p className="text-sm font-semibold text-[#2B2118]">
             {loading ? "Analyzing binary headers & metadata..." : "Drop any file here to inspect its contents & hashes"}
           </p>
-          <p className="text-xs text-[#94A6B8] mt-1">Supports Images, PDF, ZIP/DOCX, TXT/JSON/HTML, and generic binaries</p>
+          <p className="text-xs text-[#94826D] mt-1">Supports Images, PDF, ZIP/DOCX, TXT/JSON/HTML, and generic binaries</p>
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#E05252]/25 bg-[#E05252]/10 px-4 py-3 text-xs text-[#B53535]">
+          <div className="flex items-center gap-2 rounded-xl border border-[#C84646]/25 bg-[#C84646]/10 px-4 py-3 text-xs text-[#A33030]">
             <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
           </div>
         )}
@@ -149,9 +149,9 @@ export default function FileInspectorPage() {
             <div className="surface-solid rounded-2xl p-6 flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-3 rule-b pb-4">
                 <div>
-                  <h2 className="text-base font-bold text-[#142D4E]">{info.name}</h2>
-                  <p className="text-xs text-[#647B95] font-mono-tech mt-0.5">
-                    {formatBytes(info.sizeBytes)} · Detected: <span className="text-[#1559C7] font-semibold">{info.magicType}</span>
+                  <h2 className="text-base font-bold text-[#2B2118]">{info.name}</h2>
+                  <p className="text-xs text-[#6A5A49] font-mono-tech mt-0.5">
+                    {formatBytes(info.sizeBytes)} · Detected: <span className="text-[#A47118] font-semibold">{info.magicType}</span>
                   </p>
                 </div>
                 {info.canStripMetadata && (
@@ -163,11 +163,11 @@ export default function FileInspectorPage() {
               </div>
 
               {cleanResult && (
-                <div className="rounded-xl bg-[#16A675]/10 border border-[#16A675]/25 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <span className="text-[#107E58] font-semibold">
+                <div className="rounded-xl bg-[#1E8A63]/10 border border-[#1E8A63]/25 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <span className="text-[#166E4E] font-semibold">
                     Clean file ready: {cleanResult.fileName} ({formatBytes(cleanResult.outputSize)})
                   </span>
-                  <a href={cleanResult.downloadUrl} download={cleanResult.fileName} className="inline-flex items-center gap-1 rounded-lg bg-[#16A675] text-white px-3 py-1.5 font-semibold">
+                  <a href={cleanResult.downloadUrl} download={cleanResult.fileName} className="inline-flex items-center gap-1 rounded-lg bg-[#1E8A63] text-white px-3 py-1.5 font-semibold">
                     <Download className="h-3.5 w-3.5" /> Download Clean Copy
                   </a>
                 </div>
@@ -180,13 +180,13 @@ export default function FileInspectorPage() {
                   { key: "hex", label: "Magic Bytes (First 16 Bytes)", val: info.hexHeader },
                   { key: "mime", label: "Declared MIME", val: info.declaredMime },
                 ].map((row) => (
-                  <div key={row.key} className="rounded-xl bg-[#F4F9FF] border border-[#DCE9F5] p-3 flex items-start justify-between gap-2">
+                  <div key={row.key} className="rounded-xl bg-[#FBF7F0] border border-[#E8DBC6] p-3 flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#94A6B8]">{row.label}</p>
-                      <p className="font-mono-tech text-[#142D4E] break-all mt-1">{row.val}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#94826D]">{row.label}</p>
+                      <p className="font-mono-tech text-[#2B2118] break-all mt-1">{row.val}</p>
                     </div>
-                    <button type="button" onClick={() => copyText(row.val, row.key)} className="text-[#94A6B8] hover:text-[#2878F0] p-1 shrink-0 cursor-pointer">
-                      {copied === row.key ? <Check className="h-3.5 w-3.5 text-[#16A675]" /> : <Copy className="h-3.5 w-3.5" />}
+                    <button type="button" onClick={() => copyText(row.val, row.key)} className="text-[#94826D] hover:text-[#C8922A] p-1 shrink-0 cursor-pointer">
+                      {copied === row.key ? <Check className="h-3.5 w-3.5 text-[#1E8A63]" /> : <Copy className="h-3.5 w-3.5" />}
                     </button>
                   </div>
                 ))}
@@ -196,12 +196,12 @@ export default function FileInspectorPage() {
             {/* Image Deep Panel + Dominant Color Palette */}
             {info.image && (
               <div className="surface-solid rounded-2xl p-6 flex flex-col gap-4">
-                <h3 className="text-sm font-bold text-[#142D4E]">Image Properties &amp; Extracted Color Palette</h3>
+                <h3 className="text-sm font-bold text-[#2B2118]">Image Properties &amp; Extracted Color Palette</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Dimensions</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.image.width} × {info.image.height}</p></div>
-                  <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Megapixels</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.image.megapixels ?? "—"} MP</p></div>
-                  <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Color Space</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5 uppercase">{info.image.space}</p></div>
-                  <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">EXIF / ICC</span><p className="font-bold mt-0.5 text-[#1559C7]">{info.image.hasExif ? "EXIF Found" : "No EXIF"} · {info.image.hasIcc ? "ICC" : "No ICC"}</p></div>
+                  <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Dimensions</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.image.width} × {info.image.height}</p></div>
+                  <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Megapixels</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.image.megapixels ?? "—"} MP</p></div>
+                  <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Color Space</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5 uppercase">{info.image.space}</p></div>
+                  <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">EXIF / ICC</span><p className="font-bold mt-0.5 text-[#A47118]">{info.image.hasExif ? "EXIF Found" : "No EXIF"} · {info.image.hasIcc ? "ICC" : "No ICC"}</p></div>
                 </div>
                 {info.image.palette.length > 0 && (
                   <div className="flex flex-wrap gap-2.5 pt-1">
@@ -210,7 +210,7 @@ export default function FileInspectorPage() {
                         key={hex}
                         type="button"
                         onClick={() => copyText(hex, hex)}
-                        className="flex items-center gap-2 rounded-xl border border-[#DCE9F5] bg-white px-3 py-1.5 text-xs font-mono-tech text-[#142D4E] hover:border-[#2878F0] cursor-pointer"
+                        className="flex items-center gap-2 rounded-xl border border-[#E8DBC6] bg-white px-3 py-1.5 text-xs font-mono-tech text-[#2B2118] hover:border-[#C8922A] cursor-pointer"
                       >
                         <span className="h-4 w-4 rounded-md border border-black/10" style={{ backgroundColor: hex }} />
                         {copied === hex ? "Copied!" : hex}
@@ -224,26 +224,26 @@ export default function FileInspectorPage() {
             {/* PDF Panel */}
             {info.pdf && (
               <div className="surface-solid rounded-2xl p-6 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Pages</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.pdf.pageCount}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Page Size</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.pdf.firstPageSize || "—"}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Encrypted</span><p className="font-bold text-[#142D4E] mt-0.5">{info.pdf.isEncrypted ? "Yes" : "No"}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Title</span><p className="font-medium text-[#142D4E] mt-0.5 truncate">{info.pdf.title || "—"}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Author</span><p className="font-medium text-[#142D4E] mt-0.5 truncate">{info.pdf.author || "—"}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Producer</span><p className="font-medium text-[#142D4E] mt-0.5 truncate">{info.pdf.producer || "—"}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Pages</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.pdf.pageCount}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Page Size</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.pdf.firstPageSize || "—"}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Encrypted</span><p className="font-bold text-[#2B2118] mt-0.5">{info.pdf.isEncrypted ? "Yes" : "No"}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Title</span><p className="font-medium text-[#2B2118] mt-0.5 truncate">{info.pdf.title || "—"}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Author</span><p className="font-medium text-[#2B2118] mt-0.5 truncate">{info.pdf.author || "—"}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Producer</span><p className="font-medium text-[#2B2118] mt-0.5 truncate">{info.pdf.producer || "—"}</p></div>
               </div>
             )}
 
             {/* Archive Tree Panel */}
             {info.archive && (
               <div className="surface-solid rounded-2xl p-6 flex flex-col gap-3">
-                <h3 className="text-sm font-bold text-[#142D4E]">
+                <h3 className="text-sm font-bold text-[#2B2118]">
                   Archive Contents ({info.archive.entryCount} entries · {info.archive.compressionRatio}% compressed)
                 </h3>
-                <div className="max-h-60 overflow-y-auto rounded-xl border border-[#DCE9F5] bg-[#F4F9FF] divide-y divide-[#DCE9F5] text-xs font-mono-tech">
+                <div className="max-h-60 overflow-y-auto rounded-xl border border-[#E8DBC6] bg-[#FBF7F0] divide-y divide-[#E8DBC6] text-xs font-mono-tech">
                   {info.archive.entries.map((e, i) => (
                     <div key={i} className="px-3.5 py-2 flex justify-between gap-3">
-                      <span className="truncate text-[#142D4E]">{e.isDir ? "[DIR] " : ""}{e.name}</span>
-                      <span className="text-[#94A6B8] shrink-0">{formatBytes(e.size)}</span>
+                      <span className="truncate text-[#2B2118]">{e.isDir ? "[DIR] " : ""}{e.name}</span>
+                      <span className="text-[#94826D] shrink-0">{formatBytes(e.size)}</span>
                     </div>
                   ))}
                 </div>
@@ -253,10 +253,10 @@ export default function FileInspectorPage() {
             {/* Text Stats Panel */}
             {info.text && (
               <div className="surface-solid rounded-2xl p-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Words</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.text.words}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Lines</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.text.lines}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Characters</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">{info.text.characters}</p></div>
-                <div className="rounded-xl bg-[#EAF4FF]/60 p-3"><span className="text-[#94A6B8]">Reading Time</span><p className="font-mono-tech font-bold text-[#142D4E] mt-0.5">~{info.text.readingTimeMin} min</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Words</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.text.words}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Lines</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.text.lines}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Characters</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">{info.text.characters}</p></div>
+                <div className="rounded-xl bg-[#F5ECE0]/60 p-3"><span className="text-[#94826D]">Reading Time</span><p className="font-mono-tech font-bold text-[#2B2118] mt-0.5">~{info.text.readingTimeMin} min</p></div>
               </div>
             )}
           </div>

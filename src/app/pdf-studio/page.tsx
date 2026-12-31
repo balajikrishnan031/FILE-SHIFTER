@@ -115,24 +115,24 @@ export default function PdfStudioPage() {
     <AppShell>
       <div className="flex flex-col gap-6 max-w-5xl">
         <div className="pb-5 rule-b">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#2878F0] mb-1">
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#C8922A] mb-1">
             Advanced Studio
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E] flex items-center gap-2.5">
-            <FileStack className="h-7 w-7 text-[#2878F0]" /> PDF Power Studio
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118] flex items-center gap-2.5">
+            <FileStack className="h-7 w-7 text-[#C8922A]" /> PDF Power Studio
           </h1>
-          <p className="text-sm text-[#647B95] mt-1">{currentOp.desc}</p>
+          <p className="text-sm text-[#6A5A49] mt-1">{currentOp.desc}</p>
         </div>
 
         {/* Operation Tabs */}
-        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#EAF4FF] p-1 border border-[#DCE9F5] w-fit">
+        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#F5ECE0] p-1 border border-[#E8DBC6] w-fit">
           {OPS.map((o) => (
             <button
               key={o.id}
               type="button"
               onClick={() => switchOp(o.id)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                op === o.id ? "bg-white text-[#1559C7] shadow-sm" : "text-[#647B95] hover:text-[#142D4E]"
+                op === o.id ? "bg-white text-[#A47118] shadow-sm" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               {o.label}
@@ -150,7 +150,7 @@ export default function PdfStudioPage() {
                 e.preventDefault();
                 addFiles(e.dataTransfer.files);
               }}
-              className="cursor-pointer rounded-xl border-2 border-dashed border-[#67BCFF]/60 bg-[#FFFFFF]/70 hover:bg-white p-8 text-center transition-colors"
+              className="cursor-pointer rounded-xl border-2 border-dashed border-[#E6B84C]/60 bg-[#FFFFFF]/70 hover:bg-white p-8 text-center transition-colors"
             >
               <input
                 ref={inputRef}
@@ -161,44 +161,44 @@ export default function PdfStudioPage() {
                 className="hidden"
                 onChange={(e) => addFiles(e.target.files)}
               />
-              <Upload className="h-7 w-7 text-[#2878F0] mx-auto mb-2" />
-              <p className="text-sm font-semibold text-[#142D4E]">
+              <Upload className="h-7 w-7 text-[#C8922A] mx-auto mb-2" />
+              <p className="text-sm font-semibold text-[#2B2118]">
                 Drop {op === "images-to-pdf" ? "images" : "PDF file(s)"} here or click to browse
               </p>
-              <p className="text-xs text-[#94A6B8] mt-1">
+              <p className="text-xs text-[#94826D] mt-1">
                 {currentOp.multiple ? "Up to 20 files · reorder below" : "Single PDF file"}
               </p>
             </div>
 
             {files.length > 0 && (
               <div className="flex flex-col gap-2">
-                <div className="flex justify-between items-center text-xs text-[#647B95]">
+                <div className="flex justify-between items-center text-xs text-[#6A5A49]">
                   <span className="font-semibold">{files.length} file(s) queued</span>
-                  <button type="button" onClick={() => setFiles([])} className="hover:text-[#E05252] cursor-pointer">
+                  <button type="button" onClick={() => setFiles([])} className="hover:text-[#C84646] cursor-pointer">
                     Clear all
                   </button>
                 </div>
                 {files.map((f, idx) => (
                   <div key={`${f.name}-${idx}`} className="surface-solid rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="font-mono-tech text-[#2878F0] font-semibold w-5">{idx + 1}.</span>
+                      <span className="font-mono-tech text-[#C8922A] font-semibold w-5">{idx + 1}.</span>
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#142D4E] truncate">{f.name}</p>
-                        <p className="text-[11px] text-[#94A6B8] font-mono-tech">{formatBytes(f.size)}</p>
+                        <p className="font-semibold text-[#2B2118] truncate">{f.name}</p>
+                        <p className="text-[11px] text-[#94826D] font-mono-tech">{formatBytes(f.size)}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       {currentOp.multiple && (
                         <>
-                          <button type="button" onClick={() => move(idx, -1)} disabled={idx === 0} className="p-1 rounded hover:bg-[#EAF4FF] disabled:opacity-30 cursor-pointer" title="Move up">
+                          <button type="button" onClick={() => move(idx, -1)} disabled={idx === 0} className="p-1 rounded hover:bg-[#F5ECE0] disabled:opacity-30 cursor-pointer" title="Move up">
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
-                          <button type="button" onClick={() => move(idx, 1)} disabled={idx === files.length - 1} className="p-1 rounded hover:bg-[#EAF4FF] disabled:opacity-30 cursor-pointer" title="Move down">
+                          <button type="button" onClick={() => move(idx, 1)} disabled={idx === files.length - 1} className="p-1 rounded hover:bg-[#F5ECE0] disabled:opacity-30 cursor-pointer" title="Move down">
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
                         </>
                       )}
-                      <button type="button" onClick={() => setFiles((p) => p.filter((_, i) => i !== idx))} className="p-1 rounded hover:bg-[#E05252]/10 text-[#94A6B8] hover:text-[#E05252] cursor-pointer" title="Remove">
+                      <button type="button" onClick={() => setFiles((p) => p.filter((_, i) => i !== idx))} className="p-1 rounded hover:bg-[#C84646]/10 text-[#94826D] hover:text-[#C84646] cursor-pointer" title="Remove">
                         <X className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -208,18 +208,18 @@ export default function PdfStudioPage() {
             )}
 
             {status === "error" && error && (
-              <div className="flex items-center gap-2 rounded-xl border border-[#E05252]/25 bg-[#E05252]/10 px-4 py-3 text-xs text-[#B53535]">
+              <div className="flex items-center gap-2 rounded-xl border border-[#C84646]/25 bg-[#C84646]/10 px-4 py-3 text-xs text-[#A33030]">
                 <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
               </div>
             )}
 
             {status === "done" && result && (
-              <div className="rounded-xl border border-[#16A675]/30 bg-[#16A675]/8 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="rounded-xl border border-[#1E8A63]/30 bg-[#1E8A63]/8 p-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 text-[#16A675]" />
+                  <CheckCircle2 className="h-5 w-5 text-[#1E8A63]" />
                   <div className="text-xs">
-                    <p className="font-bold text-[#142D4E]">{result.fileName}</p>
-                    <p className="text-[#647B95] font-mono-tech">
+                    <p className="font-bold text-[#2B2118]">{result.fileName}</p>
+                    <p className="text-[#6A5A49] font-mono-tech">
                       {result.pageCount} page(s) · {formatBytes(result.outputSize)} · {formatDuration(result.durationMs)}
                     </p>
                   </div>
@@ -227,7 +227,7 @@ export default function PdfStudioPage() {
                 <a
                   href={result.downloadUrl}
                   download={result.fileName}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2878F0] hover:bg-[#1559C7] px-4 py-2 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#C8922A] hover:bg-[#A47118] px-4 py-2 text-xs font-semibold text-white"
                 >
                   <Download className="h-3.5 w-3.5" /> Download
                 </a>
@@ -237,18 +237,18 @@ export default function PdfStudioPage() {
 
           {/* Options Panel */}
           <div className="lg:col-span-5 surface-solid rounded-2xl p-6 flex flex-col gap-5">
-            <h2 className="text-sm font-bold text-[#142D4E]">Studio Options</h2>
+            <h2 className="text-sm font-bold text-[#2B2118]">Studio Options</h2>
 
             {op === "merge" && (
-              <p className="text-xs text-[#647B95] leading-relaxed">
-                Upload 2 or more PDF files and arrange them with the arrow buttons. All pages are combined into a single compressed PDF via <code className="font-mono-tech text-[#1559C7]">pdf-lib</code>.
+              <p className="text-xs text-[#6A5A49] leading-relaxed">
+                Upload 2 or more PDF files and arrange them with the arrow buttons. All pages are combined into a single compressed PDF via <code className="font-mono-tech text-[#A47118]">pdf-lib</code>.
               </p>
             )}
 
             {op === "split" && (
               <div className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold text-[#142D4E]">Page Ranges</span>
+                  <span className="text-xs font-semibold text-[#2B2118]">Page Ranges</span>
                   <input
                     id="pdf-ranges"
                     value={ranges}
@@ -256,10 +256,10 @@ export default function PdfStudioPage() {
                     placeholder="e.g. 1-3, 5, 7"
                     className="ui-input rounded-xl px-3.5 py-2 text-sm font-mono-tech"
                   />
-                  <span className="text-[11px] text-[#94A6B8]">Leave blank to include all pages.</span>
+                  <span className="text-[11px] text-[#94826D]">Leave blank to include all pages.</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs text-[#142D4E] cursor-pointer">
-                  <input type="checkbox" checked={asZip} onChange={(e) => setAsZip(e.target.checked)} className="accent-[#2878F0]" />
+                <label className="inline-flex items-center gap-2 text-xs text-[#2B2118] cursor-pointer">
+                  <input type="checkbox" checked={asZip} onChange={(e) => setAsZip(e.target.checked)} className="accent-[#C8922A]" />
                   Export each selected page as a separate PDF inside a ZIP
                 </label>
               </div>
@@ -268,7 +268,7 @@ export default function PdfStudioPage() {
             {op === "transform" && (
               <div className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold text-[#142D4E]">Rotate All Pages</span>
+                  <span className="text-xs font-semibold text-[#2B2118]">Rotate All Pages</span>
                   <select value={rotate} onChange={(e) => setRotate(Number(e.target.value))} className="ui-input rounded-xl px-3 py-2 text-sm">
                     <option value={0}>No rotation</option>
                     <option value={90}>90° Clockwise</option>
@@ -276,12 +276,12 @@ export default function PdfStudioPage() {
                     <option value={270}>270° Counter-clockwise</option>
                   </select>
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs text-[#142D4E] cursor-pointer">
-                  <input type="checkbox" checked={pageNumbers} onChange={(e) => setPageNumbers(e.target.checked)} className="accent-[#2878F0]" />
+                <label className="inline-flex items-center gap-2 text-xs text-[#2B2118] cursor-pointer">
+                  <input type="checkbox" checked={pageNumbers} onChange={(e) => setPageNumbers(e.target.checked)} className="accent-[#C8922A]" />
                   Stamp footer page numbers (Page 1 of N)
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs text-[#142D4E] cursor-pointer">
-                  <input type="checkbox" checked={stripMeta} onChange={(e) => setStripMeta(e.target.checked)} className="accent-[#2878F0]" />
+                <label className="inline-flex items-center gap-2 text-xs text-[#2B2118] cursor-pointer">
+                  <input type="checkbox" checked={stripMeta} onChange={(e) => setStripMeta(e.target.checked)} className="accent-[#C8922A]" />
                   Strip Title, Author &amp; Subject metadata
                 </label>
               </div>
@@ -290,7 +290,7 @@ export default function PdfStudioPage() {
             {op === "images-to-pdf" && (
               <div className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold text-[#142D4E]">Page Size</span>
+                  <span className="text-xs font-semibold text-[#2B2118]">Page Size</span>
                   <select value={pageSize} onChange={(e) => setPageSize(e.target.value)} className="ui-input rounded-xl px-3 py-2 text-sm">
                     <option value="a4">A4 Standard</option>
                     <option value="letter">US Letter</option>
@@ -300,10 +300,10 @@ export default function PdfStudioPage() {
                 {pageSize !== "fit" && (
                   <label className="flex flex-col gap-1.5">
                     <div className="flex justify-between text-xs font-medium">
-                      <span className="text-[#142D4E]">Page Margin</span>
-                      <span className="font-mono-tech text-[#2878F0]">{margin} pt</span>
+                      <span className="text-[#2B2118]">Page Margin</span>
+                      <span className="font-mono-tech text-[#C8922A]">{margin} pt</span>
                     </div>
-                    <input type="range" min={0} max={72} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="accent-[#2878F0]" />
+                    <input type="range" min={0} max={72} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="accent-[#C8922A]" />
                   </label>
                 )}
               </div>

@@ -32,7 +32,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "SHIFTER — A New Dimension of File Transformation",
   description:
-    "Convert, compress, transform and organize your files in one beautifully simple Sky Glass workspace.",
+    "Convert, compress, transform and organize your files in one beautifully simple Golden Sandal Glass workspace.",
   icons: { icon: "/favicon.ico" },
 };
 
@@ -44,7 +44,7 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F4F9FF] text-[#142D4E] selection:bg-[#2878F0]/15 selection:text-[#142D4E]">
+      <body className="min-h-full flex flex-col bg-[#FBF7F0] text-[#2B2118] selection:bg-[#C8922A]/15 selection:text-[#2B2118]">
         <SkyAtmosphere />
         <AuthProvider>{children}</AuthProvider>
       </body>

@@ -23,12 +23,12 @@ export const TransformationShowcase: React.FC = () => {
   return (
     <section ref={ref} className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#2878F0] mb-2">
+        <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#C8922A] mb-2">
           Illustrative Preview
         </p>
-        <h2 className="text-3xl sm:text-[44px] font-bold tracking-[-0.025em] text-[#142D4E] leading-[1.12]">
+        <h2 className="text-3xl sm:text-[44px] font-bold tracking-[-0.025em] text-[#2B2118] leading-[1.12]">
           From One Format to Another.{" "}
-          <span className="font-editorial text-[#2878F0] font-normal">Effortlessly.</span>
+          <span className="font-editorial text-[#C8922A] font-normal">Effortlessly.</span>
         </h2>
       </div>
 
@@ -38,7 +38,7 @@ export const TransformationShowcase: React.FC = () => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, rgba(103,188,255,0.22) 0%, transparent 62%)",
+              "radial-gradient(circle at 50% 50%, rgba(230,184,76,0.22) 0%, transparent 62%)",
           }}
         />
 
@@ -49,18 +49,18 @@ export const TransformationShowcase: React.FC = () => {
             className="surface-solid rounded-2xl p-6 flex flex-col gap-3 max-w-[260px] mx-auto w-full"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono-tech rounded-md bg-[#2878F0]/10 px-2 py-0.5 text-[11px] font-medium text-[#2878F0]">
+              <span className="font-mono-tech rounded-md bg-[#C8922A]/10 px-2 py-0.5 text-[11px] font-medium text-[#C8922A]">
                 PDF
               </span>
-              <FileText className="h-4 w-4 text-[#94A6B8]" />
+              <FileText className="h-4 w-4 text-[#94826D]" />
             </div>
-            <p className="text-sm font-bold text-[#142D4E]">Source Document</p>
+            <p className="text-sm font-bold text-[#2B2118]">Source Document</p>
             <div className="flex flex-col gap-2">
-              <div className="h-2.5 w-4/5 rounded-full bg-[#142D4E]/12" />
-              <div className="h-2.5 w-full rounded-full bg-[#142D4E]/7" />
-              <div className="h-2.5 w-3/5 rounded-full bg-[#142D4E]/7" />
+              <div className="h-2.5 w-4/5 rounded-full bg-[#2B2118]/12" />
+              <div className="h-2.5 w-full rounded-full bg-[#2B2118]/7" />
+              <div className="h-2.5 w-3/5 rounded-full bg-[#2B2118]/7" />
             </div>
-            <span className="font-mono-tech text-[11px] text-[#94A6B8] pt-1">pdf-parse extractor</span>
+            <span className="font-mono-tech text-[11px] text-[#94826D] pt-1">pdf-parse extractor</span>
           </motion.div>
 
           {/* Center Ring + Connecting Beam */}
@@ -68,16 +68,16 @@ export const TransformationShowcase: React.FC = () => {
             <div className="relative h-24 w-24 flex items-center justify-center">
               <motion.div
                 style={{ rotate: ringRotate }}
-                className="absolute inset-0 rounded-full border-2 border-dashed border-[#67BCFF]"
+                className="absolute inset-0 rounded-full border-2 border-dashed border-[#E6B84C]"
               />
-              <div className="h-16 w-16 rounded-full bg-gradient-to-br from-[#2878F0] to-[#67BCFF] text-white flex items-center justify-center shadow-[0_14px_32px_-10px_rgba(40,120,240,0.55)]">
+              <div className="h-16 w-16 rounded-full bg-gradient-to-br from-[#C8922A] to-[#E6B84C] text-white flex items-center justify-center shadow-[0_14px_32px_-10px_rgba(200,146,42,0.55)]">
                 <RefreshCw className="h-6 w-6" />
               </div>
             </div>
-            <div className="hidden md:block w-28 h-1 rounded-full bg-[#DCE9F5] overflow-hidden">
+            <div className="hidden md:block w-28 h-1 rounded-full bg-[#E8DBC6] overflow-hidden">
               <motion.div
                 style={{ scaleX: lineScale, transformOrigin: "left" }}
-                className="h-full bg-gradient-to-r from-[#2878F0] to-[#67BCFF]"
+                className="h-full bg-gradient-to-r from-[#C8922A] to-[#E6B84C]"
               />
             </div>
           </div>
@@ -85,25 +85,25 @@ export const TransformationShowcase: React.FC = () => {
           {/* Target DOCX */}
           <motion.div
             style={{ x: rightX }}
-            className="surface-solid rounded-2xl p-6 flex flex-col gap-3 max-w-[260px] mx-auto w-full border-[#67BCFF]/60"
+            className="surface-solid rounded-2xl p-6 flex flex-col gap-3 max-w-[260px] mx-auto w-full border-[#E6B84C]/60"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono-tech rounded-md bg-[#DCEEFF]/65 px-2 py-0.5 text-[11px] font-medium text-[#1559C7]">
+              <span className="font-mono-tech rounded-md bg-[#F3E8D4]/65 px-2 py-0.5 text-[11px] font-medium text-[#A47118]">
                 DOCX
               </span>
-              <FileCode2 className="h-4 w-4 text-[#2878F0]" />
+              <FileCode2 className="h-4 w-4 text-[#C8922A]" />
             </div>
-            <p className="text-sm font-bold text-[#142D4E]">Editable OpenXML</p>
+            <p className="text-sm font-bold text-[#2B2118]">Editable OpenXML</p>
             <div className="flex flex-col gap-2">
-              <div className="h-2.5 w-3/4 rounded-full bg-[#2878F0]/22" />
-              <div className="h-2.5 w-full rounded-full bg-[#2878F0]/12" />
-              <div className="h-2.5 w-5/6 rounded-full bg-[#2878F0]/12" />
+              <div className="h-2.5 w-3/4 rounded-full bg-[#C8922A]/22" />
+              <div className="h-2.5 w-full rounded-full bg-[#C8922A]/12" />
+              <div className="h-2.5 w-5/6 rounded-full bg-[#C8922A]/12" />
             </div>
-            <span className="font-mono-tech text-[11px] text-[#16A675] pt-1">Valid Word package</span>
+            <span className="font-mono-tech text-[11px] text-[#1E8A63] pt-1">Valid Word package</span>
           </motion.div>
         </div>
 
-        <p className="relative z-10 text-center text-[11px] text-[#94A6B8] mt-8">
+        <p className="relative z-10 text-center text-[11px] text-[#94826D] mt-8">
           Illustrative animation showing the transformation pipeline. Upload a file above to run real server-side conversion.
         </p>
       </div>

@@ -11,7 +11,7 @@ interface AppShellProps {
 
 export const AppShell: React.FC<AppShellProps> = ({ children, showSidebar = true }) => {
   return (
-    <div className="min-h-screen flex flex-col text-[#142D4E]">
+    <div className="min-h-screen flex flex-col text-[#2B2118]">
       <Navbar />
       <div className="flex flex-1 max-w-[1440px] w-full mx-auto">
         {showSidebar && <Sidebar />}

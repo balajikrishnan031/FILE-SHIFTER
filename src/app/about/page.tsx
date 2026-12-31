@@ -23,14 +23,14 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-1 mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 lg:px-8 flex flex-col gap-12">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="surface-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1559C7] mb-5">
-            <Sparkles className="h-3.5 w-3.5 text-[#2878F0]" /> About SHIFTER
+          <span className="surface-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A47118] mb-5">
+            <Sparkles className="h-3.5 w-3.5 text-[#C8922A]" /> About SHIFTER
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#142D4E]">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#2B2118]">
             Built for calm,{" "}
-            <span className="font-editorial text-[#2878F0] font-normal">reliable</span> file work.
+            <span className="font-editorial text-[#C8922A] font-normal">reliable</span> file work.
           </h1>
-          <p className="mt-4 text-base text-[#647B95] leading-relaxed">
+          <p className="mt-4 text-base text-[#6A5A49] leading-relaxed">
             SHIFTER is a universal file transformation platform engineered with TypeScript, Next.js App Router, and real server-side processing engines — free from ad clutter, dark patterns, or fake progress bars.
           </p>
         </div>
@@ -42,9 +42,9 @@ export default function AboutPage() {
             { value: String(ffmpegCount), label: "Media tools (FFmpeg)", note: "Accurately badged at runtime" },
           ].map((stat) => (
             <div key={stat.label} className="surface-glass rounded-2xl p-6 text-center">
-              <p className="text-3xl font-bold text-[#142D4E] tabular-nums">{stat.value}</p>
-              <p className="text-sm font-semibold text-[#2878F0] mt-1">{stat.label}</p>
-              <p className="text-xs text-[#94A6B8] font-mono-tech mt-1">{stat.note}</p>
+              <p className="text-3xl font-bold text-[#2B2118] tabular-nums">{stat.value}</p>
+              <p className="text-sm font-semibold text-[#C8922A] mt-1">{stat.label}</p>
+              <p className="text-xs text-[#94826D] font-mono-tech mt-1">{stat.note}</p>
             </div>
           ))}
         </div>
@@ -75,11 +75,11 @@ export default function AboutPage() {
             const Icon = item.icon;
             return (
               <div key={item.title} className="surface-solid rounded-2xl p-6 flex flex-col gap-3">
-                <div className="h-10 w-10 rounded-xl bg-[#EAF4FF] text-[#2878F0] flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl bg-[#F5ECE0] text-[#C8922A] flex items-center justify-center">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h2 className="text-lg font-bold text-[#142D4E]">{item.title}</h2>
-                <p className="text-sm text-[#647B95] leading-relaxed">{item.desc}</p>
+                <h2 className="text-lg font-bold text-[#2B2118]">{item.title}</h2>
+                <p className="text-sm text-[#6A5A49] leading-relaxed">{item.desc}</p>
               </div>
             );
           })}
@@ -87,17 +87,17 @@ export default function AboutPage() {
 
         <section className="surface-solid rounded-2xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="flex items-start gap-3">
-            <FileCode2 className="h-5 w-5 text-[#2878F0] mt-1 shrink-0" />
+            <FileCode2 className="h-5 w-5 text-[#C8922A] mt-1 shrink-0" />
             <div>
-              <h2 className="text-base font-bold text-[#142D4E]">Inspect live runtime health &amp; API docs</h2>
-              <p className="text-sm text-[#647B95] mt-1">
+              <h2 className="text-base font-bold text-[#2B2118]">Inspect live runtime health &amp; API docs</h2>
+              <p className="text-sm text-[#6A5A49] mt-1">
                 Verify database mode, FFmpeg availability, upload caps, and every REST endpoint on the System page.
               </p>
             </div>
           </div>
           <Link
             href="/system"
-            className="text-sm font-semibold text-[#2878F0] hover:text-[#1559C7] inline-flex items-center gap-1 shrink-0"
+            className="text-sm font-semibold text-[#C8922A] hover:text-[#A47118] inline-flex items-center gap-1 shrink-0"
           >
             Open System Health <ArrowRight className="h-4 w-4" />
           </Link>

@@ -134,17 +134,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="absolute inset-0 bg-[#142D4E]/28 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#2B2118]/28 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-xl rounded-2xl bg-[#FFFFFF] border border-[#DCE9F5] shadow-[0_28px_70px_-20px_rgba(20,45,78,0.3)] overflow-hidden"
+            className="relative z-10 w-full max-w-xl rounded-2xl bg-[#FFFFFF] border border-[#E8DBC6] shadow-[0_28px_70px_-20px_rgba(43,33,24,0.3)] overflow-hidden"
           >
             <div className="flex items-center gap-3 px-4 py-3.5 rule-b">
-              <Search className="h-4.5 w-4.5 text-[#2878F0] shrink-0" />
+              <Search className="h-4.5 w-4.5 text-[#C8922A] shrink-0" />
               <input
                 ref={inputRef}
                 id="cmd-palette-search"
@@ -152,16 +152,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setActiveIdx(0); }}
                 placeholder="Search studios, tools, PDF, batch, inspector..."
-                className="flex-1 bg-transparent text-sm text-[#142D4E] placeholder-[#94A6B8] focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-[#2B2118] placeholder-[#94826D] focus:outline-none"
               />
-              <kbd className="font-mono-tech text-[10px] rounded-md bg-[#EAF4FF] border border-[#DCE9F5] px-1.5 py-0.5 text-[#647B95]">
+              <kbd className="font-mono-tech text-[10px] rounded-md bg-[#F5ECE0] border border-[#E8DBC6] px-1.5 py-0.5 text-[#6A5A49]">
                 ESC
               </kbd>
             </div>
 
             <div className="max-h-[360px] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="py-10 text-center text-xs text-[#94A6B8]">
+                <p className="py-10 text-center text-xs text-[#94826D]">
                   No matching tools or pages.
                 </p>
               ) : (
@@ -178,19 +178,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                         handleClose();
                       }}
                       className={`w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
-                        active ? "bg-[#EAF4FF]" : "hover:bg-[#F4F9FF]"
+                        active ? "bg-[#F5ECE0]" : "hover:bg-[#FBF7F0]"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${active ? "bg-[#2878F0] text-white" : "bg-[#EAF4FF] text-[#1559C7]"}`}>
+                        <div className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${active ? "bg-[#C8922A] text-white" : "bg-[#F5ECE0] text-[#A47118]"}`}>
                           <Icon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[13px] font-semibold text-[#142D4E] truncate">{item.label}</p>
-                          <p className="text-[11px] text-[#647B95] truncate">{item.desc}</p>
+                          <p className="text-[13px] font-semibold text-[#2B2118] truncate">{item.label}</p>
+                          <p className="text-[11px] text-[#6A5A49] truncate">{item.desc}</p>
                         </div>
                       </div>
-                      <span className="font-mono-tech text-[10px] text-[#94A6B8] shrink-0">
+                      <span className="font-mono-tech text-[10px] text-[#94826D] shrink-0">
                         {item.group === "Advanced Studios" ? "STUDIO" : item.group.toUpperCase()}
                       </span>
                     </button>

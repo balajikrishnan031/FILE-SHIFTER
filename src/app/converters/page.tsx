@@ -74,24 +74,24 @@ export default function ConvertersPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 rule-b">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#142D4E]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#2B2118]">
               Tools directory
             </h1>
-            <p className="text-sm text-[#647B95] mt-1 tabular-nums">
+            <p className="text-sm text-[#6A5A49] mt-1 tabular-nums">
               {filtered.length} of {TOOL_CATALOG.length} tools shown. Select any row to launch the converter.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg bg-[#EAF4FF] p-0.5 border border-[#142D4E]/6">
+            <div className="inline-flex rounded-lg bg-[#F5ECE0] p-0.5 border border-[#2B2118]/6">
               {(["all", "native", "ffmpeg"] as const).map((mode) => (
                 <button
                   key={mode}
                   onClick={() => setEngineFilter(mode)}
                   className={`px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer transition-all ${
                     engineFilter === mode
-                      ? "bg-white text-[#142D4E] shadow-[0_1px_2px_rgba(20,45,78,0.08)]"
-                      : "text-[#647B95] hover:text-[#142D4E]"
+                      ? "bg-white text-[#2B2118] shadow-[0_1px_2px_rgba(43,33,24,0.08)]"
+                      : "text-[#6A5A49] hover:text-[#2B2118]"
                   }`}
                 >
                   {mode === "all" ? "All" : mode === "native" ? "Native" : "FFmpeg"}
@@ -99,18 +99,18 @@ export default function ConvertersPage() {
               ))}
             </div>
 
-            <div className="inline-flex rounded-lg bg-[#EAF4FF] p-0.5 border border-[#142D4E]/6">
+            <div className="inline-flex rounded-lg bg-[#F5ECE0] p-0.5 border border-[#2B2118]/6">
               <button
                 onClick={() => setViewMode("list")}
                 aria-label="List view"
-                className={`p-1.5 rounded-md cursor-pointer ${viewMode === "list" ? "bg-white text-[#142D4E] shadow-sm" : "text-[#94A6B8] hover:text-[#142D4E]"}`}
+                className={`p-1.5 rounded-md cursor-pointer ${viewMode === "list" ? "bg-white text-[#2B2118] shadow-sm" : "text-[#94826D] hover:text-[#2B2118]"}`}
               >
                 <List className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => setViewMode("grid")}
                 aria-label="Grid view"
-                className={`p-1.5 rounded-md cursor-pointer ${viewMode === "grid" ? "bg-white text-[#142D4E] shadow-sm" : "text-[#94A6B8] hover:text-[#142D4E]"}`}
+                className={`p-1.5 rounded-md cursor-pointer ${viewMode === "grid" ? "bg-white text-[#2B2118] shadow-sm" : "text-[#94826D] hover:text-[#2B2118]"}`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
               </button>
@@ -131,14 +131,14 @@ export default function ConvertersPage() {
               <Link
                 key={s.href}
                 href={s.href}
-                className="group surface-glass glass-sheen rounded-xl p-3.5 flex items-center gap-3 hover:border-[#2878F0] transition-colors"
+                className="group surface-glass glass-sheen rounded-xl p-3.5 flex items-center gap-3 hover:border-[#C8922A] transition-colors"
               >
-                <div className="h-9 w-9 rounded-lg bg-[#2878F0]/12 text-[#1559C7] flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-lg bg-[#C8922A]/12 text-[#A47118] flex items-center justify-center shrink-0">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#142D4E] truncate">{s.name}</p>
-                  <p className="text-[11px] text-[#647B95] truncate">{s.desc}</p>
+                  <p className="text-xs font-bold text-[#2B2118] truncate">{s.name}</p>
+                  <p className="text-[11px] text-[#6A5A49] truncate">{s.desc}</p>
                 </div>
               </Link>
             );
@@ -148,7 +148,7 @@ export default function ConvertersPage() {
         {/* Search + Tabs */}
         <div className="flex flex-col gap-3">
           <div className="relative">
-            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#94A6B8]" />
+            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#94826D]" />
             <input
               id="tools-search"
               name="tools-search"
@@ -167,8 +167,8 @@ export default function ConvertersPage() {
                 onClick={() => setCategory(cat.id)}
                 className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   category === cat.id
-                    ? "bg-[#142D4E] text-white"
-                    : "bg-white border border-[#142D4E]/10 text-[#647B95] hover:border-[#142D4E]/25 hover:text-[#142D4E]"
+                    ? "bg-[#2B2118] text-white"
+                    : "bg-white border border-[#2B2118]/10 text-[#6A5A49] hover:border-[#2B2118]/25 hover:text-[#2B2118]"
                 }`}
               >
                 {cat.name}
@@ -179,11 +179,11 @@ export default function ConvertersPage() {
 
         {/* Results */}
         {filtered.length === 0 ? (
-          <div className="surface-solid rounded-2xl p-12 text-center text-sm text-[#647B95]">
+          <div className="surface-solid rounded-2xl p-12 text-center text-sm text-[#6A5A49]">
             No tools match your filters. Try clearing the search box.
           </div>
         ) : viewMode === "list" ? (
-          <div className="surface-solid rounded-2xl overflow-hidden divide-y divide-[#142D4E]/8">
+          <div className="surface-solid rounded-2xl overflow-hidden divide-y divide-[#2B2118]/8">
             {filtered.map((tool) => {
               const Icon = CATEGORY_ICONS[tool.category] || FileText;
               const href = tool.tool
@@ -193,15 +193,15 @@ export default function ConvertersPage() {
                 <Link
                   key={tool.id}
                   href={href}
-                  className="group grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-4 px-5 py-3.5 hover:bg-[#F4F9FF] transition-colors"
+                  className="group grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-4 px-5 py-3.5 hover:bg-[#FBF7F0] transition-colors"
                 >
                   <div className="md:col-span-4 flex items-center gap-3 min-w-0">
-                    <div className="h-8 w-8 rounded-lg bg-[#EAF4FF] text-[#2878F0] flex items-center justify-center shrink-0">
+                    <div className="h-8 w-8 rounded-lg bg-[#F5ECE0] text-[#C8922A] flex items-center justify-center shrink-0">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <span className="text-sm font-medium text-[#142D4E] truncate">{tool.name}</span>
+                    <span className="text-sm font-medium text-[#2B2118] truncate">{tool.name}</span>
                   </div>
-                  <p className="md:col-span-5 text-xs text-[#647B95] truncate">{tool.desc}</p>
+                  <p className="md:col-span-5 text-xs text-[#6A5A49] truncate">{tool.desc}</p>
                   <div className="md:col-span-3 flex items-center md:justify-end gap-2.5">
                     {user && (
                       <button
@@ -212,13 +212,13 @@ export default function ConvertersPage() {
                           toggleFavoriteTool(tool.id);
                         }}
                         aria-label="Toggle favourite"
-                        className="p-1 rounded hover:bg-[#EAF4FF] cursor-pointer"
+                        className="p-1 rounded hover:bg-[#F5ECE0] cursor-pointer"
                       >
-                        <Star className={`h-3.5 w-3.5 ${favSet.has(tool.id) ? "fill-[#2878F0] text-[#2878F0]" : "text-[#94A6B8]"}`} />
+                        <Star className={`h-3.5 w-3.5 ${favSet.has(tool.id) ? "fill-[#C8922A] text-[#C8922A]" : "text-[#94826D]"}`} />
                       </button>
                     )}
                     <EngineBadge engine={tool.engine} label={tool.engineLabel} ffmpegAvailable={ffmpegAvailable} />
-                    <ArrowRight className="h-3.5 w-3.5 text-[#94A6B8] group-hover:text-[#2878F0] group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#94826D] group-hover:text-[#C8922A] group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                 </Link>
               );
@@ -235,21 +235,21 @@ export default function ConvertersPage() {
                 <Link
                   key={tool.id}
                   href={href}
-                  className="group surface-solid rounded-xl p-4.5 hover:border-[#2878F0]/35 hover:shadow-[0_6px_18px_-10px_rgba(40,120,240,0.28)] transition-all flex flex-col justify-between gap-3"
+                  className="group surface-solid rounded-xl p-4.5 hover:border-[#C8922A]/35 hover:shadow-[0_6px_18px_-10px_rgba(200,146,42,0.28)] transition-all flex flex-col justify-between gap-3"
                 >
                   <div className="flex flex-col gap-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="h-8 w-8 rounded-lg bg-[#EAF4FF] text-[#2878F0] flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg bg-[#F5ECE0] text-[#C8922A] flex items-center justify-center">
                         <Icon className="h-4 w-4" />
                       </div>
                       <EngineBadge engine={tool.engine} label={tool.engineLabel} ffmpegAvailable={ffmpegAvailable} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-[#142D4E]">{tool.name}</h3>
-                      <p className="text-xs text-[#647B95] mt-0.5 leading-relaxed line-clamp-2">{tool.desc}</p>
+                      <h3 className="text-sm font-semibold text-[#2B2118]">{tool.name}</h3>
+                      <p className="text-xs text-[#6A5A49] mt-0.5 leading-relaxed line-clamp-2">{tool.desc}</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#2878F0]">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#C8922A]">
                     Open <ArrowRight className="h-3 w-3" />
                   </span>
                 </Link>

@@ -12,25 +12,25 @@ async function LoginContent({ searchParams }: { searchParams: Promise<{ mode?: s
     <div className="flex-1 mx-auto max-w-5xl w-full px-4 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 items-center gap-10">
       <div className="md:col-span-6 flex flex-col gap-5">
         <Logo size="lg" animateOnce={false} />
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#142D4E] leading-tight">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#2B2118] leading-tight">
           {defaultMode === "register" ? (
-            <>Start organizing every <span className="font-editorial text-[#2878F0] font-normal">shift.</span></>
+            <>Start organizing every <span className="font-editorial text-[#C8922A] font-normal">shift.</span></>
           ) : (
-            <>Welcome back to your <span className="font-editorial text-[#2878F0] font-normal">workspace.</span></>
+            <>Welcome back to your <span className="font-editorial text-[#C8922A] font-normal">workspace.</span></>
           )}
         </h1>
-        <p className="text-sm sm:text-base text-[#647B95] leading-relaxed max-w-md">
+        <p className="text-sm sm:text-base text-[#6A5A49] leading-relaxed max-w-md">
           Keep a searchable record of converted files, customize default compression quality, and manage temporary outputs securely.
         </p>
-        <ul className="flex flex-col gap-2.5 text-sm text-[#647B95] pt-2">
+        <ul className="flex flex-col gap-2.5 text-sm text-[#6A5A49] pt-2">
           <li className="inline-flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#16A675]" /> Password hashing via Node scrypt
+            <CheckCircle2 className="h-4 w-4 text-[#1E8A63]" /> Password hashing via Node scrypt
           </li>
           <li className="inline-flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#2878F0]" /> Signed HttpOnly session cookies
+            <CheckCircle2 className="h-4 w-4 text-[#C8922A]" /> Signed HttpOnly session cookies
           </li>
           <li className="inline-flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#1559C7]" /> Persistent history &amp; preferences
+            <CheckCircle2 className="h-4 w-4 text-[#A47118]" /> Persistent history &amp; preferences
           </li>
         </ul>
       </div>
@@ -46,7 +46,7 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ mo
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <Suspense fallback={<div className="flex-1 flex items-center justify-center text-[#94A6B8] text-sm">Loading...</div>}>
+      <Suspense fallback={<div className="flex-1 flex items-center justify-center text-[#94826D] text-sm">Loading...</div>}>
         <LoginContent searchParams={searchParams} />
       </Suspense>
     </div>

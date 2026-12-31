@@ -22,7 +22,7 @@ import {
   Cell,
 } from "recharts";
 
-const COLORS = ["#2878F0", "#1559C7", "#67BCFF", "#16A675", "#647B95", "#B9E9FF"];
+const COLORS = ["#C8922A", "#A47118", "#E6B84C", "#1E8A63", "#6A5A49", "#F6DC8A"];
 type AdminTab = "overview" | "users" | "conversions" | "analytics" | "audit" | "storage";
 
 export default function AdminPage() {
@@ -95,7 +95,7 @@ export default function AdminPage() {
   if (loading || !user || user.role !== "admin") {
     return (
       <AppShell>
-        <div className="py-24 text-center text-[#94A6B8] text-sm">Verifying admin access...</div>
+        <div className="py-24 text-center text-[#94826D] text-sm">Verifying admin access...</div>
       </AppShell>
     );
   }
@@ -114,29 +114,29 @@ export default function AdminPage() {
       <div className="flex flex-col gap-6 max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-4 pb-5 rule-b">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E]">Admin Command Center</h1>
-            <p className="text-sm text-[#647B95] mt-1">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118]">Admin Command Center</h1>
+            <p className="text-sm text-[#6A5A49] mt-1">
               Real database analytics, user records, audit logs, and storage management.
             </p>
           </div>
           <button
             type="button"
             onClick={loadData}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9F5] bg-white hover:bg-[#F4F9FF] px-3.5 py-2 text-xs font-semibold text-[#142D4E] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8DBC6] bg-white hover:bg-[#FBF7F0] px-3.5 py-2 text-xs font-semibold text-[#2B2118] cursor-pointer"
           >
-            <RefreshCw className={`h-3.5 w-3.5 text-[#2878F0] ${fetching ? "animate-spin" : ""}`} /> Refresh
+            <RefreshCw className={`h-3.5 w-3.5 text-[#C8922A] ${fetching ? "animate-spin" : ""}`} /> Refresh
           </button>
         </div>
 
         {/* Admin View Tabs (Screens #25–30) */}
-        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#EAF4FF] p-1 border border-[#DCE9F5] w-fit">
+        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#F5ECE0] p-1 border border-[#E8DBC6] w-fit">
           {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                tab === t.id ? "bg-white text-[#2878F0] shadow-sm" : "text-[#647B95] hover:text-[#142D4E]"
+                tab === t.id ? "bg-white text-[#C8922A] shadow-sm" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               {t.label}
@@ -145,7 +145,7 @@ export default function AdminPage() {
         </div>
 
         {cleanMsg && (
-          <div className="inline-flex items-center gap-2 rounded-xl border border-[#16A675]/25 bg-[#16A675]/10 px-4 py-2 text-xs font-medium text-[#107E58] w-fit">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-[#1E8A63]/25 bg-[#1E8A63]/10 px-4 py-2 text-xs font-medium text-[#166E4E] w-fit">
             <CheckCircle2 className="h-4 w-4" /> {cleanMsg}
           </div>
         )}
@@ -153,26 +153,26 @@ export default function AdminPage() {
         {stats && (
           <>
             {(tab === "overview" || tab === "analytics") && (
-              <div className="surface-solid rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DCE9F5]">
+              <div className="surface-solid rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E8DBC6]">
                 <div className="p-5">
-                  <p className="text-xs text-[#94A6B8]">Total Conversions</p>
-                  <p className="mt-1 text-2xl font-bold text-[#142D4E] tabular-nums">{stats.totalConversions}</p>
-                  <p className="text-[11px] text-[#647B95] mt-0.5 tabular-nums">{stats.guestConversions} guest</p>
+                  <p className="text-xs text-[#94826D]">Total Conversions</p>
+                  <p className="mt-1 text-2xl font-bold text-[#2B2118] tabular-nums">{stats.totalConversions}</p>
+                  <p className="text-[11px] text-[#6A5A49] mt-0.5 tabular-nums">{stats.guestConversions} guest</p>
                 </div>
                 <div className="p-5">
-                  <p className="text-xs text-[#94A6B8]">Users</p>
-                  <p className="mt-1 text-2xl font-bold text-[#142D4E] tabular-nums">{stats.totalUsers}</p>
-                  <p className="text-[11px] text-[#647B95] mt-0.5 tabular-nums">{stats.adminUsers} admin</p>
+                  <p className="text-xs text-[#94826D]">Users</p>
+                  <p className="mt-1 text-2xl font-bold text-[#2B2118] tabular-nums">{stats.totalUsers}</p>
+                  <p className="text-[11px] text-[#6A5A49] mt-0.5 tabular-nums">{stats.adminUsers} admin</p>
                 </div>
                 <div className="p-5">
-                  <p className="text-xs text-[#94A6B8]">Temp Disk</p>
-                  <p className="mt-1 text-2xl font-bold text-[#142D4E] tabular-nums">{formatBytes(stats.tempDiskBytes)}</p>
-                  <p className="text-[11px] text-[#647B95] mt-0.5 tabular-nums">{stats.tempFilesCount} files</p>
+                  <p className="text-xs text-[#94826D]">Temp Disk</p>
+                  <p className="mt-1 text-2xl font-bold text-[#2B2118] tabular-nums">{formatBytes(stats.tempDiskBytes)}</p>
+                  <p className="text-[11px] text-[#6A5A49] mt-0.5 tabular-nums">{stats.tempFilesCount} files</p>
                 </div>
                 <div className="p-5">
-                  <p className="text-xs text-[#94A6B8]">Avg Speed</p>
-                  <p className="mt-1 text-2xl font-bold text-[#142D4E] tabular-nums">{formatDuration(stats.avgDurationMs)}</p>
-                  <p className="text-[11px] text-[#16A675] mt-0.5 tabular-nums">Saved {formatBytes(stats.totalBytesSaved)}</p>
+                  <p className="text-xs text-[#94826D]">Avg Speed</p>
+                  <p className="mt-1 text-2xl font-bold text-[#2B2118] tabular-nums">{formatDuration(stats.avgDurationMs)}</p>
+                  <p className="text-[11px] text-[#1E8A63] mt-0.5 tabular-nums">Saved {formatBytes(stats.totalBytesSaved)}</p>
                 </div>
               </div>
             )}
@@ -180,38 +180,38 @@ export default function AdminPage() {
             {(tab === "overview" || tab === "analytics") && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="surface-solid rounded-2xl p-5">
-                  <h2 className="text-sm font-bold text-[#142D4E] mb-4">7-Day Activity</h2>
+                  <h2 className="text-sm font-bold text-[#2B2118] mb-4">7-Day Activity</h2>
                   <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={stats.dailyTrends}>
                         <defs>
                           <linearGradient id="bpArea" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#2878F0" stopOpacity={0.22} />
-                            <stop offset="100%" stopColor="#B9E9FF" stopOpacity={0.02} />
+                            <stop offset="0%" stopColor="#C8922A" stopOpacity={0.22} />
+                            <stop offset="100%" stopColor="#F6DC8A" stopOpacity={0.02} />
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#DCE9F5" vertical={false} />
-                        <XAxis dataKey="date" stroke="#94A6B8" fontSize={11} tickLine={false} axisLine={false} />
-                        <YAxis allowDecimals={false} stroke="#94A6B8" fontSize={11} tickLine={false} axisLine={false} />
-                        <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #DCE9F5", borderRadius: "10px", fontSize: "12px" }} />
-                        <Area type="monotone" dataKey="conversions" stroke="#2878F0" strokeWidth={2} fill="url(#bpArea)" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E8DBC6" vertical={false} />
+                        <XAxis dataKey="date" stroke="#94826D" fontSize={11} tickLine={false} axisLine={false} />
+                        <YAxis allowDecimals={false} stroke="#94826D" fontSize={11} tickLine={false} axisLine={false} />
+                        <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #E8DBC6", borderRadius: "10px", fontSize: "12px" }} />
+                        <Area type="monotone" dataKey="conversions" stroke="#C8922A" strokeWidth={2} fill="url(#bpArea)" />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
 
                 <div className="surface-solid rounded-2xl p-5">
-                  <h2 className="text-sm font-bold text-[#142D4E] mb-4">Top Formats</h2>
+                  <h2 className="text-sm font-bold text-[#2B2118] mb-4">Top Formats</h2>
                   {stats.formatStats.length === 0 ? (
-                    <div className="h-56 flex items-center justify-center text-xs text-[#94A6B8]">No conversions yet.</div>
+                    <div className="h-56 flex items-center justify-center text-xs text-[#94826D]">No conversions yet.</div>
                   ) : (
                     <div className="h-56">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={stats.formatStats} layout="vertical" margin={{ left: 16 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#DCE9F5" horizontal={false} />
-                          <XAxis type="number" allowDecimals={false} stroke="#94A6B8" fontSize={11} tickLine={false} axisLine={false} />
-                          <YAxis dataKey="name" type="category" width={92} stroke="#647B95" fontSize={11} tickLine={false} axisLine={false} />
-                          <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #DCE9F5", borderRadius: "10px", fontSize: "12px" }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#E8DBC6" horizontal={false} />
+                          <XAxis type="number" allowDecimals={false} stroke="#94826D" fontSize={11} tickLine={false} axisLine={false} />
+                          <YAxis dataKey="name" type="category" width={92} stroke="#6A5A49" fontSize={11} tickLine={false} axisLine={false} />
+                          <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #E8DBC6", borderRadius: "10px", fontSize: "12px" }} />
                           <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={20}>
                             {stats.formatStats.map((_, i) => (
                               <Cell key={i} fill={COLORS[i % COLORS.length]} />
@@ -227,13 +227,13 @@ export default function AdminPage() {
 
             {(tab === "overview" || tab === "users") && (
               <div className="surface-solid rounded-2xl overflow-hidden">
-                <div className="px-5 py-3.5 rule-b bg-[#F4F9FF] text-sm font-bold text-[#142D4E]">
+                <div className="px-5 py-3.5 rule-b bg-[#FBF7F0] text-sm font-bold text-[#2B2118]">
                   User Management ({users.length})
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="rule-b text-[#94A6B8] font-semibold uppercase tracking-wider text-[10px]">
+                      <tr className="rule-b text-[#94826D] font-semibold uppercase tracking-wider text-[10px]">
                         <th className="py-2.5 pl-5 pr-3">Name</th>
                         <th className="py-2.5 px-3">Email</th>
                         <th className="py-2.5 px-3">Role</th>
@@ -241,14 +241,14 @@ export default function AdminPage() {
                         <th className="py-2.5 pl-3 pr-5 text-right">Shifts</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DCE9F5]">
+                    <tbody className="divide-y divide-[#E8DBC6]">
                       {users.map((u) => (
-                        <tr key={u.id} className="hover:bg-[#F4F9FF]/60">
-                          <td className="py-3 pl-5 pr-3 font-semibold text-[#142D4E]">{u.name}</td>
-                          <td className="py-3 px-3 text-[#647B95]">{u.email}</td>
-                          <td className="py-3 px-3 capitalize font-medium text-[#2878F0]">{u.role}</td>
-                          <td className="py-3 px-3 text-[#94A6B8] tabular-nums">{new Date(u.createdAt).toLocaleDateString()}</td>
-                          <td className="py-3 pl-3 pr-5 text-right font-mono-tech text-[#142D4E]">{u.totalConversions}</td>
+                        <tr key={u.id} className="hover:bg-[#FBF7F0]/60">
+                          <td className="py-3 pl-5 pr-3 font-semibold text-[#2B2118]">{u.name}</td>
+                          <td className="py-3 px-3 text-[#6A5A49]">{u.email}</td>
+                          <td className="py-3 px-3 capitalize font-medium text-[#C8922A]">{u.role}</td>
+                          <td className="py-3 px-3 text-[#94826D] tabular-nums">{new Date(u.createdAt).toLocaleDateString()}</td>
+                          <td className="py-3 pl-3 pr-5 text-right font-mono-tech text-[#2B2118]">{u.totalConversions}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -259,22 +259,22 @@ export default function AdminPage() {
 
             {tab === "conversions" && (
               <div className="surface-solid rounded-2xl overflow-hidden">
-                <div className="px-5 py-3.5 rule-b bg-[#F4F9FF] text-sm font-bold text-[#142D4E]">
+                <div className="px-5 py-3.5 rule-b bg-[#FBF7F0] text-sm font-bold text-[#2B2118]">
                   Recent Conversions
                 </div>
-                <div className="divide-y divide-[#DCE9F5]">
+                <div className="divide-y divide-[#E8DBC6]">
                   {stats.recentConversions.length === 0 ? (
-                    <p className="p-8 text-center text-xs text-[#94A6B8]">No conversions recorded yet.</p>
+                    <p className="p-8 text-center text-xs text-[#94826D]">No conversions recorded yet.</p>
                   ) : (
                     stats.recentConversions.map((c) => (
                       <div key={c.id} className="px-5 py-3.5 flex items-center justify-between gap-4 text-xs">
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#142D4E] truncate">{c.originalName}</p>
-                          <p className="font-mono-tech text-[#647B95] mt-0.5 uppercase">
+                          <p className="font-semibold text-[#2B2118] truncate">{c.originalName}</p>
+                          <p className="font-mono-tech text-[#6A5A49] mt-0.5 uppercase">
                             {c.fromFormat} &rarr; {c.toFormat} &middot; {c.engine}
                           </p>
                         </div>
-                        <span className="font-mono-tech text-[#94A6B8] shrink-0">{formatDuration(c.durationMs)}</span>
+                        <span className="font-mono-tech text-[#94826D] shrink-0">{formatDuration(c.durationMs)}</span>
                       </div>
                     ))
                   )}
@@ -284,18 +284,18 @@ export default function AdminPage() {
 
             {(tab === "overview" || tab === "audit") && (
               <div className="surface-solid rounded-2xl overflow-hidden">
-                <div className="px-5 py-3.5 rule-b bg-[#F4F9FF] text-sm font-bold text-[#142D4E]">
+                <div className="px-5 py-3.5 rule-b bg-[#FBF7F0] text-sm font-bold text-[#2B2118]">
                   Audit Logs
                 </div>
-                <div className="divide-y divide-[#DCE9F5] max-h-80 overflow-y-auto">
+                <div className="divide-y divide-[#E8DBC6] max-h-80 overflow-y-auto">
                   {stats.recentLogs.map((log) => (
                     <div key={log.id} className="px-5 py-3 text-xs">
                       <div className="flex justify-between gap-2">
-                        <span className="font-mono-tech font-semibold text-[#2878F0]">{log.action}</span>
-                        <span className="text-[#94A6B8] tabular-nums">{new Date(log.createdAt).toLocaleTimeString()}</span>
+                        <span className="font-mono-tech font-semibold text-[#C8922A]">{log.action}</span>
+                        <span className="text-[#94826D] tabular-nums">{new Date(log.createdAt).toLocaleTimeString()}</span>
                       </div>
-                      <p className="text-[#142D4E] mt-0.5">{log.details}</p>
-                      <p className="text-[#94A6B8] text-[11px]">{log.actorEmail}</p>
+                      <p className="text-[#2B2118] mt-0.5">{log.details}</p>
+                      <p className="text-[#94826D] text-[11px]">{log.actorEmail}</p>
                     </div>
                   ))}
                 </div>
@@ -305,15 +305,15 @@ export default function AdminPage() {
             {tab === "storage" && (
               <div className="surface-solid rounded-2xl p-6 flex flex-col gap-5">
                 <div>
-                  <h2 className="text-base font-bold text-[#142D4E]">Storage Management</h2>
-                  <p className="text-xs text-[#647B95] mt-1">
-                    Currently storing <strong className="text-[#142D4E]">{stats.tempFilesCount}</strong> temporary file(s) using{" "}
-                    <strong className="text-[#142D4E] font-mono-tech">{formatBytes(stats.tempDiskBytes)}</strong>.
+                  <h2 className="text-base font-bold text-[#2B2118]">Storage Management</h2>
+                  <p className="text-xs text-[#6A5A49] mt-1">
+                    Currently storing <strong className="text-[#2B2118]">{stats.tempFilesCount}</strong> temporary file(s) using{" "}
+                    <strong className="text-[#2B2118] font-mono-tech">{formatBytes(stats.tempDiskBytes)}</strong>.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <MagneticButton variant="secondary" onClick={() => handleCleanup("expired")}>
-                    <Trash2 className="h-4 w-4 text-[#E5A13A]" /> Clean Expired Files
+                    <Trash2 className="h-4 w-4 text-[#D48A1E]" /> Clean Expired Files
                   </MagneticButton>
                   <MagneticButton variant="danger" onClick={() => setConfirmPurgeOpen(true)}>
                     <Trash2 className="h-4 w-4" /> Purge All Temp Files

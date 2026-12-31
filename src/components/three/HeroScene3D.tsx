@@ -15,50 +15,50 @@ interface FloatCardSpec {
 }
 
 const FLOAT_CARDS: FloatCardSpec[] = [
-  { code: "PDF", label: "Document", accent: "#2878F0", x: -4.2, y: 1.05, z: -0.6, rotZ: -0.14, phase: 0.0, speed: 0.55 },
-  { code: "DOCX", label: "OpenXML", accent: "#1559C7", x: 4.15, y: 1.25, z: -1.1, rotZ: 0.16, phase: 1.5, speed: 0.48 },
-  { code: "JPG", label: "Image", accent: "#4CA4FF", x: -4.65, y: -1.35, z: -1.4, rotZ: 0.11, phase: 3.0, speed: 0.52 },
-  { code: "ZIP", label: "Archive", accent: "#6C5CE7", x: 4.45, y: -1.2, z: -0.8, rotZ: -0.13, phase: 4.2, speed: 0.44 },
+  { code: "PDF", label: "Document", accent: "#C8922A", x: -4.2, y: 1.05, z: -0.6, rotZ: -0.14, phase: 0.0, speed: 0.55 },
+  { code: "DOCX", label: "OpenXML", accent: "#A47118", x: 4.15, y: 1.25, z: -1.1, rotZ: 0.16, phase: 1.5, speed: 0.48 },
+  { code: "JPG", label: "Image", accent: "#D4A036", x: -4.65, y: -1.35, z: -1.4, rotZ: 0.11, phase: 3.0, speed: 0.52 },
+  { code: "ZIP", label: "Archive", accent: "#B4831D", x: 4.45, y: -1.2, z: -0.8, rotZ: -0.13, phase: 4.2, speed: 0.44 },
 ];
 
-function createGlassSheetTexture(THREE: typeof import("three"), spec: FloatCardSpec) {
+function createGoldSheetTexture(THREE: typeof import("three"), spec: FloatCardSpec) {
   const c = document.createElement("canvas");
   c.width = 320;
   c.height = 410;
   const ctx = c.getContext("2d")!;
 
   const grad = ctx.createLinearGradient(0, 0, 320, 410);
-  grad.addColorStop(0, "rgba(255, 255, 255, 0.94)");
-  grad.addColorStop(1, "rgba(234, 244, 255, 0.84)");
+  grad.addColorStop(0, "rgba(255, 253, 246, 0.92)");
+  grad.addColorStop(1, "rgba(244, 232, 206, 0.78)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 320, 410);
 
-  // Subtle sky-blue top ribbon
+  // Subtle gold top ribbon
   ctx.fillStyle = spec.accent;
   ctx.fillRect(0, 0, 320, 8);
 
   // Format badge
-  ctx.fillStyle = "rgba(40, 120, 240, 0.12)";
+  ctx.fillStyle = "rgba(200, 146, 42, 0.16)";
   ctx.fillRect(28, 36, 100, 38);
   ctx.fillStyle = spec.accent;
   ctx.font = "700 22px system-ui, -apple-system, sans-serif";
   ctx.fillText(spec.code, 46, 62);
 
-  ctx.fillStyle = "#142D4E";
+  ctx.fillStyle = "#2B2118";
   ctx.font = "600 22px system-ui, -apple-system, sans-serif";
   ctx.fillText(spec.label, 28, 128);
 
   // Soft minimal content lines
   [240, 195, 255, 165, 215].forEach((w, i) => {
-    ctx.fillStyle = i === 0 ? "rgba(40, 120, 240, 0.2)" : "rgba(20, 45, 78, 0.08)";
+    ctx.fillStyle = i === 0 ? "rgba(164, 113, 24, 0.22)" : "rgba(43, 33, 24, 0.08)";
     ctx.fillRect(28, 166 + i * 32, w, 10);
   });
 
-  ctx.fillStyle = "rgba(40, 120, 240, 0.18)";
+  ctx.fillStyle = "rgba(164, 113, 24, 0.2)";
   ctx.fillRect(28, 344, 264, 1.5);
-  ctx.fillStyle = "#647B95";
+  ctx.fillStyle = "#6A5A49";
   ctx.font = "500 14px system-ui, -apple-system, sans-serif";
-  ctx.fillText("SHIFTER · SKY GLASS", 28, 376);
+  ctx.fillText("SHIFTER · GOLDEN GLASS", 28, 376);
 
   const tex = new THREE.CanvasTexture(c);
   tex.anisotropy = 2;
@@ -67,7 +67,7 @@ function createGlassSheetTexture(THREE: typeof import("three"), spec: FloatCardS
 }
 
 /**
- * Frameless full-bleed background 3D Sky Glass scene.
+ * Frameless full-bleed background 3D Golden Sandal Glass scene.
  * Optimized for low-end laptops (DPR <= 1.5, pauses offscreen, honors reduced motion).
  */
 export const HeroScene3D: React.FC = () => {
@@ -103,7 +103,7 @@ export const HeroScene3D: React.FC = () => {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(w, h);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.08;
+        renderer.toneMappingExposure = 1.06;
 
         container.innerHTML = "";
         container.appendChild(renderer.domElement);
@@ -112,24 +112,24 @@ export const HeroScene3D: React.FC = () => {
         const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
         camera.position.set(0, 0, 9.2);
 
-        // Cool crisp sky-blue & lavender studio lighting
-        scene.add(new THREE.AmbientLight(0xf2f8ff, 1.65));
-        const key = new THREE.DirectionalLight(0xeef6ff, 1.85);
+        // Warm champagne & golden studio lighting
+        scene.add(new THREE.AmbientLight(0xfff8ea, 1.6));
+        const key = new THREE.DirectionalLight(0xfff3d4, 1.85);
         key.position.set(5, 6, 7);
         scene.add(key);
-        const rim = new THREE.PointLight(0x67bcff, 3.2, 20);
+        const rim = new THREE.PointLight(0xe6b84c, 3.2, 20);
         rim.position.set(-6, 2, 3);
         scene.add(rim);
-        const lavenderFill = new THREE.PointLight(0xdcd8ff, 2.8, 20);
-        lavenderFill.position.set(6, -2, 3);
-        scene.add(lavenderFill);
+        const warmFill = new THREE.PointLight(0xf6dc8a, 2.4, 20);
+        warmFill.position.set(6, -2, 3);
+        scene.add(warmFill);
 
-        // Sweeping translucent orbital rings behind the center title
+        // Subtle sweeping translucent golden orbital rings behind the center title
         const ringGeo1 = new THREE.TorusGeometry(3.65, 0.035, 18, 96);
         const ringMat1 = new THREE.MeshPhysicalMaterial({
-          color: 0x67bcff,
-          roughness: 0.18,
-          metalness: 0.35,
+          color: 0xe6b84c,
+          roughness: 0.2,
+          metalness: 0.45,
           transparent: true,
           opacity: 0.34,
           clearcoat: 1,
@@ -141,11 +141,11 @@ export const HeroScene3D: React.FC = () => {
 
         const ringGeo2 = new THREE.TorusGeometry(4.55, 0.024, 16, 96);
         const ringMat2 = new THREE.MeshPhysicalMaterial({
-          color: 0x2878f0,
-          roughness: 0.22,
-          metalness: 0.3,
+          color: 0xc8922a,
+          roughness: 0.25,
+          metalness: 0.38,
           transparent: true,
-          opacity: 0.2,
+          opacity: 0.22,
         });
         const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
         ring2.position.set(0, 0, -2.8);
@@ -153,14 +153,14 @@ export const HeroScene3D: React.FC = () => {
         ring2.rotation.y = 0.28;
         scene.add(ring2);
 
-        // Soft floating glass spheres
+        // Soft floating champagne glass spheres
         const sphereGeo = new THREE.SphereGeometry(0.42, 22, 22);
         const sphereMat = new THREE.MeshPhysicalMaterial({
-          color: 0xb9e9ff,
-          roughness: 0.12,
+          color: 0xf6dc8a,
+          roughness: 0.14,
           metalness: 0.08,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.38,
           clearcoat: 1,
         });
         const spheres = [
@@ -177,36 +177,36 @@ export const HeroScene3D: React.FC = () => {
           return { mesh: m, baseY: cfg.y, baseX: cfg.x, phase: cfg.p };
         });
 
-        // Floating translucent glass format slabs
+        // Floating frameless golden glass format slabs
         const sheetGeo = new THREE.BoxGeometry(1.48, 1.92, 0.055);
         const edgeMat = new THREE.MeshPhysicalMaterial({
-          color: 0xb9e9ff,
-          roughness: 0.18,
-          metalness: 0.22,
+          color: 0xf6dc8a,
+          roughness: 0.22,
+          metalness: 0.3,
           transparent: true,
           opacity: 0.65,
         });
 
         const cards = FLOAT_CARDS.map((spec) => {
-          const tex = createGlassSheetTexture(THREE, spec);
+          const tex = createGoldSheetTexture(THREE, spec);
           const frontMat = new THREE.MeshStandardMaterial({
             map: tex,
-            roughness: 0.28,
-            metalness: 0.05,
+            roughness: 0.3,
+            metalness: 0.06,
             transparent: true,
-            opacity: 0.88,
+            opacity: 0.85,
           });
           const backMat = new THREE.MeshStandardMaterial({
-            color: 0xeaf4ff,
-            roughness: 0.3,
+            color: 0xf7eedc,
+            roughness: 0.35,
             transparent: true,
-            opacity: 0.76,
+            opacity: 0.74,
           });
           const mesh = new THREE.Mesh(sheetGeo, [edgeMat, edgeMat, edgeMat, edgeMat, frontMat, backMat]);
           mesh.add(
             new THREE.LineSegments(
               new THREE.EdgesGeometry(sheetGeo),
-              new THREE.LineBasicMaterial({ color: 0x2878f0, transparent: true, opacity: 0.24 })
+              new THREE.LineBasicMaterial({ color: 0xc8922a, transparent: true, opacity: 0.28 })
             )
           );
           mesh.position.set(spec.x, spec.y, spec.z);

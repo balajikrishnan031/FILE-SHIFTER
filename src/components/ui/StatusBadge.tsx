@@ -16,8 +16,8 @@ export const EngineBadge: React.FC<EngineBadgeProps> = ({
 }) => {
   if (engine === "native") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A675]/10 border border-[#16A675]/20 px-2.5 py-0.5 text-[11px] font-medium text-[#107E58] whitespace-nowrap">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#16A675]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E8A63]/10 border border-[#1E8A63]/20 px-2.5 py-0.5 text-[11px] font-medium text-[#166E4E] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#1E8A63]" />
         {label || "Native Ready"}
       </span>
     );
@@ -25,20 +25,20 @@ export const EngineBadge: React.FC<EngineBadgeProps> = ({
 
   if (engine === "ffmpeg") {
     return ffmpegAvailable ? (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2878F0]/10 border border-[#2878F0]/22 px-2.5 py-0.5 text-[11px] font-medium text-[#1559C7] whitespace-nowrap">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#2878F0]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8922A]/10 border border-[#C8922A]/22 px-2.5 py-0.5 text-[11px] font-medium text-[#A47118] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#C8922A]" />
         {label || "FFmpeg Ready"}
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E5A13A]/12 border border-[#E5A13A]/28 px-2.5 py-0.5 text-[11px] font-medium text-[#9A6816] whitespace-nowrap">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#E5A13A]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D48A1E]/12 border border-[#D48A1E]/28 px-2.5 py-0.5 text-[11px] font-medium text-[#A36A14] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#D48A1E]" />
         FFmpeg Required
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4FF] border border-[#DCE9F5] px-2.5 py-0.5 text-[11px] font-medium text-[#647B95] whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5ECE0] border border-[#E8DBC6] px-2.5 py-0.5 text-[11px] font-medium text-[#6A5A49] whitespace-nowrap">
       {label || "Planned"}
     </span>
   );

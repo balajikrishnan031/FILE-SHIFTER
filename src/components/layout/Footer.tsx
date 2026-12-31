@@ -12,63 +12,63 @@ export const Footer: React.FC = () => {
             <Link href="/" className="w-fit">
               <Logo size="md" animateOnce={false} />
             </Link>
-            <p className="text-sm text-[#647B95] max-w-xs leading-relaxed">
-              A new dimension of file transformation. Convert, compress, inspect, and share files in one calm Sky Glass workspace.
+            <p className="text-sm text-[#6A5A49] max-w-xs leading-relaxed">
+              A new dimension of file transformation. Convert, compress, inspect, and share files in one calm Golden Sandal Glass workspace.
             </p>
           </div>
 
           {/* STUDIOS */}
           <div className="col-span-1 md:col-span-2 flex flex-col gap-2.5 text-sm">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94A6B8] mb-1">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94826D] mb-1">
               Studios
             </h3>
-            <Link href="/pdf-studio" className="text-[#647B95] hover:text-[#2878F0] transition-colors">PDF Studio</Link>
-            <Link href="/batch" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Batch Converter</Link>
-            <Link href="/inspector" className="text-[#647B95] hover:text-[#2878F0] transition-colors">File Inspector</Link>
-            <Link href="/dev-tools" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Dev Utilities</Link>
+            <Link href="/pdf-studio" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">PDF Studio</Link>
+            <Link href="/batch" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Batch Converter</Link>
+            <Link href="/inspector" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">File Inspector</Link>
+            <Link href="/dev-tools" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Dev Utilities</Link>
           </div>
 
           {/* TOOLS */}
           <div className="col-span-1 md:col-span-2 flex flex-col gap-2.5 text-sm">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94A6B8] mb-1">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94826D] mb-1">
               Tools
             </h3>
-            <Link href="/converters" className="text-[#647B95] hover:text-[#2878F0] transition-colors">All 47 Tools</Link>
-            <Link href="/converter/document" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Documents</Link>
-            <Link href="/converter/image" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Images</Link>
-            <Link href="/converter/utility" className="text-[#647B95] hover:text-[#2878F0] transition-colors">QR &amp; Utilities</Link>
+            <Link href="/converters" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">All 47 Tools</Link>
+            <Link href="/converter/document" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Documents</Link>
+            <Link href="/converter/image" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Images</Link>
+            <Link href="/converter/utility" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">QR &amp; Utilities</Link>
           </div>
 
           {/* ACCOUNT */}
           <div className="col-span-1 md:col-span-2 flex flex-col gap-2.5 text-sm">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94A6B8] mb-1">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94826D] mb-1">
               Account
             </h3>
-            <Link href="/login" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Sign In</Link>
-            <Link href="/register" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Register</Link>
-            <Link href="/dashboard" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Dashboard</Link>
-            <Link href="/history" className="text-[#647B95] hover:text-[#2878F0] transition-colors">History</Link>
+            <Link href="/login" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Sign In</Link>
+            <Link href="/register" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Register</Link>
+            <Link href="/dashboard" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Dashboard</Link>
+            <Link href="/history" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">History</Link>
           </div>
 
           {/* PLATFORM */}
           <div className="col-span-1 md:col-span-2 flex flex-col gap-2.5 text-sm">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94A6B8] mb-1">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#94826D] mb-1">
               Platform
             </h3>
-            <Link href="/about" className="text-[#647B95] hover:text-[#2878F0] transition-colors">About</Link>
-            <Link href="/how-it-works" className="text-[#647B95] hover:text-[#2878F0] transition-colors">How It Works</Link>
-            <Link href="/faq" className="text-[#647B95] hover:text-[#2878F0] transition-colors">FAQ</Link>
-            <Link href="/contact" className="text-[#647B95] hover:text-[#2878F0] transition-colors">Contact</Link>
-            <Link href="/system" className="text-[#647B95] hover:text-[#2878F0] transition-colors">System Health</Link>
+            <Link href="/about" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">About</Link>
+            <Link href="/how-it-works" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">How It Works</Link>
+            <Link href="/faq" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">FAQ</Link>
+            <Link href="/contact" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Contact</Link>
+            <Link href="/system" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">System Health</Link>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 rule-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#94A6B8]">
+        <div className="mt-12 pt-6 rule-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#94826D]">
           <span>&copy; {new Date().getFullYear()} Shifter. All rights reserved.</span>
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-[#2878F0] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#2878F0] transition-colors">Terms</Link>
-            <span className="font-mono-tech">Sky Glass Experience &middot; Light Theme</span>
+            <Link href="/privacy" className="hover:text-[#C8922A] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#C8922A] transition-colors">Terms</Link>
+            <span className="font-mono-tech">Golden Sandal Glass &middot; Light Theme</span>
           </div>
         </div>
       </div>

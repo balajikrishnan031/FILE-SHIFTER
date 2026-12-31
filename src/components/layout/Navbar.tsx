@@ -91,8 +91,8 @@ export const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-xl border-b border-[#DCE9F5] shadow-[0_8px_24px_-16px_rgba(20,45,78,0.16)]"
-          : "bg-white/65 backdrop-blur-md border-b border-[#DCE9F5]/60"
+          ? "bg-white/90 backdrop-blur-xl border-b border-[#E8DBC6] shadow-[0_8px_24px_-16px_rgba(43,33,24,0.16)]"
+          : "bg-white/65 backdrop-blur-md border-b border-[#E8DBC6]/60"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -107,7 +107,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/"
               className={`px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors ${
-                isActive("/") ? "text-[#2878F0] bg-[#EAF4FF]" : "text-[#647B95] hover:text-[#142D4E]"
+                isActive("/") ? "text-[#C8922A] bg-[#F5ECE0]" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               Home
@@ -115,7 +115,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/converters"
               className={`px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors ${
-                isActive("/converters") ? "text-[#2878F0] bg-[#EAF4FF]" : "text-[#647B95] hover:text-[#142D4E]"
+                isActive("/converters") ? "text-[#C8922A] bg-[#F5ECE0]" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               Converters
@@ -128,8 +128,8 @@ export const Navbar: React.FC = () => {
                 onClick={() => setCatOpen((v) => !v)}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors cursor-pointer ${
                   catOpen || isActive("/converter/")
-                    ? "text-[#2878F0] bg-[#EAF4FF]"
-                    : "text-[#647B95] hover:text-[#142D4E]"
+                    ? "text-[#C8922A] bg-[#F5ECE0]"
+                    : "text-[#6A5A49] hover:text-[#2B2118]"
                 }`}
                 aria-expanded={catOpen}
               >
@@ -146,7 +146,7 @@ export const Navbar: React.FC = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[540px] z-50 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#DCE9F5] shadow-[0_24px_56px_-20px_rgba(20,45,78,0.22)] p-4 grid grid-cols-2 gap-3"
+                      className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[540px] z-50 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E8DBC6] shadow-[0_24px_56px_-20px_rgba(43,33,24,0.22)] p-4 grid grid-cols-2 gap-3"
                     >
                       {DROPDOWN_CATEGORIES.map((cat) => {
                         const Icon = cat.icon;
@@ -156,13 +156,13 @@ export const Navbar: React.FC = () => {
                             : t.category === cat.id
                         ).slice(0, 3);
                         return (
-                          <div key={cat.id} className="rounded-xl p-2.5 hover:bg-[#F4F9FF] transition-colors">
+                          <div key={cat.id} className="rounded-xl p-2.5 hover:bg-[#FBF7F0] transition-colors">
                             <Link
                               href={cat.href}
                               onClick={() => setCatOpen(false)}
-                              className="flex items-center gap-2 text-[13px] font-semibold text-[#142D4E] hover:text-[#2878F0] mb-1.5"
+                              className="flex items-center gap-2 text-[13px] font-semibold text-[#2B2118] hover:text-[#C8922A] mb-1.5"
                             >
-                              <Icon className="h-4 w-4 text-[#2878F0]" />
+                              <Icon className="h-4 w-4 text-[#C8922A]" />
                               {cat.label}
                             </Link>
                             <div className="flex flex-col gap-1 pl-6">
@@ -175,7 +175,7 @@ export const Navbar: React.FC = () => {
                                     key={tool.id}
                                     href={href}
                                     onClick={() => setCatOpen(false)}
-                                    className="text-[12px] text-[#647B95] hover:text-[#2878F0] transition-colors"
+                                    className="text-[12px] text-[#6A5A49] hover:text-[#C8922A] transition-colors"
                                   >
                                     {tool.name}
                                   </Link>
@@ -198,8 +198,8 @@ export const Navbar: React.FC = () => {
                 onClick={() => { setStudioOpen((v) => !v); setCatOpen(false); }}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors cursor-pointer ${
                   studioOpen || ["/batch", "/pdf-studio", "/inspector", "/dev-tools"].some((p) => pathname.startsWith(p))
-                    ? "text-[#2878F0] bg-[#EAF4FF]"
-                    : "text-[#647B95] hover:text-[#142D4E]"
+                    ? "text-[#C8922A] bg-[#F5ECE0]"
+                    : "text-[#6A5A49] hover:text-[#2B2118]"
                 }`}
               >
                 Studios
@@ -215,7 +215,7 @@ export const Navbar: React.FC = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.16 }}
-                      className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[320px] z-50 rounded-2xl bg-white/96 backdrop-blur-xl border border-[#DCE9F5] shadow-[0_24px_56px_-20px_rgba(20,45,78,0.22)] p-2 flex flex-col gap-1"
+                      className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[320px] z-50 rounded-2xl bg-white/96 backdrop-blur-xl border border-[#E8DBC6] shadow-[0_24px_56px_-20px_rgba(43,33,24,0.22)] p-2 flex flex-col gap-1"
                     >
                       {STUDIOS.map((st) => {
                         const Icon = st.icon;
@@ -224,14 +224,14 @@ export const Navbar: React.FC = () => {
                             key={st.href}
                             href={st.href}
                             onClick={() => setStudioOpen(false)}
-                            className="flex items-start gap-3 rounded-xl p-2.5 hover:bg-[#F4F9FF] transition-colors"
+                            className="flex items-start gap-3 rounded-xl p-2.5 hover:bg-[#FBF7F0] transition-colors"
                           >
-                            <div className="h-8 w-8 rounded-lg bg-[#EAF4FF] text-[#2878F0] flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="h-8 w-8 rounded-lg bg-[#F5ECE0] text-[#C8922A] flex items-center justify-center shrink-0 mt-0.5">
                               <Icon className="h-4 w-4" />
                             </div>
                             <div>
-                              <p className="text-[13px] font-semibold text-[#142D4E]">{st.label}</p>
-                              <p className="text-[11px] text-[#647B95]">{st.desc}</p>
+                              <p className="text-[13px] font-semibold text-[#2B2118]">{st.label}</p>
+                              <p className="text-[11px] text-[#6A5A49]">{st.desc}</p>
                             </div>
                           </Link>
                         );
@@ -245,7 +245,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/how-it-works"
               className={`px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors ${
-                isActive("/how-it-works") ? "text-[#2878F0] bg-[#EAF4FF]" : "text-[#647B95] hover:text-[#142D4E]"
+                isActive("/how-it-works") ? "text-[#C8922A] bg-[#F5ECE0]" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               How It Works
@@ -253,7 +253,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/about"
               className={`px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors ${
-                isActive("/about") ? "text-[#2878F0] bg-[#EAF4FF]" : "text-[#647B95] hover:text-[#142D4E]"
+                isActive("/about") ? "text-[#C8922A] bg-[#F5ECE0]" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               About
@@ -265,31 +265,31 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="hidden lg:inline-flex items-center gap-2 rounded-xl border border-[#DCE9F5] bg-white/80 hover:bg-white hover:border-[#2878F0]/45 px-3 py-1.5 text-xs text-[#647B95] transition-colors cursor-pointer"
+              className="hidden lg:inline-flex items-center gap-2 rounded-xl border border-[#E8DBC6] bg-white/80 hover:bg-white hover:border-[#C8922A]/45 px-3 py-1.5 text-xs text-[#6A5A49] transition-colors cursor-pointer"
               aria-label="Open command palette"
             >
-              <Search className="h-3.5 w-3.5 text-[#2878F0]" />
+              <Search className="h-3.5 w-3.5 text-[#C8922A]" />
               <span>Search...</span>
-              <kbd className="font-mono-tech text-[10px] rounded bg-[#EAF4FF] px-1.5 py-0.5 text-[#647B95]">⌘K</kbd>
+              <kbd className="font-mono-tech text-[10px] rounded bg-[#F5ECE0] px-1.5 py-0.5 text-[#6A5A49]">⌘K</kbd>
             </button>
             {loading ? (
-              <div className="h-9 w-24 rounded-lg bg-[#EAF4FF] animate-pulse" />
+              <div className="h-9 w-24 rounded-lg bg-[#F5ECE0] animate-pulse" />
             ) : user ? (
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-2 rounded-xl border border-[#DCE9F5] bg-white hover:border-[#67BCFF] px-2.5 py-1.5 shadow-sm transition-colors cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-[#E8DBC6] bg-white hover:border-[#E6B84C] px-2.5 py-1.5 shadow-sm transition-colors cursor-pointer"
                 >
                   <img
                     src={user.avatar}
                     alt={user.name}
-                    className="h-6 w-6 rounded-full bg-[#EAF4FF]"
+                    className="h-6 w-6 rounded-full bg-[#F5ECE0]"
                   />
-                  <span className="hidden sm:block text-[13px] font-semibold text-[#142D4E] max-w-[110px] truncate">
+                  <span className="hidden sm:block text-[13px] font-semibold text-[#2B2118] max-w-[110px] truncate">
                     {user.name}
                   </span>
-                  <ChevronDown className={`h-3.5 w-3.5 text-[#94A6B8] transition-transform ${menuOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`h-3.5 w-3.5 text-[#94826D] transition-transform ${menuOpen ? "rotate-180" : ""}`} />
                 </button>
 
                 <AnimatePresence>
@@ -301,33 +301,33 @@ export const Navbar: React.FC = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: 0.16 }}
-                        className="absolute right-0 mt-2 w-56 z-50 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#DCE9F5] shadow-[0_20px_48px_-18px_rgba(20,45,78,0.2)] p-1.5 flex flex-col"
+                        className="absolute right-0 mt-2 w-56 z-50 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E8DBC6] shadow-[0_20px_48px_-18px_rgba(43,33,24,0.2)] p-1.5 flex flex-col"
                       >
                         <div className="px-3 py-2 rule-b mb-1">
-                          <p className="text-[13px] font-semibold text-[#142D4E] truncate">{user.name}</p>
-                          <p className="text-[11px] text-[#94A6B8] truncate">{user.email}</p>
+                          <p className="text-[13px] font-semibold text-[#2B2118] truncate">{user.name}</p>
+                          <p className="text-[11px] text-[#94826D] truncate">{user.email}</p>
                         </div>
-                        <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#142D4E] hover:bg-[#EAF4FF]">
-                          <LayoutDashboard className="h-4 w-4 text-[#2878F0]" /> Dashboard
+                        <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#2B2118] hover:bg-[#F5ECE0]">
+                          <LayoutDashboard className="h-4 w-4 text-[#C8922A]" /> Dashboard
                         </Link>
-                        <Link href="/history" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#142D4E] hover:bg-[#EAF4FF]">
-                          <History className="h-4 w-4 text-[#2878F0]" /> Conversion History
+                        <Link href="/history" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#2B2118] hover:bg-[#F5ECE0]">
+                          <History className="h-4 w-4 text-[#C8922A]" /> Conversion History
                         </Link>
-                        <Link href="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#142D4E] hover:bg-[#EAF4FF]">
-                          <UserIcon className="h-4 w-4 text-[#2878F0]" /> Profile &amp; Preferences
+                        <Link href="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#2B2118] hover:bg-[#F5ECE0]">
+                          <UserIcon className="h-4 w-4 text-[#C8922A]" /> Profile &amp; Preferences
                         </Link>
-                        <Link href="/system" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#142D4E] hover:bg-[#EAF4FF]">
-                          <Cpu className="h-4 w-4 text-[#2878F0]" /> System Health
+                        <Link href="/system" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#2B2118] hover:bg-[#F5ECE0]">
+                          <Cpu className="h-4 w-4 text-[#C8922A]" /> System Health
                         </Link>
                         {user.role === "admin" && (
-                          <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[#1559C7] hover:bg-[#EAF4FF]">
+                          <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[#A47118] hover:bg-[#F5ECE0]">
                             <ShieldAlert className="h-4 w-4" /> Admin Center
                           </Link>
                         )}
                         <button
                           type="button"
                           onClick={handleLogout}
-                          className="mt-1 rule-t pt-2 flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[#E05252] hover:bg-[#E05252]/8 cursor-pointer text-left"
+                          className="mt-1 rule-t pt-2 flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[#C84646] hover:bg-[#C84646]/8 cursor-pointer text-left"
                         >
                           <LogOut className="h-4 w-4" /> Logout
                         </button>
@@ -340,7 +340,7 @@ export const Navbar: React.FC = () => {
               <div className="hidden sm:flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-2 text-[14px] font-medium text-[#647B95] hover:text-[#142D4E] transition-colors"
+                  className="rounded-lg px-3.5 py-2 text-[14px] font-medium text-[#6A5A49] hover:text-[#2B2118] transition-colors"
                 >
                   Sign In
                 </Link>
@@ -353,7 +353,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden rounded-lg border border-[#DCE9F5] bg-white p-2 text-[#142D4E] cursor-pointer"
+              className="md:hidden rounded-lg border border-[#E8DBC6] bg-white p-2 text-[#2B2118] cursor-pointer"
               aria-label="Toggle navigation"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -376,35 +376,35 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => { setMobileOpen(false); setCmdOpen(true); }}
-                className="mb-1.5 flex items-center gap-2 rounded-xl border border-[#DCE9F5] bg-[#F4F9FF] px-3 py-2 text-sm text-[#647B95] cursor-pointer"
+                className="mb-1.5 flex items-center gap-2 rounded-xl border border-[#E8DBC6] bg-[#FBF7F0] px-3 py-2 text-sm text-[#6A5A49] cursor-pointer"
               >
-                <Search className="h-4 w-4 text-[#2878F0]" /> Search tools &amp; studios...
+                <Search className="h-4 w-4 text-[#C8922A]" /> Search tools &amp; studios...
               </button>
-              <Link href="/" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#142D4E] hover:bg-[#EAF4FF]">Home</Link>
-              <Link href="/converters" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#142D4E] hover:bg-[#EAF4FF]">Converters</Link>
-              <div className="grid grid-cols-2 gap-1 py-1.5 my-1 border-y border-[#DCE9F5]">
-                <Link href="/pdf-studio" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1559C7] bg-[#EAF4FF]/70">PDF Studio</Link>
-                <Link href="/batch" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1559C7] bg-[#EAF4FF]/70">Batch Convert</Link>
-                <Link href="/inspector" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1559C7] bg-[#EAF4FF]/70">File Inspector</Link>
-                <Link href="/dev-tools" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1559C7] bg-[#EAF4FF]/70">Dev Utilities</Link>
+              <Link href="/" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#2B2118] hover:bg-[#F5ECE0]">Home</Link>
+              <Link href="/converters" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#2B2118] hover:bg-[#F5ECE0]">Converters</Link>
+              <div className="grid grid-cols-2 gap-1 py-1.5 my-1 border-y border-[#E8DBC6]">
+                <Link href="/pdf-studio" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#A47118] bg-[#F5ECE0]/70">PDF Studio</Link>
+                <Link href="/batch" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#A47118] bg-[#F5ECE0]/70">Batch Convert</Link>
+                <Link href="/inspector" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#A47118] bg-[#F5ECE0]/70">File Inspector</Link>
+                <Link href="/dev-tools" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#A47118] bg-[#F5ECE0]/70">Dev Utilities</Link>
               </div>
-              <Link href="/converter/document" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">Documents</Link>
-              <Link href="/converter/image" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">Images</Link>
-              <Link href="/converter/utility" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">Utilities &amp; QR</Link>
-              <Link href="/how-it-works" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">How It Works</Link>
-              <Link href="/about" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">About</Link>
-              <Link href="/faq" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">FAQ</Link>
-              <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">Contact</Link>
-              <Link href="/system" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#647B95] hover:bg-[#EAF4FF]">System Health</Link>
+              <Link href="/converter/document" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Documents</Link>
+              <Link href="/converter/image" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Images</Link>
+              <Link href="/converter/utility" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Utilities &amp; QR</Link>
+              <Link href="/how-it-works" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">How It Works</Link>
+              <Link href="/about" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">About</Link>
+              <Link href="/faq" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">FAQ</Link>
+              <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Contact</Link>
+              <Link href="/system" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">System Health</Link>
               {user?.role === "admin" && (
-                <Link href="/admin" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-[#1559C7] hover:bg-[#EAF4FF]">Admin Center</Link>
+                <Link href="/admin" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-[#A47118] hover:bg-[#F5ECE0]">Admin Center</Link>
               )}
               {!user && (
                 <div className="mt-2 pt-3 rule-t flex gap-2">
-                  <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1 text-center rounded-[10px] border border-[#DCE9F5] bg-white py-2 text-sm font-semibold text-[#142D4E]">
+                  <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1 text-center rounded-[10px] border border-[#E8DBC6] bg-white py-2 text-sm font-semibold text-[#2B2118]">
                     Sign In
                   </Link>
-                  <Link href="/register" onClick={() => setMobileOpen(false)} className="flex-1 text-center rounded-[10px] bg-[#2878F0] py-2 text-sm font-semibold text-white">
+                  <Link href="/register" onClick={() => setMobileOpen(false)} className="flex-1 text-center rounded-[10px] bg-[#C8922A] py-2 text-sm font-semibold text-white">
                     Get Started
                   </Link>
                 </div>

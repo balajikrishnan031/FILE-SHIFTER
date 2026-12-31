@@ -31,11 +31,11 @@ function ConverterRunInner() {
   return (
     <div className="flex flex-col gap-6 max-w-5xl">
       <div className="pb-5 rule-b">
-        <Link href="/converters" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#647B95] hover:text-[#2878F0] mb-2">
+        <Link href="/converters" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6A5A49] hover:text-[#C8922A] mb-2">
           <ArrowLeft className="h-3.5 w-3.5" /> Explore All Tools
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E]">{title}</h1>
-        <p className="text-sm text-[#647B95] mt-1">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118]">{title}</h1>
+        <p className="text-sm text-[#6A5A49] mt-1">
           Upload a file, adjust supported settings, and download your processed output.
         </p>
       </div>
@@ -47,14 +47,14 @@ function ConverterRunInner() {
 
         <aside className="lg:col-span-4 flex flex-col gap-4">
           <div className="surface-solid rounded-2xl p-5 flex flex-col gap-3">
-            <h2 className="text-sm font-bold text-[#142D4E]">Processing Notes</h2>
-            <div className="flex items-start gap-2.5 text-xs text-[#647B95]">
-              <Clock className="h-4 w-4 text-[#2878F0] shrink-0 mt-0.5" />
-              <p>Temporary converted outputs expire automatically after <strong className="text-[#142D4E]">24 hours</strong>.</p>
+            <h2 className="text-sm font-bold text-[#2B2118]">Processing Notes</h2>
+            <div className="flex items-start gap-2.5 text-xs text-[#6A5A49]">
+              <Clock className="h-4 w-4 text-[#C8922A] shrink-0 mt-0.5" />
+              <p>Temporary converted outputs expire automatically after <strong className="text-[#2B2118]">24 hours</strong>.</p>
             </div>
-            <div className="flex items-start gap-2.5 text-xs text-[#647B95]">
-              <ShieldCheck className="h-4 w-4 text-[#16A675] shrink-0 mt-0.5" />
-              <p>Maximum upload size is <strong className="text-[#142D4E]">50 MB</strong> with path-safe download verification.</p>
+            <div className="flex items-start gap-2.5 text-xs text-[#6A5A49]">
+              <ShieldCheck className="h-4 w-4 text-[#1E8A63] shrink-0 mt-0.5" />
+              <p>Maximum upload size is <strong className="text-[#2B2118]">50 MB</strong> with path-safe download verification.</p>
             </div>
           </div>
         </aside>
@@ -66,7 +66,7 @@ function ConverterRunInner() {
 export default function ConverterRunPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-20 text-center text-[#94A6B8] text-sm">Loading converter...</div>}>
+      <Suspense fallback={<div className="py-20 text-center text-[#94826D] text-sm">Loading converter...</div>}>
         <ConverterRunInner />
       </Suspense>
     </AppShell>

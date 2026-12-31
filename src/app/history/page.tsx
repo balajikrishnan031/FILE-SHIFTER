@@ -113,7 +113,7 @@ export default function HistoryPage() {
   if (loading || !user) {
     return (
       <AppShell>
-        <div className="py-24 text-center text-[#94A6B8] text-sm">Loading history...</div>
+        <div className="py-24 text-center text-[#94826D] text-sm">Loading history...</div>
       </AppShell>
     );
   }
@@ -123,8 +123,8 @@ export default function HistoryPage() {
       <div className="flex flex-col gap-6 max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-4 pb-5 rule-b">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E]">Conversion History</h1>
-            <p className="text-sm text-[#647B95] mt-1 tabular-nums">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118]">Conversion History</h1>
+            <p className="text-sm text-[#6A5A49] mt-1 tabular-nums">
               {records.length} saved conversion{records.length === 1 ? "" : "s"}.
             </p>
           </div>
@@ -133,15 +133,15 @@ export default function HistoryPage() {
             <button
               type="button"
               onClick={loadHistory}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9F5] bg-white hover:bg-[#F4F9FF] px-3.5 py-2 text-xs font-semibold text-[#142D4E] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8DBC6] bg-white hover:bg-[#FBF7F0] px-3.5 py-2 text-xs font-semibold text-[#2B2118] cursor-pointer"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-[#2878F0] ${fetching ? "animate-spin" : ""}`} /> Refresh
+              <RefreshCw className={`h-3.5 w-3.5 text-[#C8922A] ${fetching ? "animate-spin" : ""}`} /> Refresh
             </button>
             {records.length > 0 && (
               <button
                 type="button"
                 onClick={() => setConfirmClearOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E05252]/25 bg-[#E05252]/8 hover:bg-[#E05252]/15 px-3.5 py-2 text-xs font-semibold text-[#E05252] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C84646]/25 bg-[#C84646]/8 hover:bg-[#C84646]/15 px-3.5 py-2 text-xs font-semibold text-[#C84646] cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Clear All
               </button>
@@ -151,7 +151,7 @@ export default function HistoryPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px] max-w-md">
-            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#94A6B8]" />
+            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#94826D]" />
             <input
               id="history-search"
               name="history-search"
@@ -170,8 +170,8 @@ export default function HistoryPage() {
                 onClick={() => setFilterCat(cat)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize cursor-pointer transition-colors ${
                   filterCat === cat
-                    ? "bg-[#2878F0] text-white"
-                    : "bg-white border border-[#DCE9F5] text-[#647B95] hover:text-[#142D4E]"
+                    ? "bg-[#C8922A] text-white"
+                    : "bg-white border border-[#E8DBC6] text-[#6A5A49] hover:text-[#2B2118]"
                 }`}
               >
                 {cat}
@@ -182,11 +182,11 @@ export default function HistoryPage() {
 
         <div className="surface-solid rounded-2xl overflow-hidden">
           {fetching ? (
-            <div className="py-16 text-center text-xs text-[#94A6B8]">Loading records...</div>
+            <div className="py-16 text-center text-xs text-[#94826D]">Loading records...</div>
           ) : filtered.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="text-sm font-semibold text-[#142D4E]">No conversions found</p>
-              <p className="text-xs text-[#647B95] mt-1">
+              <p className="text-sm font-semibold text-[#2B2118]">No conversions found</p>
+              <p className="text-xs text-[#6A5A49] mt-1">
                 {search ? "Try clearing your search filter." : "Convert a file while signed in to save it here."}
               </p>
             </div>
@@ -194,7 +194,7 @@ export default function HistoryPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="rule-b bg-[#F4F9FF] text-[11px] font-semibold uppercase tracking-wider text-[#94A6B8]">
+                  <tr className="rule-b bg-[#FBF7F0] text-[11px] font-semibold uppercase tracking-wider text-[#94826D]">
                     <th className="py-3 pl-5 pr-4">File</th>
                     <th className="py-3 px-4">From &rarr; To</th>
                     <th className="py-3 px-4">Size</th>
@@ -203,28 +203,28 @@ export default function HistoryPage() {
                     <th className="py-3 pl-4 pr-5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE9F5] text-[13px]">
+                <tbody className="divide-y divide-[#E8DBC6] text-[13px]">
                   {filtered.map((rec) => {
                     const diff = formatSavingsPercent(rec.originalSize, rec.outputSize);
                     return (
-                      <tr key={rec.id} className="hover:bg-[#F4F9FF]/70 transition-colors">
-                        <td className="py-3.5 pl-5 pr-4 font-semibold text-[#142D4E] max-w-[200px] truncate">
+                      <tr key={rec.id} className="hover:bg-[#FBF7F0]/70 transition-colors">
+                        <td className="py-3.5 pl-5 pr-4 font-semibold text-[#2B2118] max-w-[200px] truncate">
                           {rec.originalName}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap font-mono-tech text-xs">
-                          <span className="text-[#647B95] uppercase">{rec.fromFormat}</span>
-                          <ArrowRight className="inline h-3 w-3 mx-1.5 text-[#94A6B8]" />
-                          <span className="text-[#2878F0] font-semibold uppercase">{rec.toFormat}</span>
+                          <span className="text-[#6A5A49] uppercase">{rec.fromFormat}</span>
+                          <ArrowRight className="inline h-3 w-3 mx-1.5 text-[#94826D]" />
+                          <span className="text-[#C8922A] font-semibold uppercase">{rec.toFormat}</span>
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap text-xs text-[#647B95] tabular-nums">
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs text-[#6A5A49] tabular-nums">
                           {formatBytes(rec.originalSize)} &rarr; {formatBytes(rec.outputSize)}
-                          {diff && <span className="ml-1.5 text-[#16A675] font-medium">{diff}</span>}
+                          {diff && <span className="ml-1.5 text-[#1E8A63] font-medium">{diff}</span>}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap text-xs">
-                          <span className="text-[#142D4E] font-medium font-mono-tech">{rec.engine}</span>
-                          <span className="text-[#94A6B8] ml-1.5 tabular-nums">{formatDuration(rec.durationMs)}</span>
+                          <span className="text-[#2B2118] font-medium font-mono-tech">{rec.engine}</span>
+                          <span className="text-[#94826D] ml-1.5 tabular-nums">{formatDuration(rec.durationMs)}</span>
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap text-xs text-[#647B95] tabular-nums">
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs text-[#6A5A49] tabular-nums">
                           {new Date(rec.createdAt).toLocaleDateString()}
                         </td>
                         <td className="py-3.5 pl-4 pr-5 text-right whitespace-nowrap">
@@ -232,7 +232,7 @@ export default function HistoryPage() {
                             <button
                               type="button"
                               onClick={() => { setSelected(rec); setShareInfo(null); }}
-                              className="rounded-lg border border-[#DCE9F5] bg-white hover:bg-[#EAF4FF] p-1.5 text-[#647B95] hover:text-[#2878F0] cursor-pointer"
+                              className="rounded-lg border border-[#E8DBC6] bg-white hover:bg-[#F5ECE0] p-1.5 text-[#6A5A49] hover:text-[#C8922A] cursor-pointer"
                               title="View details"
                             >
                               <Eye className="h-3.5 w-3.5" />
@@ -240,7 +240,7 @@ export default function HistoryPage() {
                             {rec.fromFormat !== "batch" && rec.fromFormat !== "img" && (
                               <Link
                                 href={`/converter/run?from=${encodeURIComponent(rec.fromFormat)}&to=${encodeURIComponent(rec.toFormat)}`}
-                                className="rounded-lg border border-[#DCE9F5] bg-white hover:bg-[#EAF4FF] p-1.5 text-[#647B95] hover:text-[#2878F0]"
+                                className="rounded-lg border border-[#E8DBC6] bg-white hover:bg-[#F5ECE0] p-1.5 text-[#6A5A49] hover:text-[#C8922A]"
                                 title="Run this conversion again"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" />
@@ -249,14 +249,14 @@ export default function HistoryPage() {
                             <a
                               href={rec.downloadUrl}
                               download={rec.outputFileName}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#EAF4FF] hover:bg-[#2878F0] text-[#2878F0] hover:text-white px-2.5 py-1 text-xs font-semibold transition-colors"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#F5ECE0] hover:bg-[#C8922A] text-[#C8922A] hover:text-white px-2.5 py-1 text-xs font-semibold transition-colors"
                             >
                               <Download className="h-3 w-3" /> Save
                             </a>
                             <button
                               type="button"
                               onClick={() => handleDeleteOne(rec.id)}
-                              className="rounded-lg hover:bg-[#E05252]/10 p-1.5 text-[#94A6B8] hover:text-[#E05252] cursor-pointer"
+                              className="rounded-lg hover:bg-[#C84646]/10 p-1.5 text-[#94826D] hover:text-[#C84646] cursor-pointer"
                               title="Delete"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -289,14 +289,14 @@ export default function HistoryPage() {
                 type="button"
                 onClick={() => createShareFromHistory(selected)}
                 disabled={sharing}
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#DCE9F5] bg-white hover:bg-[#EAF4FF] px-3.5 py-2 text-xs font-semibold text-[#142D4E] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E8DBC6] bg-white hover:bg-[#F5ECE0] px-3.5 py-2 text-xs font-semibold text-[#2B2118] cursor-pointer"
               >
-                <Share2 className="h-3.5 w-3.5 text-[#2878F0]" /> {sharing ? "Sharing..." : "Share Link"}
+                <Share2 className="h-3.5 w-3.5 text-[#C8922A]" /> {sharing ? "Sharing..." : "Share Link"}
               </button>
               <a
                 href={selected.downloadUrl}
                 download={selected.outputFileName}
-                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#2878F0] hover:bg-[#1559C7] px-4 py-2 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C8922A] hover:bg-[#A47118] px-4 py-2 text-xs font-semibold text-white"
               >
                 <Download className="h-3.5 w-3.5" /> Download Output
               </a>
@@ -306,37 +306,37 @@ export default function HistoryPage() {
       >
         {selected && (
           <dl className="grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl bg-[#F4F9FF] p-3">
-              <dt className="text-[#94A6B8]">Format</dt>
-              <dd className="font-mono-tech font-semibold text-[#142D4E] mt-0.5 uppercase">
+            <div className="rounded-xl bg-[#FBF7F0] p-3">
+              <dt className="text-[#94826D]">Format</dt>
+              <dd className="font-mono-tech font-semibold text-[#2B2118] mt-0.5 uppercase">
                 {selected.fromFormat} &rarr; {selected.toFormat}
               </dd>
             </div>
-            <div className="rounded-xl bg-[#F4F9FF] p-3">
-              <dt className="text-[#94A6B8]">Status</dt>
-              <dd className="font-semibold text-[#16A675] mt-0.5 capitalize">{selected.status}</dd>
+            <div className="rounded-xl bg-[#FBF7F0] p-3">
+              <dt className="text-[#94826D]">Status</dt>
+              <dd className="font-semibold text-[#1E8A63] mt-0.5 capitalize">{selected.status}</dd>
             </div>
-            <div className="rounded-xl bg-[#F4F9FF] p-3">
-              <dt className="text-[#94A6B8]">Original Size</dt>
-              <dd className="font-mono-tech font-medium text-[#142D4E] mt-0.5">{formatBytes(selected.originalSize)}</dd>
+            <div className="rounded-xl bg-[#FBF7F0] p-3">
+              <dt className="text-[#94826D]">Original Size</dt>
+              <dd className="font-mono-tech font-medium text-[#2B2118] mt-0.5">{formatBytes(selected.originalSize)}</dd>
             </div>
-            <div className="rounded-xl bg-[#F4F9FF] p-3">
-              <dt className="text-[#94A6B8]">Output Size</dt>
-              <dd className="font-mono-tech font-medium text-[#142D4E] mt-0.5">{formatBytes(selected.outputSize)}</dd>
+            <div className="rounded-xl bg-[#FBF7F0] p-3">
+              <dt className="text-[#94826D]">Output Size</dt>
+              <dd className="font-mono-tech font-medium text-[#2B2118] mt-0.5">{formatBytes(selected.outputSize)}</dd>
             </div>
-            <div className="rounded-xl bg-[#F4F9FF] p-3">
-              <dt className="text-[#94A6B8]">Engine</dt>
-              <dd className="font-mono-tech font-medium text-[#142D4E] mt-0.5">{selected.engine}</dd>
+            <div className="rounded-xl bg-[#FBF7F0] p-3">
+              <dt className="text-[#94826D]">Engine</dt>
+              <dd className="font-mono-tech font-medium text-[#2B2118] mt-0.5">{selected.engine}</dd>
             </div>
-            <div className="rounded-xl bg-[#F4F9FF] p-3">
-              <dt className="text-[#94A6B8]">Duration</dt>
-              <dd className="font-mono-tech font-medium text-[#142D4E] mt-0.5">{formatDuration(selected.durationMs)}</dd>
+            <div className="rounded-xl bg-[#FBF7F0] p-3">
+              <dt className="text-[#94826D]">Duration</dt>
+              <dd className="font-mono-tech font-medium text-[#2B2118] mt-0.5">{formatDuration(selected.durationMs)}</dd>
             </div>
             {shareInfo && (
-              <div className="col-span-2 rounded-xl border border-[#DCE9F5] bg-[#F4F9FF] p-3 flex items-center gap-3">
-                <img src={shareInfo.qr} alt="Share QR" className="h-16 w-16 rounded-md border border-[#DCE9F5] bg-white" />
+              <div className="col-span-2 rounded-xl border border-[#E8DBC6] bg-[#FBF7F0] p-3 flex items-center gap-3">
+                <img src={shareInfo.qr} alt="Share QR" className="h-16 w-16 rounded-md border border-[#E8DBC6] bg-white" />
                 <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                  <span className="font-bold text-[#142D4E]">Expiring Share Link</span>
+                  <span className="font-bold text-[#2B2118]">Expiring Share Link</span>
                   <div className="flex items-center gap-1.5">
                     <input readOnly value={shareInfo.url} className="ui-input flex-1 rounded-md px-2 py-1 text-[11px] font-mono-tech" />
                     <button
@@ -346,9 +346,9 @@ export default function HistoryPage() {
                         setCopiedShare(true);
                         setTimeout(() => setCopiedShare(false), 1500);
                       }}
-                      className="rounded-md bg-[#EAF4FF] px-2 py-1 text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1"
+                      className="rounded-md bg-[#F5ECE0] px-2 py-1 text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1"
                     >
-                      {copiedShare ? <Check className="h-3 w-3 text-[#16A675]" /> : <Copy className="h-3 w-3" />}
+                      {copiedShare ? <Check className="h-3 w-3 text-[#1E8A63]" /> : <Copy className="h-3 w-3" />}
                     </button>
                   </div>
                 </div>

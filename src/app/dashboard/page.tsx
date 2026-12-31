@@ -54,7 +54,7 @@ export default function DashboardPage() {
   if (loading || !user) {
     return (
       <AppShell>
-        <div className="py-24 text-center text-[#94A6B8] text-sm">Loading workspace...</div>
+        <div className="py-24 text-center text-[#94826D] text-sm">Loading workspace...</div>
       </AppShell>
     );
   }
@@ -65,10 +65,10 @@ export default function DashboardPage() {
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 pb-5 rule-b">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#142D4E]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#2B2118]">
               Overview
             </h1>
-            <p className="text-sm text-[#647B95] mt-1">
+            <p className="text-sm text-[#6A5A49] mt-1">
               Signed in as {user.name} ({user.email})
             </p>
           </div>
@@ -78,26 +78,26 @@ export default function DashboardPage() {
         </div>
 
         {/* Single Ruled KPI Bar */}
-        <div className="surface-solid rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#142D4E]/8">
+        <div className="surface-solid rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#2B2118]/8">
           <div className="p-5">
-            <p className="text-xs text-[#94A6B8]">Total conversions</p>
-            <p className="mt-1 text-2xl font-semibold text-[#142D4E] tabular-nums">{user.totalConversions}</p>
+            <p className="text-xs text-[#94826D]">Total conversions</p>
+            <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{user.totalConversions}</p>
           </div>
           <div className="p-5">
-            <p className="text-xs text-[#94A6B8]">Data processed</p>
-            <p className="mt-1 text-2xl font-semibold text-[#142D4E] tabular-nums">{formatBytes(user.storageUsedBytes)}</p>
+            <p className="text-xs text-[#94826D]">Data processed</p>
+            <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{formatBytes(user.storageUsedBytes)}</p>
           </div>
           <div className="p-5">
-            <p className="text-xs text-[#94A6B8]">Default quality</p>
-            <p className="mt-1 text-2xl font-semibold text-[#142D4E] tabular-nums">{user.defaultQuality}%</p>
+            <p className="text-xs text-[#94826D]">Default quality</p>
+            <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{user.defaultQuality}%</p>
           </div>
         </div>
 
         {/* Pinned Favourite Tools (from DB) */}
         {(user.favoriteTools?.length || 0) > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1559C7] mr-1">
-              <Star className="h-3.5 w-3.5 fill-[#2878F0] text-[#2878F0]" /> Favourites:
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#A47118] mr-1">
+              <Star className="h-3.5 w-3.5 fill-[#C8922A] text-[#C8922A]" /> Favourites:
             </span>
             {user.favoriteTools.map((id) => {
               const t = TOOL_CATALOG.find((x) => x.id === id);
@@ -109,7 +109,7 @@ export default function DashboardPage() {
                 <Link
                   key={id}
                   href={href}
-                  className="rounded-lg border border-[#DCE9F5] bg-white hover:border-[#2878F0] px-2.5 py-1 text-xs font-medium text-[#142D4E]"
+                  className="rounded-lg border border-[#E8DBC6] bg-white hover:border-[#C8922A] px-2.5 py-1 text-xs font-medium text-[#2B2118]"
                 >
                   {t.name}
                 </Link>
@@ -121,8 +121,8 @@ export default function DashboardPage() {
         {/* Recently Used Tools (localStorage) */}
         {recentToolIds.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#647B95] mr-1">
-              <Clock className="h-3.5 w-3.5 text-[#2878F0]" /> Recent:
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6A5A49] mr-1">
+              <Clock className="h-3.5 w-3.5 text-[#C8922A]" /> Recent:
             </span>
             {recentToolIds.map((id) => {
               const t = TOOL_CATALOG.find((x) => x.id === id);
@@ -134,7 +134,7 @@ export default function DashboardPage() {
                 <Link
                   key={id}
                   href={href}
-                  className="rounded-lg border border-[#DCE9F5] bg-[#EAF4FF]/60 hover:bg-white hover:border-[#2878F0] px-2.5 py-1 text-xs font-medium text-[#142D4E] transition-colors"
+                  className="rounded-lg border border-[#E8DBC6] bg-[#F5ECE0]/60 hover:bg-white hover:border-[#C8922A] px-2.5 py-1 text-xs font-medium text-[#2B2118] transition-colors"
                 >
                   {t.name}
                 </Link>
@@ -156,14 +156,14 @@ export default function DashboardPage() {
               <Link
                 key={st.href}
                 href={st.href}
-                className="surface-solid rounded-xl p-3.5 flex items-center gap-3 hover:border-[#2878F0] transition-colors"
+                className="surface-solid rounded-xl p-3.5 flex items-center gap-3 hover:border-[#C8922A] transition-colors"
               >
-                <div className="h-9 w-9 rounded-lg bg-[#EAF4FF] text-[#2878F0] flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-lg bg-[#F5ECE0] text-[#C8922A] flex items-center justify-center shrink-0">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#142D4E] truncate">{st.label}</p>
-                  <p className="text-[11px] text-[#94A6B8] truncate">{st.desc}</p>
+                  <p className="text-xs font-bold text-[#2B2118] truncate">{st.label}</p>
+                  <p className="text-[11px] text-[#94826D] truncate">{st.desc}</p>
                 </div>
               </Link>
             );
@@ -177,35 +177,35 @@ export default function DashboardPage() {
           </div>
 
           <section className="xl:col-span-5 surface-solid rounded-2xl overflow-hidden">
-            <div className="px-5 py-4 rule-b bg-[#F8FBFF] flex items-center justify-between">
-              <h2 className="text-[14px] font-semibold text-[#142D4E]">Recent shifts</h2>
-              <Link href="/history" className="text-xs font-medium text-[#2878F0] hover:underline">
+            <div className="px-5 py-4 rule-b bg-[#FDF9F2] flex items-center justify-between">
+              <h2 className="text-[14px] font-semibold text-[#2B2118]">Recent shifts</h2>
+              <Link href="/history" className="text-xs font-medium text-[#C8922A] hover:underline">
                 View all
               </Link>
             </div>
 
             {loadingHistory ? (
-              <p className="text-xs text-[#94A6B8] py-12 text-center">Loading...</p>
+              <p className="text-xs text-[#94826D] py-12 text-center">Loading...</p>
             ) : recent.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#94A6B8]">
+              <div className="p-10 text-center text-xs text-[#94826D]">
                 No conversions yet. Convert a file on the left to populate your activity.
               </div>
             ) : (
-              <div className="divide-y divide-[#142D4E]/8">
+              <div className="divide-y divide-[#2B2118]/8">
                 {recent.map((item) => (
-                  <div key={item.id} className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#F4F9FF] transition-colors">
+                  <div key={item.id} className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#FBF7F0] transition-colors">
                     <div className="min-w-0">
-                      <p className="text-[13px] font-medium text-[#142D4E] truncate">{item.originalName}</p>
-                      <p className="text-[11px] text-[#94A6B8] mt-0.5 tabular-nums">
+                      <p className="text-[13px] font-medium text-[#2B2118] truncate">{item.originalName}</p>
+                      <p className="text-[11px] text-[#94826D] mt-0.5 tabular-nums">
                         <span className="uppercase">{item.fromFormat}</span> &rarr;{" "}
-                        <span className="uppercase font-medium text-[#2878F0]">{item.toFormat}</span> &middot;{" "}
+                        <span className="uppercase font-medium text-[#C8922A]">{item.toFormat}</span> &middot;{" "}
                         {formatDuration(item.durationMs)}
                       </p>
                     </div>
                     <a
                       href={item.downloadUrl}
                       download={item.outputFileName}
-                      className="shrink-0 rounded-lg border border-[#142D4E]/12 bg-white hover:bg-[#EAF4FF] p-1.5 text-[#647B95] hover:text-[#2878F0] transition-colors"
+                      className="shrink-0 rounded-lg border border-[#2B2118]/12 bg-white hover:bg-[#F5ECE0] p-1.5 text-[#6A5A49] hover:text-[#C8922A] transition-colors"
                       title="Download"
                     >
                       <Download className="h-3.5 w-3.5" />

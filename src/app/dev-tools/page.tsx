@@ -9,7 +9,7 @@ type DevTab = "json" | "base64" | "csv" | "jwt" | "hash";
 
 export default function DevToolsPage() {
   const [tab, setTab] = useState<DevTab>("json");
-  const [input, setInput] = useState('{\n  "product": "SHIFTER",\n  "theme": "Sky Glass Experience",\n  "tools": 47\n}');
+  const [input, setInput] = useState('{\n  "product": "SHIFTER",\n  "theme": "Golden Sandal Glass",\n  "tools": 47\n}');
   const [output, setOutput] = useState("");
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
@@ -80,18 +80,18 @@ export default function DevToolsPage() {
     <AppShell>
       <div className="flex flex-col gap-6 max-w-5xl">
         <div className="pb-5 rule-b">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#2878F0] mb-1">
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#C8922A] mb-1">
             Client-Side Zero-Upload Studio
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#142D4E] flex items-center gap-2.5">
-            <Code2 className="h-7 w-7 text-[#2878F0]" /> Developer Utilities
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#2B2118] flex items-center gap-2.5">
+            <Code2 className="h-7 w-7 text-[#C8922A]" /> Developer Utilities
           </h1>
-          <p className="text-sm text-[#647B95] mt-1">
+          <p className="text-sm text-[#6A5A49] mt-1">
             Instant browser-only utilities — your data never leaves your device.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#EAF4FF] p-1 border border-[#DCE9F5] w-fit">
+        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#F5ECE0] p-1 border border-[#E8DBC6] w-fit">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -103,7 +103,7 @@ export default function DevToolsPage() {
                 setErr("");
               }}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                tab === t.id ? "bg-white text-[#1559C7] shadow-sm" : "text-[#647B95] hover:text-[#142D4E]"
+                tab === t.id ? "bg-white text-[#A47118] shadow-sm" : "text-[#6A5A49] hover:text-[#2B2118]"
               }`}
             >
               {t.label}
@@ -113,7 +113,7 @@ export default function DevToolsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="surface-solid rounded-2xl p-5 flex flex-col gap-3">
-            <span className="text-xs font-bold text-[#142D4E]">Input</span>
+            <span className="text-xs font-bold text-[#2B2118]">Input</span>
             <textarea
               id="dev-input"
               value={input}
@@ -150,15 +150,15 @@ export default function DevToolsPage() {
                 </>
               )}
             </div>
-            {err && <p className="text-xs text-[#E05252]">{err}</p>}
+            {err && <p className="text-xs text-[#C84646]">{err}</p>}
           </div>
 
           <div className="surface-solid rounded-2xl p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#142D4E]">Output</span>
+              <span className="text-xs font-bold text-[#2B2118]">Output</span>
               {output && (
-                <button type="button" onClick={copyOut} className="inline-flex items-center gap-1 text-xs font-semibold text-[#2878F0] hover:underline cursor-pointer">
-                  {copied ? <><Check className="h-3.5 w-3.5 text-[#16A675]" /> Copied</> : <><Copy className="h-3.5 w-3.5" /> Copy</>}
+                <button type="button" onClick={copyOut} className="inline-flex items-center gap-1 text-xs font-semibold text-[#C8922A] hover:underline cursor-pointer">
+                  {copied ? <><Check className="h-3.5 w-3.5 text-[#1E8A63]" /> Copied</> : <><Copy className="h-3.5 w-3.5" /> Copy</>}
                 </button>
               )}
             </div>
@@ -167,7 +167,7 @@ export default function DevToolsPage() {
               value={output}
               placeholder="Result will appear here..."
               rows={11}
-              className="rounded-xl border border-[#DCE9F5] bg-[#F4F9FF] p-3.5 text-xs font-mono-tech text-[#142D4E] resize-y focus:outline-none"
+              className="rounded-xl border border-[#E8DBC6] bg-[#FBF7F0] p-3.5 text-xs font-mono-tech text-[#2B2118] resize-y focus:outline-none"
             />
           </div>
         </div>

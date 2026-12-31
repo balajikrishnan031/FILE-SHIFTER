@@ -13,14 +13,14 @@ export default function RegisterPage() {
         <div className="mx-auto max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col gap-5">
             <Logo size="lg" animateOnce={false} />
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#142D4E] leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#2B2118] leading-tight">
               Create your calm{" "}
-              <span className="font-editorial text-[#2878F0] font-normal">file workspace.</span>
+              <span className="font-editorial text-[#C8922A] font-normal">file workspace.</span>
             </h1>
-            <p className="text-sm sm:text-base text-[#647B95] leading-relaxed max-w-md">
+            <p className="text-sm sm:text-base text-[#6A5A49] leading-relaxed max-w-md">
               Keep your conversion history organized, pin favourite tools, save default compression preferences, and share expiring download links.
             </p>
-            <ul className="flex flex-col gap-2.5 text-sm text-[#647B95]">
+            <ul className="flex flex-col gap-2.5 text-sm text-[#6A5A49]">
               {[
                 "Passwords secured with salted crypto.scrypt hashing",
                 "Signed HttpOnly cookie sessions",
@@ -28,14 +28,14 @@ export default function RegisterPage() {
                 "Delete records and temporary outputs anytime",
               ].map((pt) => (
                 <li key={pt} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#16A675] shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[#1E8A63] shrink-0" />
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-[#94A6B8]">
+            <p className="text-xs text-[#94826D]">
               Already have an account?{" "}
-              <Link href="/login" className="text-[#2878F0] font-semibold hover:underline">
+              <Link href="/login" className="text-[#C8922A] font-semibold hover:underline">
                 Sign in instead
               </Link>
             </p>

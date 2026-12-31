@@ -83,7 +83,7 @@ export default function ProfilePage() {
   if (loading || !user) {
     return (
       <AppShell>
-        <div className="py-24 text-center text-[#94A6B8] text-sm">Loading settings...</div>
+        <div className="py-24 text-center text-[#94826D] text-sm">Loading settings...</div>
       </AppShell>
     );
   }
@@ -92,10 +92,10 @@ export default function ProfilePage() {
     <AppShell>
       <div className="max-w-3xl flex flex-col gap-8">
         <div className="pb-5 rule-b flex items-center gap-4">
-          <img src={user.avatar} alt={user.name} className="h-14 w-14 rounded-full border border-[#DCE9F5] bg-[#EAF4FF]" />
+          <img src={user.avatar} alt={user.name} className="h-14 w-14 rounded-full border border-[#E8DBC6] bg-[#F5ECE0]" />
           <div>
-            <h1 className="text-2xl font-bold text-[#142D4E]">Profile &amp; Settings</h1>
-            <p className="text-sm text-[#647B95]">
+            <h1 className="text-2xl font-bold text-[#2B2118]">Profile &amp; Settings</h1>
+            <p className="text-sm text-[#6A5A49]">
               {user.email} &middot; <span className="capitalize">{user.role}</span> &middot;{" "}
               <span className="font-mono-tech">{user.totalConversions}</span> shifts ({formatBytes(user.storageUsedBytes)})
             </p>
@@ -106,12 +106,12 @@ export default function ProfilePage() {
         <form onSubmit={handleSave} className="flex flex-col gap-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 rule-b">
             <div className="md:col-span-4">
-              <h2 className="text-sm font-bold text-[#142D4E]">Personal Information</h2>
-              <p className="text-xs text-[#647B95] mt-1">Shown across your workspace and audit entries.</p>
+              <h2 className="text-sm font-bold text-[#2B2118]">Personal Information</h2>
+              <p className="text-xs text-[#6A5A49] mt-1">Shown across your workspace and audit entries.</p>
             </div>
             <div className="md:col-span-8 flex flex-col gap-4 max-w-md">
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold text-[#142D4E]">Display Name</span>
+                <span className="text-xs font-semibold text-[#2B2118]">Display Name</span>
                 <input
                   id="profile-name"
                   name="profile-name"
@@ -125,12 +125,12 @@ export default function ProfilePage() {
                 />
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold text-[#142D4E]">Email Address</span>
+                <span className="text-xs font-semibold text-[#2B2118]">Email Address</span>
                 <input
                   type="email"
                   disabled
                   value={user.email}
-                  className="rounded-xl border border-[#DCE9F5] bg-[#EAF4FF]/60 px-3.5 py-2 text-sm text-[#94A6B8] cursor-not-allowed"
+                  className="rounded-xl border border-[#E8DBC6] bg-[#F5ECE0]/60 px-3.5 py-2 text-sm text-[#94826D] cursor-not-allowed"
                 />
               </label>
             </div>
@@ -138,14 +138,14 @@ export default function ProfilePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 rule-b">
             <div className="md:col-span-4">
-              <h2 className="text-sm font-bold text-[#142D4E]">Preferences</h2>
-              <p className="text-xs text-[#647B95] mt-1">Conversion defaults and motion accessibility.</p>
+              <h2 className="text-sm font-bold text-[#2B2118]">Preferences</h2>
+              <p className="text-xs text-[#6A5A49] mt-1">Conversion defaults and motion accessibility.</p>
             </div>
             <div className="md:col-span-8 flex flex-col gap-5 max-w-md">
               <label className="flex flex-col gap-2">
                 <div className="flex justify-between text-xs font-semibold">
-                  <span className="text-[#142D4E]">Default Compression Quality</span>
-                  <span className="font-mono-tech text-[#2878F0]">{effectiveQuality}%</span>
+                  <span className="text-[#2B2118]">Default Compression Quality</span>
+                  <span className="font-mono-tech text-[#C8922A]">{effectiveQuality}%</span>
                 </div>
                 <input
                   id="profile-quality"
@@ -154,27 +154,27 @@ export default function ProfilePage() {
                   max={100}
                   value={effectiveQuality}
                   onChange={(e) => setDefaultQuality(Number(e.target.value))}
-                  className="accent-[#2878F0] cursor-pointer"
+                  className="accent-[#C8922A] cursor-pointer"
                 />
               </label>
 
-              <div className="flex items-center justify-between rounded-xl bg-white border border-[#DCE9F5] p-3.5">
+              <div className="flex items-center justify-between rounded-xl bg-white border border-[#E8DBC6] p-3.5">
                 <div>
-                  <p className="text-xs font-semibold text-[#142D4E]">Reduced Motion</p>
-                  <p className="text-[11px] text-[#647B95]">Minimize animations and disable 3D canvas movement.</p>
+                  <p className="text-xs font-semibold text-[#2B2118]">Reduced Motion</p>
+                  <p className="text-[11px] text-[#6A5A49]">Minimize animations and disable 3D canvas movement.</p>
                 </div>
                 <input
                   id="profile-reduced-motion"
                   type="checkbox"
                   checked={reducedMotion}
                   onChange={(e) => toggleReducedMotion(e.target.checked)}
-                  className="h-4 w-4 accent-[#2878F0] cursor-pointer"
+                  className="h-4 w-4 accent-[#C8922A] cursor-pointer"
                 />
               </div>
 
-              <div className="flex items-center justify-between rounded-xl bg-[#F4F9FF] border border-[#DCE9F5] p-3.5 text-xs">
-                <span className="font-semibold text-[#142D4E]">Appearance</span>
-                <span className="font-mono-tech text-[#2878F0]">Sky Glass Experience (Light)</span>
+              <div className="flex items-center justify-between rounded-xl bg-[#FBF7F0] border border-[#E8DBC6] p-3.5 text-xs">
+                <span className="font-semibold text-[#2B2118]">Appearance</span>
+                <span className="font-mono-tech text-[#C8922A]">Golden Sandal Glass (Light)</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -182,7 +182,7 @@ export default function ProfilePage() {
                   {saving ? "Saving..." : "Save Changes"}
                 </MagneticButton>
                 {msg && (
-                  <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${msg.type === "ok" ? "text-[#16A675]" : "text-[#E05252]"}`}>
+                  <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${msg.type === "ok" ? "text-[#1E8A63]" : "text-[#C84646]"}`}>
                     {msg.type === "ok" ? <CheckCircle2 className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
                     {msg.text}
                   </span>
@@ -195,16 +195,16 @@ export default function ProfilePage() {
         {/* Real Change Password Form */}
         <form onSubmit={handleChangePassword} className="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8">
           <div className="md:col-span-4">
-            <h2 className="text-sm font-bold text-[#142D4E] inline-flex items-center gap-1.5">
-              <Shield className="h-4 w-4 text-[#2878F0]" /> Security &amp; Password
+            <h2 className="text-sm font-bold text-[#2B2118] inline-flex items-center gap-1.5">
+              <Shield className="h-4 w-4 text-[#C8922A]" /> Security &amp; Password
             </h2>
-            <p className="text-xs text-[#647B95] mt-1">
+            <p className="text-xs text-[#6A5A49] mt-1">
               Protected by crypto.scrypt hashing and signed HttpOnly cookies.
             </p>
           </div>
           <div className="md:col-span-8 flex flex-col gap-4 max-w-md">
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-[#142D4E]">Current Password</span>
+              <span className="text-xs font-semibold text-[#2B2118]">Current Password</span>
               <input
                 id="current-password"
                 type="password"
@@ -215,7 +215,7 @@ export default function ProfilePage() {
               />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-[#142D4E]">New Password</span>
+              <span className="text-xs font-semibold text-[#2B2118]">New Password</span>
               <input
                 id="new-password"
                 type="password"
@@ -232,7 +232,7 @@ export default function ProfilePage() {
                 {pwdSaving ? "Updating..." : "Update Password"}
               </MagneticButton>
               {pwdMsg && (
-                <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${pwdMsg.type === "ok" ? "text-[#16A675]" : "text-[#E05252]"}`}>
+                <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${pwdMsg.type === "ok" ? "text-[#1E8A63]" : "text-[#C84646]"}`}>
                   {pwdMsg.type === "ok" ? <CheckCircle2 className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
                   {pwdMsg.text}
                 </span>

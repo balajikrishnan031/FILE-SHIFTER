@@ -53,19 +53,19 @@ export default function ContactPage() {
       <Navbar />
       <main className="flex-1 mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-5 flex flex-col gap-5">
-          <span className="surface-glass w-fit inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1559C7]">
-            <Mail className="h-3.5 w-3.5 text-[#2878F0]" /> Contact &amp; Feedback
+          <span className="surface-glass w-fit inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A47118]">
+            <Mail className="h-3.5 w-3.5 text-[#C8922A]" /> Contact &amp; Feedback
           </span>
-          <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#142D4E] leading-tight">
+          <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#2B2118] leading-tight">
             Reach the{" "}
-            <span className="font-editorial text-[#2878F0] font-normal">SHIFTER</span> team.
+            <span className="font-editorial text-[#C8922A] font-normal">SHIFTER</span> team.
           </h1>
-          <p className="text-sm text-[#647B95] leading-relaxed">
+          <p className="text-sm text-[#6A5A49] leading-relaxed">
             Report a conversion issue, request a new file format, or share feedback on the workspace experience.
           </p>
 
-          <div className="surface-muted rounded-2xl p-4 flex items-start gap-2.5 text-xs text-[#647B95] leading-relaxed">
-            <Info className="h-4 w-4 shrink-0 text-[#2878F0] mt-0.5" />
+          <div className="surface-muted rounded-2xl p-4 flex items-start gap-2.5 text-xs text-[#6A5A49] leading-relaxed">
+            <Info className="h-4 w-4 shrink-0 text-[#C8922A] mt-0.5" />
             <p>
               Inquiries are validated, rate-limited, and logged directly to the server audit trail for administrator review. External email relay (SMTP) is not enabled in this local environment.
             </p>
@@ -73,9 +73,9 @@ export default function ContactPage() {
 
           <Link
             href="/faq"
-            className="surface-solid rounded-xl p-4 flex items-center gap-3 text-sm font-semibold text-[#142D4E] hover:border-[#67BCFF] transition-colors"
+            className="surface-solid rounded-xl p-4 flex items-center gap-3 text-sm font-semibold text-[#2B2118] hover:border-[#E6B84C] transition-colors"
           >
-            <HelpCircle className="h-4 w-4 text-[#2878F0]" />
+            <HelpCircle className="h-4 w-4 text-[#C8922A]" />
             Check the FAQ for quick answers &rarr;
           </Link>
         </div>
@@ -84,7 +84,7 @@ export default function ContactPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold text-[#142D4E]">Your Name</span>
+                <span className="text-xs font-semibold text-[#2B2118]">Your Name</span>
                 <input
                   id="contact-name"
                   name="name"
@@ -97,7 +97,7 @@ export default function ContactPage() {
                 />
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold text-[#142D4E]">Email Address</span>
+                <span className="text-xs font-semibold text-[#2B2118]">Email Address</span>
                 <input
                   id="contact-email"
                   name="email"
@@ -112,7 +112,7 @@ export default function ContactPage() {
             </div>
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-[#142D4E]">Topic</span>
+              <span className="text-xs font-semibold text-[#2B2118]">Topic</span>
               <select
                 id="contact-subject"
                 name="subject"
@@ -128,7 +128,7 @@ export default function ContactPage() {
             </label>
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-[#142D4E]">Message</span>
+              <span className="text-xs font-semibold text-[#2B2118]">Message</span>
               <textarea
                 id="contact-message"
                 name="message"
@@ -144,14 +144,14 @@ export default function ContactPage() {
             </label>
 
             {error && (
-              <div className="rounded-xl bg-[#E05252]/10 border border-[#E05252]/25 px-3.5 py-2.5 text-xs text-[#B53535] flex items-center gap-2">
+              <div className="rounded-xl bg-[#C84646]/10 border border-[#C84646]/25 px-3.5 py-2.5 text-xs text-[#A33030] flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 {error}
               </div>
             )}
 
             {successMsg && (
-              <div className="rounded-xl bg-[#16A675]/10 border border-[#16A675]/25 px-3.5 py-3 text-xs text-[#107E58] flex items-start gap-2 leading-relaxed">
+              <div className="rounded-xl bg-[#1E8A63]/10 border border-[#1E8A63]/25 px-3.5 py-3 text-xs text-[#166E4E] flex items-start gap-2 leading-relaxed">
                 <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
