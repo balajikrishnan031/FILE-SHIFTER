@@ -1,119 +1,155 @@
 import { NextResponse } from "next/server";
-import { convertFile } from "@/lib/conversionEngine";
-import { connectDB } from "@/lib/db";
-import { Conversion } from "@/models/Conversion";
-import { User } from "@/models/User";
-import fs from "fs";
-import path from "path";
-
-// Initialize in-memory mock history store for session sandbox
-declare global {
-  var mockHistories: any[] | undefined;
-}
-
-if (!globalThis.mockHistories) {
-  globalThis.mockHistories = [];
-}
+import { SERVER_CONFIG } from "@/server/config";
+import { checkRateLimit, getClientIp, verifySameOrigin } from "@/server/auth/rateLimit";
+import { getAuthenticatedUser } from "@/server/auth/session";
+import { auditRepo } from "@/server/db/repositories/auditRepo";
+import { conversionRepo } from "@/server/db/repositories/conversionRepo";
+import { userRepo } from "@/server/db/repositories/userRepo";
+import { convertFile } from "@/server/services/conversionEngine";
+import { validateMagicSignature } from "@/server/storage/magicBytes";
+import { saveTempFile } from "@/server/storage/tempStorage";
+import { getExtension } from "@/shared/format";
 
 export async function POST(req: Request) {
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ success: false, error: "Invalid request origin." }, { status: 403 });
+  }
+  const rl = checkRateLimit(`convert:${getClientIp(req)}`, 40, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { success: false, error: `Rate limit exceeded. Try again in ${rl.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
+  const startedAt = Date.now();
+  const user = await getAuthenticatedUser();
+  const actorId = user?.id || "guest";
+  const actorEmail = user?.email || "guest@shifter.local";
+
+  let originalName = "";
+  let fromFormat = "";
+  let toFormat = "";
+  let tool: string | undefined;
+
   try {
     const formData = await req.formData();
-    const file = formData.get("file") as File;
-    const toFormat = formData.get("toFormat") as string;
-    const userId = formData.get("userId") as string;
-    const qualityStr = formData.get("quality") as string;
-    const quality = qualityStr ? parseInt(qualityStr) : 80;
-    const watermarkText = (formData.get("watermarkText") as string) || undefined;
-    const tool = (formData.get("tool") as string) || undefined;
-    const widthStr = formData.get("width") as string;
-    const width = widthStr ? parseInt(widthStr) : undefined;
-    const heightStr = formData.get("height") as string;
-    const height = heightStr ? parseInt(heightStr) : undefined;
+    const file = formData.get("file");
+    toFormat = String(formData.get("toFormat") || "").trim().toLowerCase();
+    tool = String(formData.get("tool") || "").trim().toLowerCase() || undefined;
+    const qualityRaw = formData.get("quality");
+    const quality = qualityRaw ? Number(qualityRaw) : user?.defaultQuality ?? 80;
+    const watermarkText = String(formData.get("watermarkText") || "").trim() || undefined;
+    const widthRaw = formData.get("width");
+    const width = widthRaw ? Number(widthRaw) : undefined;
+    const heightRaw = formData.get("height");
+    const height = heightRaw ? Number(heightRaw) : undefined;
+    const toleranceRaw = formData.get("tolerance");
+    const tolerance = toleranceRaw ? Number(toleranceRaw) : undefined;
 
-    if (!file || !toFormat || !userId) {
+    if (!(file instanceof File)) {
+      return NextResponse.json({ success: false, error: "Please attach a valid file to convert." }, { status: 400 });
+    }
+
+    if (file.size === 0) {
+      return NextResponse.json({ success: false, error: "Uploaded file is empty." }, { status: 400 });
+    }
+
+    if (file.size > SERVER_CONFIG.maxUploadSizeBytes) {
       return NextResponse.json(
-        { success: false, error: "Missing required fields (file, toFormat, userId)" },
-        { status: 400 }
+        { success: false, error: `File exceeds the ${SERVER_CONFIG.maxUploadSizeMb} MB upload limit.` },
+        { status: 413 }
       );
     }
 
-    const fromFormat = file.name.split(".").pop()?.toLowerCase() || "";
-    const originalSize = file.size;
-
-    // Convert file to Buffer
-    const arrayBuffer = await file.arrayBuffer();
-    const inputBuffer = Buffer.from(arrayBuffer);
-
-    // Perform conversion
-    const { buffer: outputBuffer, fileName, mimeType } = await convertFile(
-      inputBuffer,
-      file.name,
-      fromFormat,
-      toFormat,
-      { quality, width, height, watermarkText, tool }
-    );
-
-    // Ensure output directories exist
-    const TEMP_DIR = path.join(process.cwd(), "uploads", "temp");
-    if (!fs.existsSync(TEMP_DIR)) {
-      fs.mkdirSync(TEMP_DIR, { recursive: true });
+    originalName = file.name;
+    fromFormat = getExtension(originalName);
+    if (!toFormat && tool) {
+      if (tool === "photocompress") toFormat = fromFormat || "jpg";
+      else if (tool === "pdfcompress") toFormat = "pdf";
+      else if (tool === "bgremove" || tool === "qr") toFormat = "png";
+      else if (tool === "qrscan") toFormat = "txt";
+      else if (tool === "resize" || tool === "watermark") toFormat = fromFormat || "png";
+      else if (tool === "videocompress") toFormat = fromFormat || "mp4";
+      else if (tool === "audiocompress") toFormat = fromFormat || "mp3";
     }
 
-    // Write file to temporary folder
-    const uniqueId = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    const outputFileName = `${uniqueId}_${fileName}`;
-    const outputPath = path.join(TEMP_DIR, outputFileName);
-    fs.writeFileSync(outputPath, outputBuffer);
-
-    const downloadUrl = `/api/convert/download?file=${encodeURIComponent(outputFileName)}`;
-
-    // Try connecting to MongoDB
-    const db = await connectDB();
-    
-    const conversionRecord = {
-      userId,
-      originalName: file.name,
-      originalSize,
-      fromFormat,
-      toFormat,
-      status: "completed" as const,
-      originalFileUrl: `/api/convert/download?file=${encodeURIComponent(outputFileName)}`, // using same for demo
-      convertedFileUrl: downloadUrl,
-      createdAt: new Date(),
-    };
-
-    if (db) {
-      // Save in MongoDB
-      const conv = new Conversion(conversionRecord);
-      await conv.save();
-      
-      // Update User counters
-      await User.findOneAndUpdate(
-        { _id: userId },
-        { 
-          $inc: { dailyConversionsCount: 1, storageUsedBytes: originalSize },
-          $set: { lastConversionDate: new Date() }
-        }
-      );
-    } else {
-      // Save in server-side memory for fallback demo
-      globalThis.mockHistories!.push({
-        _id: `mock-conv-${uniqueId}`,
-        ...conversionRecord,
-      });
+    if (!toFormat) {
+      return NextResponse.json({ success: false, error: "Target format is required." }, { status: 400 });
     }
+
+    const inputBuffer = Buffer.from(await file.arrayBuffer());
+    const sig = validateMagicSignature(inputBuffer, fromFormat);
+    if (!sig.valid) {
+      return NextResponse.json({ success: false, error: sig.reason }, { status: 400 });
+    }
+    const result = await convertFile(inputBuffer, originalName, fromFormat, toFormat, {
+      quality,
+      width,
+      height,
+      watermarkText,
+      tool,
+      tolerance,
+    });
+
+    const { storedFileName } = saveTempFile(result.buffer, result.fileName);
+    const downloadUrl = `/api/convert/download?file=${encodeURIComponent(storedFileName)}`;
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + SERVER_CONFIG.fileTtlHours * 60 * 60 * 1000);
+    const durationMs = Date.now() - startedAt;
+
+    const record = await conversionRepo.create({
+      userId: actorId,
+      isGuest: !user,
+      originalName,
+      originalSize: file.size,
+      outputFileName: result.fileName,
+      outputSize: result.buffer.length,
+      fromFormat: fromFormat || "bin",
+      toFormat: getExtension(result.fileName) || toFormat,
+      tool,
+      engine: result.engine,
+      durationMs,
+      status: "completed",
+      storedFileName,
+      downloadUrl,
+      mimeType: result.mimeType,
+      createdAt: now.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+    });
+
+    if (user) {
+      await userRepo.incrementUsage(user.id, file.size);
+    }
+
+    await auditRepo.log({
+      actorId,
+      actorEmail,
+      action: "conversion.completed",
+      details: `${originalName} (${fromFormat.toUpperCase()} -> ${record.toFormat.toUpperCase()}) via ${result.engine} in ${durationMs}ms`,
+    });
 
     return NextResponse.json({
       success: true,
+      record,
       downloadUrl,
-      fileName,
-      size: outputBuffer.length,
+      fileName: result.fileName,
+      originalSize: file.size,
+      outputSize: result.buffer.length,
+      engine: result.engine,
+      durationMs,
+      mimeType: result.mimeType,
     });
-  } catch (error: any) {
-    console.error("API Conversion error:", error);
-    return NextResponse.json(
-      { success: false, error: error.message || "Failed to process conversion." },
-      { status: 500 }
-    );
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to process conversion.";
+    console.error("[API /convert] Error:", message);
+
+    await auditRepo.log({
+      actorId,
+      actorEmail,
+      action: "conversion.failed",
+      details: `${originalName || "unknown"} (${fromFormat} -> ${toFormat}): ${message}`,
+    });
+
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
   }
 }

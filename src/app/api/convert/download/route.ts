@@ -1,45 +1,39 @@
-import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { NextResponse } from "next/server";
+import { resolveTempFilePath } from "@/server/storage/tempStorage";
+import { getExtension, getMimeType } from "@/shared/format";
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const rawFileName = searchParams.get("file");
+    const inline = searchParams.get("inline") === "1";
 
     if (!rawFileName) {
-      return new Response("Missing 'file' parameter", { status: 400 });
+      return NextResponse.json({ success: false, error: "Missing 'file' query parameter." }, { status: 400 });
     }
 
-    // Security check: Sanitizing path traversal inputs
-    const fileName = path.basename(rawFileName);
-    const filePath = path.join(process.cwd(), "uploads", "temp", fileName);
-
-    if (!fs.existsSync(filePath)) {
-      return new Response("File not found", { status: 404 });
+    const fullPath = resolveTempFilePath(rawFileName);
+    if (!fullPath) {
+      return NextResponse.json({ success: false, error: "File not found or expired." }, { status: 404 });
     }
 
-    const fileBuffer = fs.readFileSync(filePath);
-    
-    // Determine mime-type by extension
-    const ext = fileName.split(".").pop()?.toLowerCase();
-    let mimeType = "application/octet-stream";
-    if (ext === "pdf") mimeType = "application/pdf";
-    else if (["png", "jpg", "jpeg", "webp", "gif"].includes(ext || "")) mimeType = `image/${ext}`;
-    else if (ext === "txt") mimeType = "text/plain";
-    else if (ext === "zip") mimeType = "application/zip";
-    else if (ext === "mp3") mimeType = "audio/mpeg";
-    
+    const buffer = fs.readFileSync(fullPath);
+    const ext = getExtension(fullPath);
+    const mimeType = getMimeType(ext);
+    const cleanName = path.basename(fullPath).replace(/^\d+_[a-f0-9]+_/, "");
+
     const headers = new Headers();
     headers.set("Content-Type", mimeType);
-    headers.set("Content-Disposition", `attachment; filename="${fileName.replace(/^\d+_[a-z0-9]+_/, "")}"`);
+    headers.set("Content-Length", String(buffer.length));
+    headers.set("Content-Disposition", `${inline ? "inline" : "attachment"}; filename="${cleanName}"`);
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Cache-Control", "private, max-age=3600");
 
-    return new Response(fileBuffer, {
-      status: 200,
-      headers,
-    });
-  } catch (error) {
-    console.error("Download endpoint error:", error);
-    return new Response("Internal Server Error", { status: 500 });
+    return new Response(buffer, { status: 200, headers });
+  } catch (err) {
+    console.error("[API /convert/download] Error:", err);
+    return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
   }
 }

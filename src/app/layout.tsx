@@ -1,57 +1,52 @@
 import type { Metadata } from "next";
-import { Inter, Sora, Kaushan_Script, Yellowtail } from "next/font/google";
+import { Manrope, Inter, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/lib/auth";
-import { AuroraBackground } from "@/components/AuroraBackground";
+import { AuthProvider } from "@/context/AuthContext";
+import { SkyAtmosphere } from "@/components/ui/SkyAtmosphere";
 
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const sora = Sora({
-  variable: "--font-heading",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const kaushanScript = Kaushan_Script({
-  variable: "--font-logo",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
 });
 
-const yellowtail = Yellowtail({
-  variable: "--font-accent",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Shifter – Shift Any File, Anytime, Anywhere",
-  description: "Universal File Converter Platform. Convert documents, images, audio, video, archives and ebooks securely with high speed.",
-  icons: {
-    icon: "/favicon.ico",
-  },
+  title: "SHIFTER — A New Dimension of File Transformation",
+  description:
+    "Convert, compress, transform and organize your files in one beautifully simple Sky Glass workspace.",
+  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${kaushanScript.variable} ${yellowtail.variable} h-full antialiased`}
+      className={`${manrope.variable} ${inter.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-light-bg text-slate-200 selection:bg-primary/30 selection:text-primary-hover">
-        <div className="fixed-nature-bg" />
-        <AuroraBackground />
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+      <body className="min-h-full flex flex-col bg-[#F4F9FF] text-[#142D4E] selection:bg-[#2878F0]/15 selection:text-[#142D4E]">
+        <SkyAtmosphere />
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

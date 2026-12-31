@@ -1,143 +1,246 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/lib/auth";
-import { Navbar } from "@/components/Navbar";
-import { Sidebar } from "@/components/Sidebar";
-import { 
-  User as UserIcon, Shield, CreditCard, Sparkles, Check, Database, RefreshCcw, Activity
-} from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { AppShell } from "@/components/layout/AppShell";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { formatBytes } from "@/shared/format";
+import { CheckCircle2, AlertTriangle, Shield } from "lucide-react";
 
 export default function ProfilePage() {
-  const { user, loading, resetUsage } = useAuth();
+  const { user, loading, updateProfile } = useAuth();
   const router = useRouter();
+
+  const [name, setName] = useState<string | null>(null);
+  const [defaultQuality, setDefaultQuality] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("shifter_reduced_motion") === "true";
+  });
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  // Real Change Password state
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwdSaving, setPwdSaving] = useState(false);
+  const [pwdMsg, setPwdMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  useEffect(() => {
+    if (reducedMotion) document.documentElement.setAttribute("data-reduced-motion", "true");
+    else document.documentElement.removeAttribute("data-reduced-motion");
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!loading && !user) router.push("/login");
+  }, [user, loading, router]);
+
+  const effectiveName = name ?? user?.name ?? "";
+  const effectiveQuality = defaultQuality ?? user?.defaultQuality ?? 80;
+
+  const toggleReducedMotion = (next: boolean) => {
+    setReducedMotion(next);
+    localStorage.setItem("shifter_reduced_motion", String(next));
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setMsg(null);
+    try {
+      await updateProfile({ name: effectiveName, defaultQuality: effectiveQuality });
+      setMsg({ type: "ok", text: "Preferences saved to database." });
+    } catch (err) {
+      setMsg({ type: "err", text: err instanceof Error ? err.message : "Failed to save." });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwdSaving(true);
+    setPwdMsg(null);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Password change failed.");
+      setCurrentPassword("");
+      setNewPassword("");
+      setPwdMsg({ type: "ok", text: "Password updated successfully." });
+    } catch (err) {
+      setPwdMsg({ type: "err", text: err instanceof Error ? err.message : "Update failed." });
+    } finally {
+      setPwdSaving(false);
+    }
+  };
 
   if (loading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-light-bg text-slate-200">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-          <p className="text-sm font-bold text-slate-400">Loading Shifter Profile...</p>
-        </div>
-      </div>
+      <AppShell>
+        <div className="py-24 text-center text-[#94A6B8] text-sm">Loading settings...</div>
+      </AppShell>
     );
   }
 
-  const formatSize = (bytes: number) => {
-    if (bytes === 0) return "0 B";
-    const k = 1024;
-    const sizes = ["B", "KB", "MB", "GB"];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
-  };
-
-  const maxVisualStorage = 100 * 1024 * 1024; // 100MB
-  const percentStorage = Math.min((user.storageUsedBytes / maxVisualStorage) * 100, 100);
-
   return (
-    <div className="min-h-screen bg-light-bg text-slate-200 flex flex-col">
-      <Navbar />
-
-      <div className="flex flex-1">
-        <Sidebar />
-
-        <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-5xl">
-          {/* Header */}
-          <div className="border-b border-white/10 pb-6">
-            <h1 className="text-2xl font-extrabold text-slate-200 flex items-center gap-2.5">
-              <UserIcon className="h-6 w-6 text-primary" /> My Profile
-            </h1>
-            <p className="text-sm text-slate-400 mt-1 font-semibold">
-              Manage your personal details, storage usage, and system statistics.
+    <AppShell>
+      <div className="max-w-3xl flex flex-col gap-8">
+        <div className="pb-5 rule-b flex items-center gap-4">
+          <img src={user.avatar} alt={user.name} className="h-14 w-14 rounded-full border border-[#DCE9F5] bg-[#EAF4FF]" />
+          <div>
+            <h1 className="text-2xl font-bold text-[#142D4E]">Profile &amp; Settings</h1>
+            <p className="text-sm text-[#647B95]">
+              {user.email} &middot; <span className="capitalize">{user.role}</span> &middot;{" "}
+              <span className="font-mono-tech">{user.totalConversions}</span> shifts ({formatBytes(user.storageUsedBytes)})
             </p>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* User Profile Card */}
-            <div className="glass-panel rounded-3xl p-6 border-white/10 bg-slate-950/60 flex flex-col gap-5 items-center text-center">
-              <div className="relative">
-                <img src={user.avatar} alt={user.name} className="h-24 w-24 rounded-full bg-slate-900 border-2 border-white/10 shadow-md" />
-                <span className="absolute bottom-0 right-0 flex h-6 items-center rounded-full bg-gradient-to-r from-primary to-secondary px-2.5 text-[9px] font-bold text-slate-950 shadow-md border-2 border-slate-955 uppercase tracking-wider">
-                  FREE
+        {/* Personal + Preferences Form */}
+        <form onSubmit={handleSave} className="flex flex-col gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 rule-b">
+            <div className="md:col-span-4">
+              <h2 className="text-sm font-bold text-[#142D4E]">Personal Information</h2>
+              <p className="text-xs text-[#647B95] mt-1">Shown across your workspace and audit entries.</p>
+            </div>
+            <div className="md:col-span-8 flex flex-col gap-4 max-w-md">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-[#142D4E]">Display Name</span>
+                <input
+                  id="profile-name"
+                  name="profile-name"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={60}
+                  value={effectiveName}
+                  onChange={(e) => setName(e.target.value)}
+                  className="ui-input rounded-xl px-3.5 py-2 text-sm"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-[#142D4E]">Email Address</span>
+                <input
+                  type="email"
+                  disabled
+                  value={user.email}
+                  className="rounded-xl border border-[#DCE9F5] bg-[#EAF4FF]/60 px-3.5 py-2 text-sm text-[#94A6B8] cursor-not-allowed"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 rule-b">
+            <div className="md:col-span-4">
+              <h2 className="text-sm font-bold text-[#142D4E]">Preferences</h2>
+              <p className="text-xs text-[#647B95] mt-1">Conversion defaults and motion accessibility.</p>
+            </div>
+            <div className="md:col-span-8 flex flex-col gap-5 max-w-md">
+              <label className="flex flex-col gap-2">
+                <div className="flex justify-between text-xs font-semibold">
+                  <span className="text-[#142D4E]">Default Compression Quality</span>
+                  <span className="font-mono-tech text-[#2878F0]">{effectiveQuality}%</span>
+                </div>
+                <input
+                  id="profile-quality"
+                  type="range"
+                  min={10}
+                  max={100}
+                  value={effectiveQuality}
+                  onChange={(e) => setDefaultQuality(Number(e.target.value))}
+                  className="accent-[#2878F0] cursor-pointer"
+                />
+              </label>
+
+              <div className="flex items-center justify-between rounded-xl bg-white border border-[#DCE9F5] p-3.5">
+                <div>
+                  <p className="text-xs font-semibold text-[#142D4E]">Reduced Motion</p>
+                  <p className="text-[11px] text-[#647B95]">Minimize animations and disable 3D canvas movement.</p>
+                </div>
+                <input
+                  id="profile-reduced-motion"
+                  type="checkbox"
+                  checked={reducedMotion}
+                  onChange={(e) => toggleReducedMotion(e.target.checked)}
+                  className="h-4 w-4 accent-[#2878F0] cursor-pointer"
+                />
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl bg-[#F4F9FF] border border-[#DCE9F5] p-3.5 text-xs">
+                <span className="font-semibold text-[#142D4E]">Appearance</span>
+                <span className="font-mono-tech text-[#2878F0]">Sky Glass Experience (Light)</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <MagneticButton type="submit" disabled={saving}>
+                  {saving ? "Saving..." : "Save Changes"}
+                </MagneticButton>
+                {msg && (
+                  <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${msg.type === "ok" ? "text-[#16A675]" : "text-[#E05252]"}`}>
+                    {msg.type === "ok" ? <CheckCircle2 className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
+                    {msg.text}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </form>
+
+        {/* Real Change Password Form */}
+        <form onSubmit={handleChangePassword} className="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8">
+          <div className="md:col-span-4">
+            <h2 className="text-sm font-bold text-[#142D4E] inline-flex items-center gap-1.5">
+              <Shield className="h-4 w-4 text-[#2878F0]" /> Security &amp; Password
+            </h2>
+            <p className="text-xs text-[#647B95] mt-1">
+              Protected by crypto.scrypt hashing and signed HttpOnly cookies.
+            </p>
+          </div>
+          <div className="md:col-span-8 flex flex-col gap-4 max-w-md">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-xs font-semibold text-[#142D4E]">Current Password</span>
+              <input
+                id="current-password"
+                type="password"
+                required
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className="ui-input rounded-xl px-3.5 py-2 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-xs font-semibold text-[#142D4E]">New Password</span>
+              <input
+                id="new-password"
+                type="password"
+                required
+                minLength={6}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Minimum 6 characters"
+                className="ui-input rounded-xl px-3.5 py-2 text-sm"
+              />
+            </label>
+            <div className="flex flex-wrap items-center gap-4">
+              <MagneticButton type="submit" variant="secondary" disabled={pwdSaving}>
+                {pwdSaving ? "Updating..." : "Update Password"}
+              </MagneticButton>
+              {pwdMsg && (
+                <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${pwdMsg.type === "ok" ? "text-[#16A675]" : "text-[#E05252]"}`}>
+                  {pwdMsg.type === "ok" ? <CheckCircle2 className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
+                  {pwdMsg.text}
                 </span>
-              </div>
-
-              <div>
-                <h2 className="text-lg font-extrabold text-slate-200">{user.name}</h2>
-                <p className="text-xs text-slate-400 font-semibold">{user.email}</p>
-                <div className="inline-flex items-center gap-1 mt-2.5 rounded-full bg-slate-900 border border-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                  Role: {user.role}
-                </div>
-              </div>
-
-              <div className="w-full border-t border-white/10 pt-4 flex justify-between text-xs text-slate-400 font-bold">
-                <span>Account Created</span>
-                <span className="text-slate-200">{new Date(user.createdAt).toLocaleDateString()}</span>
-              </div>
-            </div>
-
-            {/* Storage Usage Card */}
-            <div className="glass-panel rounded-3xl p-6 border-white/10 bg-slate-950/60 flex flex-col justify-between gap-5 md:col-span-2 shadow-sm">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <Database className="h-4 w-4 text-secondary" /> Temp Storage & Logs
-                </h3>
-                <button
-                  onClick={resetUsage}
-                  className="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1 font-bold cursor-pointer"
-                >
-                  <RefreshCcw className="h-3 w-3" /> Reset Usage
-                </button>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between text-xs text-slate-400 font-semibold">
-                  <span>Current Space Consumed</span>
-                  <span className="font-bold text-slate-200">
-                    {formatSize(user.storageUsedBytes)} (Temporary Cache)
-                  </span>
-                </div>
-
-                <div className="h-3 w-full rounded-full bg-slate-900 overflow-hidden shadow-inner">
-                  <div
-                    className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-500"
-                    style={{ width: `${Math.max(percentStorage, 2)}%` }}
-                  />
-                </div>
-                <p className="text-[10px] text-slate-400 font-semibold leading-normal">
-                  Your conversions are completely free and unlimited. Uploaded files are cleaned up from our secure sandbox cache automatically after 24 hours.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
-                <div className="flex flex-col gap-1">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Conversions Count</span>
-                  <span className="text-2xl font-extrabold text-slate-200 flex items-center gap-1.5">
-                    <Activity className="h-5 w-5 text-primary" /> {user.dailyConversionsCount}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Plan Tier</span>
-                  <span className="text-2xl font-extrabold text-secondary flex items-center gap-1.5">
-                    <CreditCard className="h-5 w-5 text-secondary" /> Unlimited Free
-                  </span>
-                </div>
-              </div>
+              )}
             </div>
           </div>
-
-          {/* Core Access Guarantee Card */}
-          <div className="glass-panel rounded-3xl p-6 border-white/10 bg-slate-950/60 shadow-sm flex flex-col gap-3">
-            <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-              <Sparkles className="h-4 w-4 text-primary" /> Shifter Free Guarantee
-            </h3>
-            <p className="text-xs text-slate-400 font-medium leading-relaxed">
-              Every conversion engine on Shifter is accessible with zero locks. Standard, priority, and batch conversion processes are all hosted on free cloud tiers. No payment credentials or credit cards are required to access any of Shifter's premium capabilities.
-            </p>
-          </div>
-        </main>
+        </form>
       </div>
-    </div>
+    </AppShell>
   );
 }
