@@ -21,6 +21,13 @@ export async function POST(req: Request) {
       { status: 429 }
     );
   }
+  const user = await getAuthenticatedUser();
+  if (!user) {
+    return NextResponse.json(
+      { success: false, error: "Please sign in to create share links." },
+      { status: 401 }
+    );
+  }
   try {
     const body = await req.json();
     const rawFile = String(body?.storedFileName || "").trim();
@@ -39,12 +46,11 @@ export async function POST(req: Request) {
     const stat = fs.statSync(fullPath);
     const displayFileName = String(body?.displayFileName || path.basename(fullPath).replace(/^\d+_[a-f0-9]+_/, ""));
     const mimeType = getMimeType(getExtension(displayFileName));
-    const user = await getAuthenticatedUser();
 
     // Verify ownership when a matching DB conversion record belongs to another registered user
     const allRecent = await conversionRepo.listAll(500);
     const matched = allRecent.find((c) => c.storedFileName === path.basename(fullPath));
-    if (matched && !matched.isGuest && (!user || (matched.userId !== user.id && user.role !== "admin"))) {
+    if (matched && matched.userId !== user.id && user.role !== "admin") {
       return NextResponse.json(
         { success: false, error: "You do not have permission to share this file." },
         { status: 403 }

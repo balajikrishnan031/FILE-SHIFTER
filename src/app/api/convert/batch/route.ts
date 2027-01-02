@@ -7,6 +7,7 @@ import { auditRepo } from "@/server/db/repositories/auditRepo";
 import { conversionRepo } from "@/server/db/repositories/conversionRepo";
 import { userRepo } from "@/server/db/repositories/userRepo";
 import { convertFile } from "@/server/services/conversionEngine";
+import { validateMagicSignature } from "@/server/storage/magicBytes";
 import { saveTempFile } from "@/server/storage/tempStorage";
 import { getExtension } from "@/shared/format";
 import { checkFileUploadLimit, checkUserStorageQuota } from "@/shared/limits";
@@ -91,6 +92,10 @@ export async function POST(req: Request) {
       const effectiveTo = toFormat || fromExt || "png";
       try {
         const inputBuf = Buffer.from(await file.arrayBuffer());
+        const sig = validateMagicSignature(inputBuf, fromExt);
+        if (!sig.valid) {
+          throw new Error(sig.reason);
+        }
         const out = await convertFile(inputBuf, file.name, fromExt, effectiveTo, {
           quality,
           width,
@@ -141,7 +146,7 @@ export async function POST(req: Request) {
     const now = new Date();
     const expiresAt = new Date(now.getTime() + SERVER_CONFIG.fileTtlHours * 60 * 60 * 1000);
 
-    await conversionRepo.create({
+    const record = await conversionRepo.create({
       userId: actorId,
       isGuest: !user,
       originalName: `Batch (${successCount}/${files.length} files)`,
@@ -174,6 +179,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
+      record,
       downloadUrl,
       fileName: zipName,
       successCount,

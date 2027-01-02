@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import { verifySameOrigin } from "@/server/auth/rateLimit";
 import { getAuthenticatedUser } from "@/server/auth/session";
 import { auditRepo } from "@/server/db/repositories/auditRepo";
 import { cleanupTempFiles } from "@/server/storage/tempStorage";
 import { formatBytes } from "@/shared/format";
 
 export async function POST(req: Request) {
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ success: false, error: "Invalid request origin." }, { status: 403 });
+  }
   const user = await getAuthenticatedUser();
   if (!user) {
     return NextResponse.json({ success: false, error: "Authentication required." }, { status: 401 });
