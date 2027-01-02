@@ -24,14 +24,14 @@ export default function AboutPage() {
       <main className="flex-1 mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 lg:px-8 flex flex-col gap-12">
         <div className="text-center max-w-2xl mx-auto">
           <span className="surface-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A47118] mb-5">
-            <Sparkles className="h-3.5 w-3.5 text-[#C8922A]" /> About SHIFTER
+            <Sparkles className="h-3.5 w-3.5 text-[#C8922A]" /> About Shifto AI
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#2B2118]">
             Built for calm,{" "}
             <span className="font-editorial text-[#C8922A] font-normal">reliable</span> file work.
           </h1>
           <p className="mt-4 text-base text-[#6A5A49] leading-relaxed">
-            SHIFTER is a universal file transformation platform engineered with TypeScript, Next.js App Router, and real server-side processing engines — free from ad clutter, dark patterns, or fake progress bars.
+            Shifto AI is a universal file transformation platform engineered with TypeScript, Next.js App Router, and real server-side processing engines — free from ad clutter, dark patterns, or fake progress bars.
           </p>
         </div>
 

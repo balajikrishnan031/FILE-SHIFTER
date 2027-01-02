@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Logo } from "@/components/branding/Logo";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { CommandPalette } from "@/components/ui/CommandPalette";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { TOOL_CATALOG } from "@/shared/tools";
 import {
   Menu,
@@ -97,8 +98,8 @@ export const Navbar: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
-          {/* LEFT: SHIFTER Logo */}
-          <Link href="/" className="shrink-0" aria-label="SHIFTER Home">
+          {/* LEFT: Shifto AI Logo */}
+          <Link href="/" className="shrink-0" aria-label="Shifto AI Home">
             <Logo size="md" animateOnce={pathname === "/"} />
           </Link>
 
@@ -242,6 +243,14 @@ export const Navbar: React.FC = () => {
               </AnimatePresence>
             </div>
 
+            <Link
+              href="/formats"
+              className={`px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors ${
+                isActive("/formats") ? "text-[#C8922A] bg-[#F5ECE0]" : "text-[#6A5A49] hover:text-[#2B2118]"
+              }`}
+            >
+              Formats
+            </Link>
             <Link
               href="/how-it-works"
               className={`px-3 py-1.5 rounded-lg text-[14px] font-medium transition-colors ${
@@ -391,6 +400,9 @@ export const Navbar: React.FC = () => {
               <Link href="/converter/document" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Documents</Link>
               <Link href="/converter/image" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Images</Link>
               <Link href="/converter/utility" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Utilities &amp; QR</Link>
+              <Link href="/formats" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Formats Matrix</Link>
+              <Link href="/security" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Security Center</Link>
+              <Link href="/changelog" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">Changelog</Link>
               <Link href="/how-it-works" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">How It Works</Link>
               <Link href="/about" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">About</Link>
               <Link href="/faq" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-[#6A5A49] hover:bg-[#F5ECE0]">FAQ</Link>
@@ -414,6 +426,7 @@ export const Navbar: React.FC = () => {
         )}
       </AnimatePresence>
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <ScrollProgress />
     </header>
   );
 };

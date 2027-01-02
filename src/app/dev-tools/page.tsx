@@ -9,7 +9,7 @@ type DevTab = "json" | "base64" | "csv" | "jwt" | "hash";
 
 export default function DevToolsPage() {
   const [tab, setTab] = useState<DevTab>("json");
-  const [input, setInput] = useState('{\n  "product": "SHIFTER",\n  "theme": "Golden Sandal Glass",\n  "tools": 47\n}');
+  const [input, setInput] = useState('{\n  "product": "Shifto AI",\n  "theme": "Golden Sandal Glass",\n  "tools": 47\n}');
   const [output, setOutput] = useState("");
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
@@ -69,8 +69,8 @@ export default function DevToolsPage() {
   };
 
   const tabs: { id: DevTab; label: string; sample: string }[] = [
-    { id: "json", label: "JSON Format", sample: '{"product":"SHIFTER","tools":47}' },
-    { id: "base64", label: "Base64", sample: "Hello Shifter Golden Studio" },
+    { id: "json", label: "JSON Format", sample: '{"product":"Shifto AI","tools":47}' },
+    { id: "base64", label: "Base64", sample: "Hello Shifto AI Golden Studio" },
     { id: "csv", label: "CSV ↔ JSON", sample: "name,format,ready\nPDF to DOCX,docx,true\nJPG to PNG,png,true" },
     { id: "jwt", label: "JWT Decoder", sample: "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYmFsYWppIiwicm9sZSI6ImFkbWluIn0.sig" },
     { id: "hash", label: "SHA Hasher", sample: "verify-this-payload" },

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { TOOL_CATALOG } from "@/shared/tools";
@@ -35,6 +35,9 @@ const STUDIO_ITEMS: QuickItem[] = [
 const NAV_ITEMS: QuickItem[] = [
   { id: "nav-dash", label: "Dashboard", desc: "Personal overview & recent conversions", href: "/dashboard", group: "Navigation" },
   { id: "nav-hist", label: "Conversion History", desc: "Search & download saved shifts", href: "/history", group: "Navigation" },
+  { id: "nav-fmt", label: "Format Matrix", desc: "Complete compatibility table for all 47 tools", href: "/formats", group: "Navigation" },
+  { id: "nav-sec", label: "Security & Trust Center", desc: "Verified backend defenses & retention policy", href: "/security", group: "Navigation" },
+  { id: "nav-chg", label: "Changelog", desc: "Product updates & engineering milestones", href: "/changelog", group: "Navigation" },
   { id: "nav-sys", label: "System Health & API Docs", desc: "Runtime telemetry & REST reference", href: "/system", group: "Navigation" },
   { id: "nav-adm", label: "Admin Center", desc: "Analytics, audit trail & disk cleanup", href: "/admin", group: "Navigation" },
 ];
@@ -89,11 +92,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     }
   }, [open]);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setQuery("");
     setActiveIdx(0);
     onClose();
-  };
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -113,7 +116,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, filtered, activeIdx, router, onClose]);
+  }, [open, filtered, activeIdx, router, handleClose]);
 
   const iconFor = (item: QuickItem) => {
     if (item.id === "st-pdf") return FileStack;

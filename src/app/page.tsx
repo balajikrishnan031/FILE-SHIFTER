@@ -3,13 +3,19 @@
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { QuickUploadSection } from "@/components/landing/QuickUploadSection";
 import { TransformationShowcase } from "@/components/landing/TransformationShowcase";
+import { FormatMarquee } from "@/components/landing/FormatMarquee";
+import { InteractiveFormatExplorer } from "@/components/landing/InteractiveFormatExplorer";
 import { FaqAccordion } from "@/components/landing/FaqAccordion";
 import { Reveal } from "@/components/motion/Reveal";
+import { ScrollZoom } from "@/components/motion/ScrollZoom";
+import { SideScrollRails } from "@/components/motion/SideScrollRails";
+import { TiltGlassCard } from "@/components/motion/TiltGlassCard";
+import { CountUp } from "@/components/motion/CountUp";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { TOOL_CATALOG } from "@/shared/tools";
 import {
@@ -32,6 +38,12 @@ import {
   FileStack,
   ScanSearch,
   Code2,
+  GraduationCap,
+  Palette,
+  Terminal,
+  Briefcase,
+  Keyboard,
+  XCircle,
 } from "lucide-react";
 
 const HeroScene3D = dynamic(
@@ -75,6 +87,15 @@ export default function HomePage() {
     totalConversions: number;
   } | null>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroY = useTransform(heroScroll, [0, 1], [0, 56]);
+  const heroScale = useTransform(heroScroll, [0, 1], [1, 0.91]);
+  const heroBgScale = useTransform(heroScroll, [0, 1], [1, 1.12]);
+  const heroOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.15]);
 
   useEffect(() => {
     fetch("/api/health")
@@ -128,12 +149,21 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
+      <SideScrollRails />
 
       <main className="flex-1">
         {/* CENTERED HERO — Frameless 3D Golden Sandal Glass flowing behind in the full background */}
-        <section className="relative overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center justify-center px-4 py-20 sm:px-6 lg:px-8">
-          {/* Full-bleed moving 3D background (zero boxes!) */}
-          <HeroScene3D />
+        <section
+          ref={heroRef}
+          className="relative overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center justify-center px-4 py-20 sm:px-6 lg:px-8"
+        >
+          {/* Full-bleed moving 3D background — subtly zooms in as you scroll down */}
+          <motion.div
+            style={{ scale: heroBgScale }}
+            className="pointer-events-none absolute inset-0 will-change-transform origin-center"
+          >
+            <HeroScene3D />
+          </motion.div>
 
           {/* Soft radial veil behind text so readability stays crisp */}
           <div
@@ -145,14 +175,17 @@ export default function HomePage() {
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-3xl text-center flex flex-col items-center">
+          <motion.div
+            style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
+            className="relative z-10 mx-auto max-w-3xl text-center flex flex-col items-center will-change-transform origin-center"
+          >
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="surface-glass glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A47118] mb-7"
+              className="surface-glass glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[#845910] mb-7"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#C8922A]" /> Crafted For Seamless File Transformation
+              <Sparkles className="h-3.5 w-3.5 text-[#A47118]" /> Universal file workspace
             </motion.span>
 
             <motion.h1
@@ -161,9 +194,9 @@ export default function HomePage() {
               transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="text-[42px] sm:text-[60px] lg:text-[74px] font-bold tracking-[-0.035em] leading-[1.04] text-[#2B2118]"
             >
-              Every File Has a New{" "}
+              Every file has a new{" "}
               <span className="font-editorial gold-gradient-text text-[50px] sm:text-[70px] lg:text-[84px] leading-[0.95] font-normal">
-                Possibility.
+                possibility
               </span>
             </motion.h1>
 
@@ -206,21 +239,26 @@ export default function HomePage() {
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#A47118]" /> Private &amp; Effortless
               </span>
             </motion.div>
-          </div>
+          </motion.div>
         </section>
 
+        {/* SUPPORTED FORMAT MARQUEE */}
+        <FormatMarquee />
+
         {/* QUICK FILE UPLOAD */}
-        <QuickUploadSection />
+        <ScrollZoom mode="in-out">
+          <QuickUploadSection />
+        </ScrollZoom>
 
         {/* ADVANCED STUDIOS SHOWCASE */}
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#C8922A] mb-1.5">
-                New Advanced Capabilities
+              <p className="text-xs font-medium text-[#8C600E] mb-1.5">
+                Built-in workspaces
               </p>
               <h2 className="text-3xl sm:text-[38px] font-bold tracking-[-0.025em] text-[#2B2118]">
-                Pro <span className="font-editorial text-[#C8922A] font-normal">Studios.</span> Built Right In.
+                Specialized file studios
               </h2>
             </div>
             <span className="font-mono-tech text-xs text-[#94826D]">Press ⌘K / Ctrl+K anywhere to jump</span>
@@ -236,26 +274,28 @@ export default function HomePage() {
               const Icon = s.icon;
               return (
                 <Reveal key={s.href} delay={i * 0.05}>
-                  <Link
-                    href={s.href}
-                    className="group glass-sheen rounded-2xl p-6 h-full flex flex-col justify-between gap-5 border border-[#E6B84C]/45 hover:border-[#C8922A] hover:-translate-y-1 transition-all duration-250"
-                    style={{
-                      background: "linear-gradient(150deg, #FFFFFF 0%, #F5ECE0 100%)",
-                      boxShadow: "0 12px 30px -18px rgba(164,113,24,0.22)",
-                    }}
-                  >
-                    <div className="flex flex-col gap-3">
-                      <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#C8922A] to-[#E6B84C] text-white flex items-center justify-center shadow-sm">
-                        <Icon className="h-5 w-5" />
+                  <TiltGlassCard className="rounded-2xl h-full">
+                    <Link
+                      href={s.href}
+                      className="group glass-sheen rounded-2xl p-6 h-full flex flex-col justify-between gap-5 border border-[#E6B84C]/45 hover:border-[#C8922A] transition-all duration-250"
+                      style={{
+                        background: "linear-gradient(150deg, #FFFFFF 0%, #F5ECE0 100%)",
+                        boxShadow: "0 12px 30px -18px rgba(164,113,24,0.22)",
+                      }}
+                    >
+                      <div className="flex flex-col gap-3">
+                        <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#C8922A] to-[#E6B84C] text-white flex items-center justify-center shadow-sm">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h3 className="text-lg font-bold text-[#2B2118] flex items-center justify-between gap-2">
+                          {s.title}
+                          <ArrowRight className="h-4 w-4 text-[#C8922A] group-hover:translate-x-0.5 transition-transform" />
+                        </h3>
+                        <p className="text-xs text-[#6A5A49] leading-relaxed">{s.desc}</p>
                       </div>
-                      <h3 className="text-lg font-bold text-[#2B2118] flex items-center justify-between gap-2">
-                        {s.title}
-                        <ArrowRight className="h-4 w-4 text-[#C8922A] group-hover:translate-x-0.5 transition-transform" />
-                      </h3>
-                      <p className="text-xs text-[#6A5A49] leading-relaxed">{s.desc}</p>
-                    </div>
-                    <span className="font-mono-tech text-[10px] text-[#A47118] pt-3 rule-t">{s.tag}</span>
-                  </Link>
+                      <span className="font-mono-tech text-[10px] text-[#A47118] pt-3 rule-t">{s.tag}</span>
+                    </Link>
+                  </TiltGlassCard>
                 </Reveal>
               );
             })}
@@ -266,7 +306,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl sm:text-[42px] font-bold tracking-[-0.025em] text-[#2B2118]">
-              Everything You Need. <span className="font-editorial text-[#C8922A] font-normal">Quietly Powerful.</span>
+              Most-used tools
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#6A5A49]">
               Thoughtfully organized everyday tools — ready the instant you drop a file.
@@ -319,7 +359,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl sm:text-[44px] font-bold tracking-[-0.025em] text-[#2B2118]">
-                One Studio. <span className="font-editorial text-[#C8922A] font-normal">Every Format.</span>
+                Browse by category
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-[#6A5A49]">
                 Six refined workspaces built to handle daily files gracefully.
@@ -357,7 +397,7 @@ export default function HomePage() {
         <section id="how-it-works" ref={stepsRef} className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-2xl mx-auto mb-14">
             <h2 className="text-3xl sm:text-[44px] font-bold tracking-[-0.025em] text-[#2B2118]">
-              Three Calm Steps.
+              Three steps from drop to download
             </h2>
           </Reveal>
 
@@ -392,13 +432,86 @@ export default function HomePage() {
         </section>
 
         {/* ILLUSTRATIVE TRANSFORMATION */}
-        <TransformationShowcase />
+        <ScrollZoom mode="in">
+          <TransformationShowcase />
+        </ScrollZoom>
 
-        {/* WHY SHIFTER */}
+        {/* INTERACTIVE FORMAT MATRIX */}
+        <InteractiveFormatExplorer />
+
+        {/* USE CASES — BUILT FOR EVERYONE */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs font-medium text-[#8C600E] mb-1.5">
+              Real workflows
+            </p>
+            <h2 className="text-3xl sm:text-[42px] font-bold tracking-[-0.025em] text-[#2B2118]">
+              Built for how you work
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                icon: GraduationCap,
+                title: "Students & Researchers",
+                desc: "Merge lecture PDFs, split chapters, stamp page numbers, and extract clean text in seconds.",
+                cta: "Open PDF Studio",
+                href: "/pdf-studio",
+              },
+              {
+                icon: Palette,
+                title: "Designers & Creators",
+                desc: "Compress JPG/PNG/WEBP, resize dimensions, remove backgrounds, and compare before & after.",
+                cta: "Open Image Tools",
+                href: "/converter/image",
+              },
+              {
+                icon: Terminal,
+                title: "Developers & Engineers",
+                desc: "Format JSON, decode JWTs, convert CSV↔JSON, and compute SHA-256 hashes right in your browser.",
+                cta: "Open Dev Utilities",
+                href: "/dev-tools",
+              },
+              {
+                icon: Briefcase,
+                title: "Teams & Operations",
+                desc: "Batch-convert up to 15 files into one ZIP archive and share expiring QR download links safely.",
+                cta: "Open Batch Converter",
+                href: "/batch",
+              },
+            ].map((uc, idx) => {
+              const Icon = uc.icon;
+              return (
+                <Reveal key={uc.title} delay={idx * 0.05}>
+                  <TiltGlassCard className="rounded-2xl h-full" maxTilt={4}>
+                    <div className="surface-glass rounded-2xl p-6 h-full flex flex-col justify-between gap-5">
+                      <div className="flex flex-col gap-3">
+                        <div className="h-11 w-11 rounded-xl bg-white border border-[#E8DBC6] text-[#C8922A] flex items-center justify-center shadow-xs">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h3 className="text-[17px] font-bold text-[#2B2118]">{uc.title}</h3>
+                        <p className="text-xs text-[#6A5A49] leading-relaxed">{uc.desc}</p>
+                      </div>
+                      <Link
+                        href={uc.href}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#A47118] hover:text-[#C8922A] pt-3 rule-t"
+                      >
+                        {uc.cta} <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </TiltGlassCard>
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* WHY Shifto AI */}
         <section id="about" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl sm:text-[42px] font-bold tracking-[-0.025em] text-[#2B2118]">
-              Designed With Intention.
+              What sets this workspace apart
             </h2>
           </Reveal>
 
@@ -425,16 +538,17 @@ export default function HomePage() {
 
         {/* SECURITY & PRIVACY */}
         <section id="security" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+          <ScrollZoom mode="in-out">
           <div className="surface-glass rounded-3xl p-8 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-5">
               <div className="h-11 w-11 rounded-2xl bg-[#F6DC8A]/45 text-[#A47118] flex items-center justify-center mb-4">
                 <Lock className="h-5 w-5" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#2B2118]">
-                Your Files Deserve Discretion.
+                Privacy and file safety
               </h2>
               <p className="mt-3 text-sm text-[#6A5A49] leading-relaxed">
-                Every safeguard below is actively implemented in Shifter&apos;s backend today.
+                Every safeguard below is actively implemented in Shifto AI&apos;s backend today.
               </p>
             </div>
             <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -450,35 +564,132 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+            <div className="md:col-span-12 pt-5 rule-t flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span className="text-[#6A5A49]">Want to inspect every implemented defense and external infra note?</span>
+              <Link href="/security" className="font-semibold text-[#A47118] hover:text-[#C8922A] inline-flex items-center gap-1">
+                Visit Security &amp; Trust Center <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+          </ScrollZoom>
+        </section>
+
+        {/* HONEST COMPARISON STRIP */}
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <ScrollZoom mode="in-out">
+          <Reveal className="surface-solid rounded-3xl overflow-hidden">
+            <div className="px-6 py-5 rule-b bg-[#FDF9F2] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-medium text-[#8C600E]">Transparent comparison</p>
+                <h2 className="text-xl font-bold text-[#2B2118]">Shifto AI vs typical ad-heavy converters</h2>
+              </div>
+              <Link href="/changelog" className="text-xs font-semibold text-[#A47118] hover:underline">
+                View Changelog &rarr;
+              </Link>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="rule-b text-[11px] uppercase tracking-wider text-[#94826D]">
+                    <th className="py-3 pl-6 pr-4">Capability</th>
+                    <th className="py-3 px-4 text-[#A47118]">Shifto AI</th>
+                    <th className="py-3 pl-4 pr-6">Typical Free Sites</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8DBC6] text-xs sm:text-[13px]">
+                  {[
+                    ["Popup ads & fake download buttons", "None — clean workspace", "Frequent redirects"],
+                    ["Magic-byte executable blocking", "Enforced server-side", "Rarely disclosed"],
+                    ["Client-side zero-upload dev tools", "Included (/dev-tools)", "Usually server uploaded"],
+                    ["Temporary output auto-expiry", "24h TTL + manual purge", "Unclear retention"],
+                    ["Honest engine status badges", "Native / FFmpeg / Planned", "Often fails silently"],
+                  ].map(([cap, ours, other]) => (
+                    <tr key={cap} className="hover:bg-[#FBF7F0]/70 transition-colors">
+                      <td className="py-3.5 pl-6 pr-4 font-medium text-[#2B2118]">{cap}</td>
+                      <td className="py-3.5 px-4 text-[#166E4E] font-medium">
+                        <span className="inline-flex items-center gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#1E8A63] shrink-0" /> {ours}
+                        </span>
+                      </td>
+                      <td className="py-3.5 pl-4 pr-6 text-[#94826D]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <XCircle className="h-3.5 w-3.5 text-[#C84646]/70 shrink-0" /> {other}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+          </ScrollZoom>
+        </section>
+
+        {/* POWER TIPS & SHORTCUTS */}
+        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {[
+              { kbd: "⌘K / Ctrl+K", title: "Command Palette", desc: "Jump to any of the 47 tools or studios in one keystroke." },
+              { kbd: "15 files", title: "Batch ZIP Queue", desc: "Convert multiple files together and download one archive." },
+              { kbd: "EXIF + SHA", title: "Inspect & Strip", desc: "Verify checksums and remove hidden metadata before sharing." },
+              { kbd: "QR Share", title: "Expiring Links", desc: "Share converted outputs with custom TTL and download caps." },
+            ].map((tip) => (
+              <div key={tip.title} className="surface-glass rounded-2xl p-4 flex flex-col gap-1.5">
+                <span className="w-fit inline-flex items-center gap-1 rounded-md bg-[#F6DC8A]/45 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#A47118]">
+                  <Keyboard className="h-3 w-3" /> {tip.kbd}
+                </span>
+                <p className="text-sm font-bold text-[#2B2118] mt-1">{tip.title}</p>
+                <p className="text-xs text-[#6A5A49] leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* REAL STATS */}
         <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="surface-solid rounded-2xl grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E8DBC6]">
-            {[
-              { label: "Available Tools", value: String(TOOL_CATALOG.length), note: "From tools.ts" },
-              { label: "Native Ready", value: String(nativeCount), note: "Instant server run" },
-              { label: "Total Conversions", value: health ? String(health.totalConversions) : "—", note: "Live DB count" },
-              { label: "Database Mode", value: health ? (health.dbDriver === "mongodb" ? "MongoDB" : "Local JSON") : "—", note: "Active driver" },
-            ].map((item) => (
-              <div key={item.label} className="p-6 text-center">
-                <p className="text-3xl font-bold text-[#2B2118] tabular-nums">{item.value}</p>
-                <p className="text-xs font-semibold text-[#C8922A] mt-1">{item.label}</p>
-                <p className="text-[11px] text-[#94826D] font-mono-tech mt-0.5">{item.note}</p>
-              </div>
-            ))}
+            <div className="p-6 text-center">
+              <p className="text-3xl font-bold text-[#2B2118] tabular-nums">
+                <CountUp value={TOOL_CATALOG.length} />
+              </p>
+              <p className="text-xs font-semibold text-[#C8922A] mt-1">Available Tools</p>
+              <p className="text-[11px] text-[#94826D] font-mono-tech mt-0.5">From tools.ts</p>
+            </div>
+            <div className="p-6 text-center">
+              <p className="text-3xl font-bold text-[#2B2118] tabular-nums">
+                <CountUp value={nativeCount} />
+              </p>
+              <p className="text-xs font-semibold text-[#C8922A] mt-1">Native Ready</p>
+              <p className="text-[11px] text-[#94826D] font-mono-tech mt-0.5">Instant server run</p>
+            </div>
+            <div className="p-6 text-center">
+              <p className="text-3xl font-bold text-[#2B2118] tabular-nums">
+                {health ? <CountUp value={health.totalConversions} /> : "—"}
+              </p>
+              <p className="text-xs font-semibold text-[#C8922A] mt-1">Total Conversions</p>
+              <p className="text-[11px] text-[#94826D] font-mono-tech mt-0.5 inline-flex items-center gap-1.5">
+                {health && <span className="h-1.5 w-1.5 rounded-full bg-[#1E8A63] pulse-live" />}
+                Live DB count
+              </p>
+            </div>
+            <div className="p-6 text-center">
+              <p className="text-3xl font-bold text-[#2B2118] tabular-nums">
+                {health ? (health.dbDriver === "mongodb" ? "MongoDB" : "Local JSON") : "—"}
+              </p>
+              <p className="text-xs font-semibold text-[#C8922A] mt-1">Database Mode</p>
+              <p className="text-[11px] text-[#94826D] font-mono-tech mt-0.5">Active driver</p>
+            </div>
           </div>
         </section>
 
         {/* FAQ PREVIEW */}
         <section id="faq" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-xl mx-auto mb-10">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#C8922A] mb-1.5">
-              Common Questions
+            <p className="text-xs font-medium text-[#8C600E] mb-1.5">
+              Common questions
             </p>
             <h2 className="text-3xl sm:text-[38px] font-bold tracking-[-0.025em] text-[#2B2118]">
-              Answers Before You <span className="font-editorial text-[#C8922A] font-normal">Shift.</span>
+              Frequently asked questions
             </h2>
           </Reveal>
           <FaqAccordion maxItems={5} />
@@ -491,6 +702,7 @@ export default function HomePage() {
 
         {/* FINAL CTA */}
         <section className="mx-auto max-w-5xl px-4 pt-10 pb-20 sm:px-6 lg:px-8 text-center">
+          <ScrollZoom mode="in">
           <div
             className="glass-sheen rounded-3xl p-10 sm:p-14 border border-[#E8DBC6] shadow-[0_22px_54px_-24px_rgba(200,146,42,0.28)]"
             style={{
@@ -498,7 +710,7 @@ export default function HomePage() {
             }}
           >
             <h2 className="text-3xl sm:text-[42px] font-bold tracking-[-0.025em] text-[#2B2118]">
-              Ready to Transform With <span className="font-editorial text-[#A47118] font-normal">Grace?</span>
+              Start converting your files
             </h2>
             <p className="mt-3 text-base text-[#6A5A49] max-w-xl mx-auto">
               Open the converter right away or create an account to keep every shifted file organized.
@@ -509,6 +721,7 @@ export default function HomePage() {
               </MagneticButton>
             </div>
           </div>
+          </ScrollZoom>
         </section>
       </main>
 

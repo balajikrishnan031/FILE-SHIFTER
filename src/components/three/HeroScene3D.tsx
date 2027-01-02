@@ -58,7 +58,7 @@ function createGoldSheetTexture(THREE: typeof import("three"), spec: FloatCardSp
   ctx.fillRect(28, 344, 264, 1.5);
   ctx.fillStyle = "#6A5A49";
   ctx.font = "500 14px system-ui, -apple-system, sans-serif";
-  ctx.fillText("SHIFTER · GOLDEN GLASS", 28, 376);
+  ctx.fillText("SHIFTO AI · GOLDEN GLASS", 28, 376);
 
   const tex = new THREE.CanvasTexture(c);
   tex.anisotropy = 2;

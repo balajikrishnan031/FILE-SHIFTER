@@ -56,6 +56,9 @@ export const Footer: React.FC = () => {
               Platform
             </h3>
             <Link href="/about" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">About</Link>
+            <Link href="/formats" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Format Matrix</Link>
+            <Link href="/security" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Security Center</Link>
+            <Link href="/changelog" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Changelog</Link>
             <Link href="/how-it-works" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">How It Works</Link>
             <Link href="/faq" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">FAQ</Link>
             <Link href="/contact" className="text-[#6A5A49] hover:text-[#C8922A] transition-colors">Contact</Link>
@@ -64,7 +67,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 pt-6 rule-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#94826D]">
-          <span>&copy; {new Date().getFullYear()} Shifter. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Shifto AI. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-[#C8922A] transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#C8922A] transition-colors">Terms</Link>

@@ -58,7 +58,7 @@ export default function ContactPage() {
           </span>
           <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#2B2118] leading-tight">
             Reach the{" "}
-            <span className="font-editorial text-[#C8922A] font-normal">SHIFTER</span> team.
+            <span className="font-editorial text-[#C8922A] font-normal">Shifto AI</span> team.
           </h1>
           <p className="text-sm text-[#6A5A49] leading-relaxed">
             Report a conversion issue, request a new file format, or share feedback on the workspace experience.

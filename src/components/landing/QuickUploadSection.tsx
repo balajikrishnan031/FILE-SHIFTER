@@ -2,12 +2,14 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
 import { CONVERSION_MAP } from "@/shared/tools";
 import { formatBytes, getExtension } from "@/shared/format";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Upload, ArrowRight, CheckCircle2, Download, AlertTriangle, RefreshCw } from "lucide-react";
+import { Upload, ArrowRight, CheckCircle2, Download, AlertTriangle, RefreshCw, Lock } from "lucide-react";
 
 export const QuickUploadSection: React.FC = () => {
+  const { user } = useAuth();
   const inputRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -82,7 +84,29 @@ export const QuickUploadSection: React.FC = () => {
           onChange={(e) => pickFile(e.target.files?.[0] || null)}
         />
 
-        {!file ? (
+        {!user ? (
+          <div className="flex flex-col items-center text-center gap-4 py-4">
+            <div className="h-14 w-14 rounded-2xl bg-[#F5ECE0] border border-[#E8DBC6] text-[#A47118] flex items-center justify-center">
+              <Lock className="h-6 w-6" />
+            </div>
+            <div>
+              <p className="text-base font-semibold text-[#2B2118]">
+                Sign in to start converting files
+              </p>
+              <p className="mt-1.5 text-xs text-[#6A5A49] max-w-md">
+                Verify your email with a quick 6-digit code so every conversion and history record stays saved privately to your account.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <MagneticButton href="/login">
+                Sign In <ArrowRight className="h-4 w-4" />
+              </MagneticButton>
+              <MagneticButton href="/register" variant="secondary">
+                Get Started
+              </MagneticButton>
+            </div>
+          </div>
+        ) : !file ? (
           <div className="flex flex-col items-center text-center gap-4">
             <div
               onClick={() => inputRef.current?.click()}
@@ -107,8 +131,8 @@ export const QuickUploadSection: React.FC = () => {
                 PDF · DOCX · TXT · HTML · JPG · PNG · WEBP · SVG · ZIP · QR
               </p>
             </div>
-            <p className="text-xs text-[#94826D]">
-              Max 50 MB &middot; Automatic 24-hour temporary file expiration &middot; Guest conversions supported
+            <p className="text-xs text-[#756553]">
+              Max 50 MB &middot; Automatic 24-hour temporary file expiration &middot; Saved privately to your account
             </p>
           </div>
         ) : (

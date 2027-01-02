@@ -72,7 +72,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   const [quality, setQuality] = useState<number>(user?.defaultQuality ?? 80);
   const [width, setWidth] = useState<string>("");
   const [height, setHeight] = useState<string>("");
-  const [watermarkText, setWatermarkText] = useState<string>("SHIFTER");
+  const [watermarkText, setWatermarkText] = useState<string>("Shifto AI");
   const [tolerance, setTolerance] = useState<number>(42);
 
   const [status, setStatus] = useState<"idle" | "processing" | "success" | "error">("idle");

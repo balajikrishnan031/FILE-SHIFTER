@@ -24,7 +24,7 @@ export default function HowItWorksPage() {
             Pipeline Overview
           </p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#2B2118]">
-            How SHIFTER transforms files{" "}
+            How Shifto AI transforms files{" "}
             <span className="font-editorial text-[#C8922A] font-normal">safely.</span>
           </h1>
           <p className="mt-4 text-base text-[#6A5A49] leading-relaxed">

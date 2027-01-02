@@ -28,7 +28,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-[#2B2118] mb-2">2. Temporary Storage</h2>
             <p>
-              SHIFTER is a conversion workspace, not a permanent backup drive. Always download and retain local copies of your processed files before the 24-hour expiration window ends.
+              Shifto AI is a conversion workspace, not a permanent backup drive. Always download and retain local copies of your processed files before the 24-hour expiration window ends.
             </p>
           </section>
 

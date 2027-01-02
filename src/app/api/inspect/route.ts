@@ -5,6 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import AdmZip from "adm-zip";
 import { SERVER_CONFIG } from "@/server/config";
 import { checkRateLimit, getClientIp, verifySameOrigin } from "@/server/auth/rateLimit";
+import { getAuthenticatedUser } from "@/server/auth/session";
 import { getExtension, sanitizeBaseName } from "@/shared/format";
 import { saveTempFile } from "@/server/storage/tempStorage";
 
@@ -51,6 +52,13 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { success: false, error: `Rate limit exceeded. Try again in ${rl.retryAfterSec}s.` },
       { status: 429 }
+    );
+  }
+  const user = await getAuthenticatedUser();
+  if (!user) {
+    return NextResponse.json(
+      { success: false, error: "Please sign in to use File Inspector." },
+      { status: 401 }
     );
   }
   try {

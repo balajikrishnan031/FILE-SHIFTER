@@ -13,7 +13,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[SHIFTER Error Boundary]", error);
+    console.error("[Shifto AI Error Boundary]", error);
   }, [error]);
 
   return (

@@ -16,7 +16,7 @@ const SIZES = {
 };
 
 /**
- * SHIFTER Geometric Brand Mark in Warm Luxury Gold & Champagne.
+ * Shifto AI Geometric Brand Mark in Warm Luxury Gold & Champagne.
  */
 export const Logo: React.FC<LogoProps> = ({
   showWordmark = true,
@@ -66,7 +66,7 @@ export const Logo: React.FC<LogoProps> = ({
 
       {showWordmark && (
         <span className={`font-heading font-bold tracking-[-0.03em] text-[#2B2118] leading-none ${s.text}`}>
-          SHIFTER
+          Shifto AI
         </span>
       )}
     </span>

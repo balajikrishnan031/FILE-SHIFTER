@@ -23,8 +23,11 @@ const ShareLinkSchema = new Schema<IShareLinkDoc>({
   downloads: { type: Number, default: 0 },
   maxDownloads: { type: Number, default: 25 },
   createdAt: { type: Date, default: Date.now },
-  expiresAt: { type: Date, required: true, index: true },
+  expiresAt: { type: Date, required: true },
 });
+
+// MongoDB TTL index: automatically purges expired share links to keep the 512 MB free tier clean.
+ShareLinkSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export const ShareLinkModel: Model<IShareLinkDoc> =
   mongoose.models.ShifterShareLink ||

@@ -20,7 +20,7 @@ export const SHIFTER_FAQS: FaqItem[] = [
   },
   {
     q: "Why do some audio and video tools show “FFmpeg Required”?",
-    a: "SHIFTER keeps 31 native Node.js tools ready out of the box (using Sharp, pdf-lib, pdf-parse, adm-zip, qrcode, and jsqr). The 15 audio/video transcoding tools delegate safely to FFmpeg when the binary is installed on the host machine.",
+    a: "Shifto AI keeps 31 native Node.js tools ready out of the box (using Sharp, pdf-lib, pdf-parse, adm-zip, qrcode, and jsqr). The 15 audio/video transcoding tools delegate safely to FFmpeg when the binary is installed on the host machine.",
   },
   {
     q: "Is my file content inspected or validated before conversion?",
@@ -39,8 +39,8 @@ export const SHIFTER_FAQS: FaqItem[] = [
     a: "Yes. After converting a file (or from your Conversion History), you can generate an expiring share link with download limits and a scannable QR code. Private user conversions cannot be shared by unauthenticated guests.",
   },
   {
-    q: "Which database does SHIFTER use?",
-    a: "When MONGODB_URI is configured, SHIFTER connects to MongoDB via Mongoose. Out of the box without external setup, it persists users, conversion history, share links, and audit logs atomically to a local JSON store.",
+    q: "Which database does Shifto AI use?",
+    a: "When MONGODB_URI is configured, Shifto AI connects to MongoDB via Mongoose. Out of the box without external setup, it persists users, conversion history, share links, and audit logs atomically to a local JSON store.",
   },
 ];
 

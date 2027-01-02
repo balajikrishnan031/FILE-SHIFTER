@@ -30,7 +30,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SHIFTER — A New Dimension of File Transformation",
+  title: "Shifto AI — A New Dimension of File Transformation",
   description:
     "Convert, compress, transform and organize your files in one beautifully simple Golden Sandal Glass workspace.",
   icons: { icon: "/favicon.ico" },

@@ -76,7 +76,7 @@ export default function ShareDownloadPage({ params }: { params: Promise<{ token:
               </div>
               <div>
                 <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#C8922A]">
-                  Shared via Shifter
+                  Shared via Shifto AI
                 </p>
                 <h1 className="text-xl font-bold text-[#2B2118] mt-1 break-all">
                   {meta.displayFileName}

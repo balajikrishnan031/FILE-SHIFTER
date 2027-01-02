@@ -23,8 +23,14 @@ export async function POST(req: Request) {
   }
   const startedAt = Date.now();
   const user = await getAuthenticatedUser();
-  const actorId = user?.id || "guest";
-  const actorEmail = user?.email || "guest@shifter.local";
+  if (!user) {
+    return NextResponse.json(
+      { success: false, error: "Please sign in to convert files with Shifto AI." },
+      { status: 401 }
+    );
+  }
+  const actorId = user.id;
+  const actorEmail = user.email;
 
   let originalName = "";
   let fromFormat = "";

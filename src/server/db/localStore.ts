@@ -5,12 +5,22 @@ import { hashPassword } from "@/server/auth/password";
 import type { StoredUserRecord } from "@/server/auth/serialize";
 import type { AuditLogRecord, ConversionRecord, ShareLinkRecord } from "@/shared/types";
 
+export interface LocalOtpRecord {
+  email: string;
+  name: string;
+  otpHash: string;
+  attempts: number;
+  createdAt: string;
+  expiresAt: string;
+}
+
 export interface LocalDbSchema {
   version: number;
   users: StoredUserRecord[];
   conversions: ConversionRecord[];
   auditLogs: AuditLogRecord[];
   shares: ShareLinkRecord[];
+  otps?: LocalOtpRecord[];
 }
 
 function createInitialData(): LocalDbSchema {
@@ -82,6 +92,7 @@ export function readLocalDb(): LocalDbSchema {
       conversions: Array.isArray(parsed.conversions) ? parsed.conversions : [],
       auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
       shares: Array.isArray(parsed.shares) ? parsed.shares : [],
+      otps: Array.isArray(parsed.otps) ? parsed.otps : [],
     };
   } catch (err) {
     console.error("[LocalDB] Failed to parse DB file, re-initializing backup:", err);

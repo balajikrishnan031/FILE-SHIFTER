@@ -16,6 +16,7 @@ interface AuthContextValue {
   refreshUser: () => Promise<PublicUser | null>;
   login: (email: string, password: string) => Promise<PublicUser>;
   register: (name: string, email: string, password: string) => Promise<PublicUser>;
+  setSessionUser: (user: PublicUser | null) => void;
   logout: () => Promise<void>;
   updateProfile: (patch: ProfilePatch) => Promise<PublicUser>;
   toggleFavoriteTool: (toolId: string) => Promise<void>;
@@ -113,7 +114,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, refreshUser, login, register, logout, updateProfile, toggleFavoriteTool }}
+      value={{ user, loading, refreshUser, login, register, setSessionUser: setUser, logout, updateProfile, toggleFavoriteTool }}
     >
       {children}
     </AuthContext.Provider>

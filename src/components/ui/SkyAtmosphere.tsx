@@ -89,6 +89,31 @@ export const SkyAtmosphere: React.FC = () => {
         }}
       />
 
+      {/* Whisper-light golden bokeh particles (pure CSS, zero JS loop) */}
+      {[
+        { top: "18%", left: "14%", size: 8, delay: "0s", dur: "11s" },
+        { top: "42%", left: "8%", size: 6, delay: "1.8s", dur: "14s" },
+        { top: "70%", left: "18%", size: 10, delay: "3.2s", dur: "16s" },
+        { top: "24%", right: "16%", size: 7, delay: "0.9s", dur: "13s" },
+        { top: "52%", right: "11%", size: 11, delay: "2.4s", dur: "15s" },
+        { top: "78%", right: "22%", size: 7, delay: "4s", dur: "12s" },
+      ].map((p, idx) => (
+        <span
+          key={idx}
+          className="gold-bokeh hidden sm:block absolute rounded-full"
+          style={{
+            top: p.top,
+            left: p.left,
+            right: p.right,
+            width: p.size,
+            height: p.size,
+            animationDelay: p.delay,
+            ["--d" as string]: p.dur,
+            background: "radial-gradient(circle, rgba(255,252,235,0.95) 0%, rgba(230,184,76,0.5) 60%, transparent 100%)",
+          }}
+        />
+      ))}
+
       {/* Whisper-light golden drafting grid */}
       <div
         className="absolute inset-x-0 top-0 h-[600px] opacity-45"

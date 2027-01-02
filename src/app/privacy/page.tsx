@@ -35,7 +35,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold text-[#2B2118] mb-2">3. Account Data &amp; Cookies</h2>
             <p>
-              If you create an account, SHIFTER stores your name, email address, hashed password (Node <span className="font-mono-tech">crypto.scrypt</span> with random salt), role, conversion statistics, default compression quality, and favourite tools. Authentication uses a signed <span className="font-mono-tech">HttpOnly</span> cookie verified via HMAC-SHA256. No third-party advertising trackers are used.
+              If you create an account, Shifto AI stores your name, email address, hashed password (Node <span className="font-mono-tech">crypto.scrypt</span> with random salt), role, conversion statistics, default compression quality, and favourite tools. Authentication uses a signed <span className="font-mono-tech">HttpOnly</span> cookie verified via HMAC-SHA256. No third-party advertising trackers are used.
             </p>
           </section>
 

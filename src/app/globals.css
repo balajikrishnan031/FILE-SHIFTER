@@ -13,7 +13,7 @@
   --color-surface-warm: #F5ECE0;
   --color-heading: #2B2118;
   --color-body: #6A5A49;
-  --color-muted: #94826D;
+  --color-muted: #756553;
   --color-border-soft: #E8DBC6;
   --color-success: #1E8A63;
   --color-error: #C84646;
@@ -51,6 +51,11 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: #2B2118;
   letter-spacing: -0.025em;
+}
+
+:focus-visible {
+  outline: 2px solid #9A6B12;
+  outline-offset: 2px;
 }
 
 .font-editorial {
@@ -203,6 +208,36 @@ h1, h2, h3, h4, h5, h6 {
 .gold-shard,
 .glass-shard { animation: gold-shard-float 9s ease-in-out infinite; }
 
+/* Smooth Horizontal Format Marquee */
+@keyframes shifter-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: shifter-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+/* Soft floating golden dust / bokeh particles */
+@keyframes bokeh-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
+  50% { transform: translate3d(10px, -28px, 0) scale(1.1); opacity: 0.65; }
+  100% { transform: translate3d(-6px, -56px, 0) scale(0.85); opacity: 0.2; }
+}
+.gold-bokeh {
+  animation: bokeh-rise var(--d, 14s) ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Gentle live indicator pulse */
+@keyframes gentle-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 138, 99, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(30, 138, 99, 0); }
+}
+.pulse-live {
+  animation: gentle-pulse 2.4s ease-in-out infinite;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -212,7 +247,10 @@ h1, h2, h3, h4, h5, h6 {
   .gold-shard,
   .sky-glow-a,
   .sky-glow-b,
-  .glass-shard { animation: none !important; }
+  .glass-shard,
+  .marquee-track,
+  .gold-bokeh,
+  .pulse-live { animation: none !important; }
 }
 html[data-reduced-motion="true"] * {
   animation-duration: 0.001ms !important;
