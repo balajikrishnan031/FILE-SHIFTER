@@ -8,6 +8,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { FileUpload } from "@/components/converter/FileUpload";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { formatBytes, formatDuration } from "@/shared/format";
+import { getUserQuotaBytes } from "@/shared/limits";
 import { TOOL_CATALOG } from "@/shared/tools";
 import { getRecentToolIds } from "@/shared/recentTools";
 import type { ConversionRecord } from "@/shared/types";
@@ -78,20 +79,39 @@ export default function DashboardPage() {
         </div>
 
         {/* Single Ruled KPI Bar */}
-        <div className="surface-solid rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#2B2118]/8">
-          <div className="p-5">
-            <p className="text-xs text-[#94826D]">Total conversions</p>
-            <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{user.totalConversions}</p>
-          </div>
-          <div className="p-5">
-            <p className="text-xs text-[#94826D]">Data processed</p>
-            <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{formatBytes(user.storageUsedBytes)}</p>
-          </div>
-          <div className="p-5">
-            <p className="text-xs text-[#94826D]">Default quality</p>
-            <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{user.defaultQuality}%</p>
-          </div>
-        </div>
+        {(() => {
+          const { quotaBytes, quotaMb } = getUserQuotaBytes(user.plan);
+          const pct = Math.min(100, Math.round(((user.storageUsedBytes || 0) / quotaBytes) * 100));
+          return (
+            <div className="surface-solid rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#2B2118]/8">
+              <div className="p-5">
+                <p className="text-xs text-[#756553]">Total conversions</p>
+                <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{user.totalConversions}</p>
+              </div>
+              <div className="p-5">
+                <div className="flex items-center justify-between text-xs text-[#756553]">
+                  <span>Account quota ({user.plan})</span>
+                  <span className="font-mono-tech text-[#845910]">{pct}%</span>
+                </div>
+                <p className="mt-1 text-xl font-semibold text-[#2B2118] tabular-nums">
+                  {formatBytes(user.storageUsedBytes)} <span className="text-xs font-normal text-[#756553]">/ {quotaMb} MB</span>
+                </p>
+                <div className="mt-2 h-1.5 w-full rounded-full bg-[#F5ECE0] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-[width] duration-300 ${
+                      pct >= 90 ? "bg-[#C84646]" : pct >= 70 ? "bg-[#D48A1E]" : "bg-[#A47118]"
+                    }`}
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+              </div>
+              <div className="p-5">
+                <p className="text-xs text-[#756553]">Default quality</p>
+                <p className="mt-1 text-2xl font-semibold text-[#2B2118] tabular-nums">{user.defaultQuality}%</p>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Pinned Favourite Tools (from DB) */}
         {(user.favoriteTools?.length || 0) > 0 && (

@@ -9,6 +9,7 @@ import { userRepo } from "@/server/db/repositories/userRepo";
 import { convertFile } from "@/server/services/conversionEngine";
 import { saveTempFile } from "@/server/storage/tempStorage";
 import { getExtension } from "@/shared/format";
+import { checkFileUploadLimit, checkUserStorageQuota } from "@/shared/limits";
 
 interface BatchItemResult {
   originalName: string;
@@ -62,6 +63,16 @@ export async function POST(req: Request) {
     }
 
     const totalInputBytes = files.reduce((sum, f) => sum + f.size, 0);
+    for (const f of files) {
+      const lim = checkFileUploadLimit(getExtension(f.name), f.size);
+      if (!lim.ok) {
+        return NextResponse.json({ success: false, error: `${f.name}: ${lim.error}` }, { status: 413 });
+      }
+    }
+    const quotaCheck = checkUserStorageQuota(user.storageUsedBytes || 0, totalInputBytes, user.plan);
+    if (!quotaCheck.ok) {
+      return NextResponse.json({ success: false, error: quotaCheck.error }, { status: 413 });
+    }
     if (totalInputBytes > SERVER_CONFIG.maxUploadSizeBytes * 2) {
       return NextResponse.json(
         { success: false, error: `Total batch exceeds ${SERVER_CONFIG.maxUploadSizeMb * 2} MB limit.` },

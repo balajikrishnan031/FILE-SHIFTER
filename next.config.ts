@@ -10,6 +10,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["pdf-parse", "pdfjs-dist", "sharp", "nodemailer"],
   async headers() {
     return [
       {

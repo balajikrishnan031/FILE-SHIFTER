@@ -9,7 +9,8 @@ import { auditRepo } from "@/server/db/repositories/auditRepo";
 import { conversionRepo } from "@/server/db/repositories/conversionRepo";
 import { userRepo } from "@/server/db/repositories/userRepo";
 import { saveTempFile } from "@/server/storage/tempStorage";
-import { sanitizeBaseName } from "@/shared/format";
+import { getExtension, sanitizeBaseName } from "@/shared/format";
+import { checkFileUploadLimit, checkUserStorageQuota } from "@/shared/limits";
 
 function parsePageRanges(spec: string, totalPages: number): number[] {
   const indices = new Set<number>();
@@ -73,6 +74,16 @@ export async function POST(req: Request) {
     }
 
     const totalSize = files.reduce((sum, f) => sum + f.size, 0);
+    for (const f of files) {
+      const lim = checkFileUploadLimit(getExtension(f.name), f.size);
+      if (!lim.ok) {
+        return NextResponse.json({ success: false, error: `${f.name}: ${lim.error}` }, { status: 413 });
+      }
+    }
+    const quotaCheck = checkUserStorageQuota(user.storageUsedBytes || 0, totalSize, user.plan);
+    if (!quotaCheck.ok) {
+      return NextResponse.json({ success: false, error: quotaCheck.error }, { status: 413 });
+    }
     if (totalSize > SERVER_CONFIG.maxUploadSizeBytes * 2) {
       return NextResponse.json(
         { success: false, error: `Total upload exceeds ${SERVER_CONFIG.maxUploadSizeMb * 2} MB limit.` },

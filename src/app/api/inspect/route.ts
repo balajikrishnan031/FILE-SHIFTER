@@ -7,6 +7,7 @@ import { SERVER_CONFIG } from "@/server/config";
 import { checkRateLimit, getClientIp, verifySameOrigin } from "@/server/auth/rateLimit";
 import { getAuthenticatedUser } from "@/server/auth/session";
 import { getExtension, sanitizeBaseName } from "@/shared/format";
+import { checkFileUploadLimit } from "@/shared/limits";
 import { saveTempFile } from "@/server/storage/tempStorage";
 
 function detectMagicType(buf: Buffer): string {
@@ -71,6 +72,10 @@ export async function POST(req: Request) {
     }
     if (file.size > SERVER_CONFIG.maxUploadSizeBytes) {
       return NextResponse.json({ success: false, error: `Max size is ${SERVER_CONFIG.maxUploadSizeMb} MB.` }, { status: 413 });
+    }
+    const typeLimit = checkFileUploadLimit(getExtension(file.name), file.size);
+    if (!typeLimit.ok) {
+      return NextResponse.json({ success: false, error: typeLimit.error }, { status: 413 });
     }
 
     const buf = Buffer.from(await file.arrayBuffer());

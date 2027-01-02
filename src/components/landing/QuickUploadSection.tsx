@@ -132,7 +132,7 @@ export const QuickUploadSection: React.FC = () => {
               </p>
             </div>
             <p className="text-xs text-[#756553]">
-              Max 50 MB &middot; Automatic 24-hour temporary file expiration &middot; Saved privately to your account
+              Limits: PDF / Images 10 MB &middot; Docs 5 MB &middot; Archives 25 MB &middot; 50 MB total per Free account
             </p>
           </div>
         ) : (

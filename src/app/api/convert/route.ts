@@ -9,6 +9,7 @@ import { convertFile } from "@/server/services/conversionEngine";
 import { validateMagicSignature } from "@/server/storage/magicBytes";
 import { saveTempFile } from "@/server/storage/tempStorage";
 import { getExtension } from "@/shared/format";
+import { checkFileUploadLimit, checkUserStorageQuota } from "@/shared/limits";
 
 export async function POST(req: Request) {
   if (!verifySameOrigin(req)) {
@@ -69,6 +70,14 @@ export async function POST(req: Request) {
 
     originalName = file.name;
     fromFormat = getExtension(originalName);
+    const typeLimit = checkFileUploadLimit(fromFormat, file.size);
+    if (!typeLimit.ok) {
+      return NextResponse.json({ success: false, error: typeLimit.error }, { status: 413 });
+    }
+    const quotaCheck = checkUserStorageQuota(user.storageUsedBytes || 0, file.size, user.plan);
+    if (!quotaCheck.ok) {
+      return NextResponse.json({ success: false, error: quotaCheck.error }, { status: 413 });
+    }
     if (!toFormat && tool) {
       if (tool === "photocompress") toFormat = fromFormat || "jpg";
       else if (tool === "pdfcompress") toFormat = "pdf";
